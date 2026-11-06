@@ -54,3 +54,4 @@ export function FontResizer({ targetSelector = "article" }: { targetSelector?: s
     </div>
   );
 }
+
