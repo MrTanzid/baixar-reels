@@ -81,16 +81,16 @@ export default function FacebookPage() {
       {/* Hero & Downloader with TTech Ambient Grid & Glow */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[360px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
             <FacebookIcon className="w-3.5 h-3.5 text-[#a7f432]" />
             <span>Facebook Reels Downloader</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-4xl mx-auto">
             Baixar Reels do Facebook.
           </h1>
 
@@ -98,7 +98,7 @@ export default function FacebookPage() {
             Baixe vídeos e Reels do Facebook online em alta definição MP4 de maneira rápida, fácil e gratuita. Sem programas instalados, sem marca d&apos;água e sem necessidade de login.
           </p>
 
-          <div className="w-full pt-2">
+          <div className="w-full max-w-3xl mx-auto pt-2">
             <Downloader
               initialPlatform="facebook"
               placeholderText="Cole o link do Facebook Reel (ex: facebook.com/reel/... ou fb.watch/...)"
@@ -106,7 +106,7 @@ export default function FacebookPage() {
           </div>
 
           {/* Quick Answer Block / Featured Snippet Target */}
-          <div className="max-w-2xl mx-auto mt-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
+          <div className="max-w-3xl mx-auto mt-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
             <div>
               <strong className="text-white">Como baixar Reels do Facebook:</strong> Para baixar um Reel do Facebook, toque no botão Compartilhar da publicação e clique em <em>Copiar link</em>. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique no botão <strong>Baixar</strong> para salvar o vídeo original em MP4 com áudio sincronizado.
@@ -117,7 +117,7 @@ export default function FacebookPage() {
 
       {/* Guide & Platform Specifics */}
       <section className="py-16 bg-black border-b border-[#1f1f1f]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
               <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider">
@@ -182,7 +182,7 @@ export default function FacebookPage() {
 
       {/* Device Instructions for Facebook */}
       <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
             <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
               Guia por Dispositivo
@@ -228,7 +228,7 @@ export default function FacebookPage() {
 
       {/* Cross Link to Instagram */}
       <section className="py-10 bg-black border-b border-[#1f1f1f]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-sm font-semibold text-white">
               Quer baixar vídeos do Instagram Reels?

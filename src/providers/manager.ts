@@ -27,6 +27,7 @@ export class ProcessingManager {
       duration: number | null;
       outputFormat: string;
       downloadUrl?: string;
+      options?: Array<{ url: string; quality?: string; format?: string }>;
     };
     error?: {
       code: string;
@@ -113,6 +114,11 @@ export class ProcessingManager {
           duration: metadata.duration,
           outputFormat: primaryDownload?.format || "MP4",
           downloadUrl: primaryDownload?.url,
+          options: downloadOptions.map((opt) => ({
+            url: opt.url,
+            quality: opt.quality,
+            format: opt.format,
+          })),
         },
       };
     } catch (error) {
