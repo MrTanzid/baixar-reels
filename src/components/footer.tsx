@@ -65,9 +65,14 @@ export function Footer() {
           {/* Legal */}
           <div className="space-y-2.5">
             <div className="text-white font-mono font-semibold text-xs tracking-wide">
-              Legal e Privacidade
+              Empresa e Legal
             </div>
             <ul className="space-y-2 text-[11px]">
+              <li>
+                <Link href="/sobre" className="hover:text-[#a7f432] transition-colors">
+                  Sobre Nós (Quem Somos)
+                </Link>
+              </li>
               <li>
                 <Link href="/termos" className="hover:text-[#a7f432] transition-colors">
                   Termos de Uso
@@ -76,6 +81,16 @@ export function Footer() {
               <li>
                 <Link href="/privacidade" className="hover:text-[#a7f432] transition-colors">
                   Política de Privacidade (LGPD)
+                </Link>
+              </li>
+              <li>
+                <Link href="/politica-de-cookies" className="hover:text-[#a7f432] transition-colors">
+                  Política de Cookies
+                </Link>
+              </li>
+              <li>
+                <Link href="/aviso-legal" className="hover:text-[#a7f432] transition-colors">
+                  Aviso Legal &amp; Isenção
                 </Link>
               </li>
               <li>

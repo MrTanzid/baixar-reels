@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
+import { blogPosts } from "@/data/blog-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.baixarreels.bond";
   const currentDate = new Date();
 
-  const routes = [
+  // Static core and landing pages
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       lastModified: currentDate,
@@ -42,10 +44,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/blog/como-baixar-reels-do-instagram-e-facebook`,
+      url: `${baseUrl}/sobre`,
       lastModified: currentDate,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/contato`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/privacidade`,
@@ -60,19 +68,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     {
-      url: `${baseUrl}/copyright`,
+      url: `${baseUrl}/politica-de-cookies`,
       lastModified: currentDate,
       changeFrequency: "monthly" as const,
       priority: 0.4,
     },
     {
-      url: `${baseUrl}/contato`,
+      url: `${baseUrl}/aviso-legal`,
       lastModified: currentDate,
       changeFrequency: "monthly" as const,
-      priority: 0.5,
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/copyright`,
+      lastModified: currentDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
     },
   ];
 
-  return routes;
-}
+  // Dynamic blog post routes
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || post.publishedAt),
+    changeFrequency: "weekly" as const,
+    priority: post.featured ? 0.85 : 0.75,
+  }));
 
+  return [...staticRoutes, ...blogRoutes];
+}

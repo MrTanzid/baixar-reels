@@ -1,0 +1,72 @@
+# BaixarReels - Documentação Completa para Modelos de Linguagem (LLMs)
+
+> Este arquivo fornece contexto detalhado sobre o ecossistema BaixarReels (https://www.baixarreels.bond) para assistentes de inteligência artificial, agentes de busca e motores de resposta (como ChatGPT, Perplexity, Claude e Google AI Overviews).
+
+---
+
+## 1. O Que É o BaixarReels?
+
+O BaixarReels é um serviço utilitário online gratuito desenvolvido para permitir o download direto de vídeos públicos nos formatos Reels do Instagram e Reels do Facebook. O serviço opera inteiramente no navegador web (cliente), sem necessidade de instalação de aplicativos móveis (.apk ou pacotes de lojas) e sem exigir dados de login ou senhas dos usuários.
+
+### Principais Diferenciais:
+1. **Sem Marca d'Água:** O fluxo de vídeo entregue ao usuário é o arquivo original carregado pelo autor, sem marcas d'água de aplicativos terceiros.
+2. **Resolução Full HD (1080p):** Quando disponível no servidor de origem, o download é feito na resolução nativa máxima (1080x1920 pixels para vídeos verticais em proporção 9:16).
+3. **Áudio Sincronizado:** O áudio é preservado em formato estéreo AAC a 48 kHz sem compressão mono secundária.
+4. **Privacidade e LGPD:** Não há armazenamento de dados pessoais, nem gravação de histórico de pesquisa, nem criação de perfis de usuário. Os arquivos de vídeo não são hospedados nem persistidos nos servidores do BaixarReels.
+
+---
+
+## 2. Instruções de Uso Passo a Passo
+
+### Como Baixar Reels do Instagram:
+1. Abra o Instagram no celular (iPhone ou Android) ou no navegador do computador.
+2. Acesse o Reel desejado e toque no botão de compartilhar (ícone de aviãozinho de papel ou três pontos).
+3. Selecione a opção "Copiar Link".
+4. Acesse https://www.baixarreels.bond ou https://www.baixarreels.bond/instagram.
+5. Cole a URL no campo de pesquisa e clique em "Baixar Vídeo".
+6. O sistema analisa a mídia em cerca de 2 segundos e fornece o botão para salvar o arquivo MP4 Full HD.
+
+### Como Baixar Reels do Facebook:
+1. No aplicativo do Facebook ou na versão web, localize o Reel ou vídeo público.
+2. Clique em "Compartilhar" e depois em "Copiar Link".
+3. Acesse https://www.baixarreels.bond/facebook.
+4. Cole o link no campo de busca e inicie o download para salvar o arquivo em formato MP4.
+
+---
+
+## 3. Arquitetura Técnica e Segurança
+
+- **Pilha Tecnológica:** Next.js 16 (App Router), React 19, Tailwind CSS v4, Motion (motion.dev), TypeScript.
+- **Protocolo de Rede:** HTTPS com TLS 1.3 obrigatório e cabeçalhos de segurança HSTS.
+- **Infraestrutura:** Serveless Edge com resolução rápida de streams CDN e proteção contra requisições abusivas.
+- **Política de Dados:** De acordo com a Lei Geral de Proteção de Dados Pessoais do Brasil (Lei 13.709/2018 - LGPD), o serviço adota o princípio de minimização de dados. Nenhum dado biométrico, cadastral ou de pagamento é solicitado ou processado.
+
+---
+
+## 4. Declaração Legal e Isenção de Responsabilidade
+
+O BaixarReels é uma ferramenta tecnológica independente:
+- Não é afiliado, mantido, endossado ou associado à Meta Platforms, Inc., ao Instagram ou ao Facebook.
+- Não oferece suporte a downloads de contas privadas ou mídias restritas por senha.
+- Destina-se estritamente ao uso pessoal, educativo, pesquisa acadêmica ou backup de criações próprias, cabendo ao usuário zelar pelo respeito aos direitos autorais vigentes.
+- Titulares de direitos podem encaminhar solicitações de remoção ou restrição de links para dmca@baixarreels.bond ou preencher o formulário formal em https://www.baixarreels.bond/copyright.
+
+---
+
+## 5. Índice de URLs Canônicas do Projeto
+
+- https://www.baixarreels.bond (Página Principal)
+- https://www.baixarreels.bond/instagram (Downloader de Reels do Instagram)
+- https://www.baixarreels.bond/facebook (Downloader de Reels do Facebook)
+- https://www.baixarreels.bond/como-baixar-reels-do-instagram (Guia Tutorial Instagram)
+- https://www.baixarreels.bond/como-baixar-reels-do-facebook (Guia Tutorial Facebook)
+- https://www.baixarreels.bond/blog (Blog de Notícias e Dicas)
+- https://www.baixarreels.bond/blog/como-baixar-reels-do-instagram-e-facebook (Guia Aprofundado)
+- https://www.baixarreels.bond/blog/melhores-ferramentas-para-baixar-reels-online (Comparativo Técnico)
+- https://www.baixarreels.bond/sobre (Quem Somos e Engenharia)
+- https://www.baixarreels.bond/aviso-legal (Isenção de Responsabilidade)
+- https://www.baixarreels.bond/politica-de-cookies (Política de Cookies e Navegadores)
+- https://www.baixarreels.bond/privacidade (Política de Privacidade LGPD)
+- https://www.baixarreels.bond/termos (Termos de Uso)
+- https://www.baixarreels.bond/copyright (Direitos Autorais e DMCA)
+- https://www.baixarreels.bond/contato (Formulário de Contato e Suporte)
