@@ -156,13 +156,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </div>
 
-          {/* Main Title & Lead */}
-          <div className="space-y-5 max-w-4xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] text-balance">
+          {/* Main Title & Lead (Full Width matching header, cover image, and author bar) */}
+          <div className="w-full space-y-4">
+            <h1 className="w-full text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
               {post.title}
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed font-normal">
+            <p className="w-full text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed font-normal">
               {post.description}
             </p>
           </div>
