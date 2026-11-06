@@ -11,8 +11,8 @@
     <polygon points="14.5,13.2 19,16 14.5,18.8" fill="#2563eb"/>
   </g>
   <!-- Wordmark -->
-  <text x="44" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Geist', 'Inter', system-ui, sans-serif" font-size="20" font-weight="700" fill="#09090b" letter-spacing="-0.04em">
-    Baixar<tspan font-weight="500" fill="#71717a">Reels</tspan>
+  <text x="44" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Geist', 'Inter', system-ui, sans-serif" font-size="20" font-weight="700" fill="#fafafa" letter-spacing="-0.04em">
+    Baixar<tspan font-weight="500" fill="#a1a1aa">Reels</tspan>
   </text>
   <!-- Active studio dot -->
   <circle cx="168" cy="14" r="2" fill="#2563eb"/>

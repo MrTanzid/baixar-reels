@@ -59,18 +59,18 @@ export function FAQ({
   };
 
   return (
-    <section id="faq" className="py-14 bg-white border-t border-zinc-200/80">
+    <section id="faq" className="py-14 bg-zinc-950 border-t border-zinc-900">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-950">
+          <h2 className="text-xl font-bold tracking-tight text-zinc-100">
             {title}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-500">
+          <p className="mt-1 text-xs sm:text-sm text-zinc-400">
             {description}
           </p>
         </div>
 
-        <div className="divide-y divide-zinc-200 border-y border-zinc-200">
+        <div className="divide-y divide-zinc-800/80 border-y border-zinc-800/80">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -78,18 +78,18 @@ export function FAQ({
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full text-left flex items-center justify-between gap-4 text-sm font-medium text-zinc-900 hover:text-blue-600 transition-colors focus-visible:outline-none"
+                  className="w-full text-left flex items-center justify-between gap-4 text-sm font-medium text-zinc-200 hover:text-white transition-colors focus-visible:outline-none"
                   aria-expanded={isOpen}
                 >
                   <span className="leading-snug">{item.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-zinc-400 transition-transform duration-150 shrink-0 ${
-                      isOpen ? "rotate-180 text-zinc-900" : ""
+                    className={`w-4 h-4 text-zinc-500 transition-transform duration-150 shrink-0 ${
+                      isOpen ? "rotate-180 text-zinc-200" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="pt-2.5 pb-1 text-zinc-600 text-xs sm:text-sm leading-relaxed">
+                  <div className="pt-2.5 pb-1 text-zinc-400 text-xs sm:text-sm leading-relaxed">
                     {item.answer}
                   </div>
                 )}

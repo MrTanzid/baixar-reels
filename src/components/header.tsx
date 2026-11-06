@@ -19,7 +19,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
           <Logo />
@@ -35,8 +35,8 @@ export function Header() {
                   href={item.href}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                     isActive
-                      ? "text-zinc-950 bg-zinc-100 font-semibold"
-                      : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50"
+                      ? "text-white bg-zinc-800/80 font-semibold shadow-xs"
+                      : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 opacity-70" />
@@ -51,7 +51,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 rounded-md text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 transition-colors"
+              className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
             >
@@ -63,7 +63,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-b border-zinc-200 bg-white px-4 py-3 space-y-1">
+        <div className="md:hidden border-b border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
           {navLinks.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -74,11 +74,11 @@ export function Header() {
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   isActive
-                    ? "text-zinc-950 bg-zinc-100 font-semibold"
-                    : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-50"
+                    ? "text-white bg-zinc-900 font-semibold"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50"
                 }`}
               >
-                <Icon className="w-4 h-4 text-zinc-500" />
+                <Icon className="w-4 h-4 text-zinc-400" />
                 {item.label}
               </Link>
             );
