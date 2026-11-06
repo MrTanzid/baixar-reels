@@ -4,11 +4,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog-posts";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Clock,
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Bookmark,
+} from "lucide-react";
 import { BlogPostContent } from "./blog-post-content";
 import { TableOfContents, TOCItem } from "@/components/table-of-contents";
 import { ShareButtons } from "@/components/share-buttons";
 import { FontResizer } from "@/components/font-resizer";
+import { Downloader } from "@/components/downloader";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -74,6 +84,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  // Related posts (excluding current post)
+  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -109,117 +122,331 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const tocItems = postTocs[post.slug] || [];
 
   return (
-    <article className="py-12 bg-black min-h-screen">
+    <article className="min-h-screen bg-black text-white selection:bg-[#a7f432] selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <BreadcrumbStructuredData items={breadcrumbItems} />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between gap-4 mb-8">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-[#a7f432] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Voltar ao Blog</span>
-          </Link>
-          <div className="text-xs font-mono text-zinc-500">
-            Artigo Técnico
-          </div>
-        </div>
+      {/* 1. HERO SECTION (Atmospheric Editorial Header) */}
+      <header className="relative border-b border-[#1f1f1f] overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
+        {/* Subtle dot grid pattern */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-70 [mask-image:radial-gradient(ellipse_85%_70%_at_50%_25%,#000_65%,transparent_100%)]" />
+        {/* Atmospheric ambient glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[380px] ambient-glow pointer-events-none opacity-60 blur-3xl" />
 
-        {/* Post Header */}
-        <header className="space-y-4 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <span>{post.category}</span>
-          </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 space-y-8">
+          {/* Top Navigation Row: Back Link + Meta Badges + Font Resizer */}
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0c0c] hover:bg-[#141414] border border-[#1f1f1f] hover:border-[#a7f432]/40 text-zinc-300 hover:text-white transition-all group"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#a7f432] group-hover:-translate-x-1 transition-transform" />
+              <span>Todos os Artigos</span>
+            </Link>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            {post.title}
-          </h1>
-
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-            {post.description}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-3 pb-4 border-b border-[#1f1f1f] text-xs font-mono text-zinc-400">
-            <div className="flex items-center gap-1.5 text-zinc-200">
-              <User className="w-3.5 h-3.5 text-[#a7f432]" />
-              <span>{post.author.name}</span>
-            </div>
-            <span>·</span>
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{post.publishedAt}</span>
-            </div>
-            <span>·</span>
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{post.readingTime}</span>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141414] text-zinc-300 border border-[#27272a] shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
+                <span className="text-[#a7f432] font-semibold">{post.category}</span>
+              </span>
+              <FontResizer targetSelector="article" />
             </div>
           </div>
-        </header>
 
-        {/* Hero Cover Image */}
-        <div className="rounded-2xl border border-[#1f1f1f] overflow-hidden aspect-[16/9] bg-zinc-950 relative shadow-2xl">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={post.coverImage}
-            alt={post.title}
-            className="w-full h-full object-cover"
-            loading="eager"
-          />
-        </div>
+          {/* Main Title & Lead */}
+          <div className="space-y-5 max-w-4xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] text-balance">
+              {post.title}
+            </h1>
 
-        {/* Action Bar: Share + Font Resizer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 my-6 p-3 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f]">
-          <ShareButtons title={post.title} />
-          <FontResizer targetSelector="article" />
-        </div>
-
-        {/* Table of Contents */}
-        {tocItems.length > 0 && (
-          <TableOfContents items={tocItems} className="my-6" />
-        )}
-
-        {/* Dynamic Post Content Component */}
-        <BlogPostContent slug={post.slug} />
-
-        {/* Bottom Social Sharing Box */}
-        <div className="my-8 p-4 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs font-mono text-zinc-300 text-center sm:text-left">
-            Gostou deste conteúdo? Compartilhe com sua rede:
-          </div>
-          <ShareButtons title={post.title} />
-        </div>
-
-        {/* Bottom CTA Box */}
-        <div className="my-14 p-6 sm:p-8 rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-1 text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Pronto para testar?</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-bold text-white">
-              Baixe Reels em 1080p agora mesmo
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-400">
-              Cole a URL no nosso baixador e salve o arquivo MP4 limpo em segundos.
+            <p className="text-base sm:text-lg md:text-xl text-zinc-300 leading-relaxed font-normal">
+              {post.description}
             </p>
           </div>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs font-mono transition-all shrink-0 shadow-[0_0_20px_rgba(167,244,50,0.2)]"
-          >
-            <span>Usar Downloader Grátis</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+
+          {/* Author Byline & Social Actions Bar */}
+          <div className="pt-6 border-t border-[#1f1f1f] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              {/* Avatar Icon */}
+              <div className="w-10 h-10 rounded-full bg-[#141414] border border-[#27272a] flex items-center justify-center text-[#a7f432] font-mono font-bold text-sm shadow-inner shrink-0">
+                BR
+              </div>
+              <div className="space-y-0.5 text-xs">
+                <div className="flex items-center gap-1.5 font-semibold text-white">
+                  <span>{post.author.name}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#a7f432]" aria-label="Autor verificado" />
+                </div>
+                <div className="text-[11px] font-mono text-zinc-400 flex items-center gap-2">
+                  <span>{post.author.role}</span>
+                  <span>·</span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3 h-3 text-zinc-500" />
+                    {post.publishedAt}
+                  </span>
+                  <span>·</span>
+                  <span className="flex items-center gap-1 text-[#a7f432]">
+                    <Clock className="w-3 h-3" />
+                    {post.readingTime}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Share Buttons in Header */}
+            <div className="shrink-0">
+              <ShareButtons title={post.title} />
+            </div>
+          </div>
+
+          {/* Framed Cover Image with Ambient Backlight */}
+          <div className="relative pt-4">
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 pointer-events-none rounded-3xl" />
+            <div className="rounded-3xl border border-[#1f1f1f] overflow-hidden aspect-[16/9] sm:aspect-[21/9] bg-zinc-950 relative shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                className="w-full h-full object-cover"
+                loading="eager"
+              />
+              <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-semibold text-[#a7f432] border border-[#27272a] shadow-lg">
+                GUIA OFICIAL · FULL HD 1080P
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
+
+      {/* 2. MAIN EDITORIAL CONTENT GRID (Asymmetric 12-Column Modern Layout) */}
+      <section className="py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            {/* Left Column: Primary Reader Body (8 Cols) */}
+            <main className="lg:col-span-8 space-y-12 min-w-0">
+              {/* Mobile Table of Contents Accordion (Visible on small screens) */}
+              {tocItems.length > 0 && (
+                <div className="lg:hidden">
+                  <TableOfContents items={tocItems} />
+                </div>
+              )}
+
+              {/* Dynamic Post Content Component */}
+              <div className="prose-container">
+                <BlogPostContent slug={post.slug} />
+              </div>
+
+              {/* Bottom Social Share Bar */}
+              <div className="p-6 rounded-3xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                <div className="space-y-1 text-center sm:text-left">
+                  <div className="text-sm font-bold text-white">
+                    Gostou deste guia prático?
+                  </div>
+                  <div className="text-xs text-zinc-400">
+                    Compartilhe com seus amigos e ajude outros criadores:
+                  </div>
+                </div>
+                <ShareButtons title={post.title} />
+              </div>
+
+              {/* Author Bio Card (Google E-E-A-T Quality Signal) */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row gap-5 items-start shadow-xl">
+                <div className="w-14 h-14 rounded-2xl bg-[#141414] border border-[#27272a] flex items-center justify-center text-[#a7f432] font-mono font-bold text-lg shrink-0 shadow-inner">
+                  BR
+                </div>
+                <div className="space-y-2 text-xs leading-relaxed">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-bold text-white font-mono">{post.author.name}</span>
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#141414] border border-[#27272a] text-[#a7f432] font-mono">
+                      {post.author.role}
+                    </span>
+                  </div>
+                  <p className="text-zinc-400">
+                    Nossa equipe é formada por engenheiros de software e especialistas em mídia social focados em construir utilitários web leves, seguros e em estrita conformidade com a privacidade digital. Saiba mais na nossa página de{" "}
+                    <Link href="/sobre" className="text-[#a7f432] hover:underline font-mono">
+                      Quem Somos
+                    </Link>.
+                  </p>
+                </div>
+              </div>
+
+              {/* Bottom Downloader Call-To-Action Console */}
+              <div className="p-7 sm:p-9 rounded-3xl border border-[#1f1f1f] bg-gradient-to-b from-[#0c0c0c] to-[#080808] space-y-6 shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-[#a7f432]/5 rounded-full blur-3xl pointer-events-none" />
+                <div className="space-y-2 text-center sm:text-left relative z-10">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432]">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Experimente agora mesmo</span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold text-white">
+                    Baixe qualquer Reel em Full HD 1080p
+                  </h2>
+                  <p className="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed">
+                    Cole a URL do Instagram ou Facebook abaixo. O arquivo MP4 original é processado e entregue em menos de 2 segundos.
+                  </p>
+                </div>
+
+                <div className="relative z-10">
+                  <Downloader placeholderText="Cole o link do Reel para baixar agora..." />
+                </div>
+              </div>
+            </main>
+
+            {/* Right Column: Sticky Interactive Sidebar (4 Cols, Desktop Only) */}
+            <aside className="hidden lg:block lg:col-span-4 space-y-6 sticky top-24 self-start">
+              {/* 1. Sticky Table of Contents Card */}
+              {tocItems.length > 0 && (
+                <div className="shadow-2xl">
+                  <TableOfContents items={tocItems} />
+                </div>
+              )}
+
+              {/* 2. Quick Test Mini Widget */}
+              <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3.5 shadow-xl">
+                <div className="flex items-center justify-between">
+                  <div className="text-xs font-mono font-bold text-white flex items-center gap-2 uppercase tracking-wider">
+                    <Sparkles className="w-3.5 h-3.5 text-[#a7f432]" />
+                    <span>Ferramenta Rápida</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#a7f432] bg-[#a7f432]/10 px-2 py-0.5 rounded-full border border-[#a7f432]/20">
+                    GRÁTIS
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  Deseja salvar um vídeo agora? Cole a URL direta abaixo:
+                </p>
+                <Link
+                  href="/"
+                  className="w-full h-10 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] text-black font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)] active:scale-98"
+                >
+                  <span>Abrir Baixador</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </Link>
+              </div>
+
+              {/* 3. Safety & Trust Highlights Card */}
+              <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3 shadow-xl text-xs font-mono">
+                <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#a7f432]" />
+                  <span>Segurança Garantida</span>
+                </div>
+                <ul className="space-y-2 text-zinc-400 text-[11px]">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span>Sem pedidos de senha ou login</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span>Sem marcas d&apos;água adicionadas</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span>Stream oficial da CDN Meta</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span>Privacidade em conformidade LGPD</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* 4. Related Posts Link Box */}
+              {relatedPosts.length > 0 && (
+                <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3 shadow-xl">
+                  <div className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <Bookmark className="w-3.5 h-3.5 text-[#a7f432]" />
+                    <span>Mais Publicações</span>
+                  </div>
+                  <div className="space-y-3">
+                    {relatedPosts.map((rel) => (
+                      <Link
+                        key={rel.slug}
+                        href={`/blog/${rel.slug}`}
+                        className="block p-3 rounded-xl bg-[#141414] hover:bg-[#1a1a1a] border border-[#27272a] hover:border-[#a7f432]/40 transition-all space-y-1 group"
+                      >
+                        <div className="text-[10px] font-mono text-[#a7f432]">
+                          {rel.category} · {rel.readingTime}
+                        </div>
+                        <div className="text-xs font-semibold text-zinc-200 group-hover:text-white line-clamp-2 leading-snug">
+                          {rel.title}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </aside>
+          </div>
+
+          {/* 3. RELATED POSTS DECK (Bottom of Page) */}
+          {relatedPosts.length > 0 && (
+            <div className="mt-20 pt-12 border-t border-[#1f1f1f] space-y-8">
+              <div className="flex items-center justify-between">
+                <div className="space-y-1">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#a7f432]">
+                    Continue Lendo
+                  </div>
+                  <h3 className="text-2xl font-bold text-white">
+                    Artigos Recomendados
+                  </h3>
+                </div>
+                <Link
+                  href="/blog"
+                  className="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-[#a7f432] transition-colors"
+                >
+                  <span>Ver todos os artigos</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {relatedPosts.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/blog/${item.slug}`}
+                    className="group rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-[#a7f432]/40 transition-all overflow-hidden p-5 flex flex-col justify-between space-y-4 shadow-xl"
+                  >
+                    <div className="space-y-3">
+                      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-950 border border-[#1f1f1f]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.coverImage}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                        />
+                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-[#a7f432] border border-[#27272a]">
+                          {item.category}
+                        </div>
+                      </div>
+
+                      <div className="text-xs font-mono text-zinc-500 flex items-center gap-2">
+                        <span>{item.publishedAt}</span>
+                        <span>·</span>
+                        <span>{item.readingTime}</span>
+                      </div>
+
+                      <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-[#a7f432] transition-colors line-clamp-2 leading-snug">
+                        {item.title}
+                      </h4>
+
+                      <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#1f1f1f] flex items-center justify-between text-xs font-mono font-semibold text-[#a7f432]">
+                      <span>Ler publicação</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
     </article>
   );
 }
