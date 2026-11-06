@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -12,32 +12,32 @@ const defaultFaqs: FAQItem[] = [
   {
     question: "O BaixarReels é gratuito?",
     answer:
-      "Sim, o BaixarReels é 100% gratuito para usar. Você não precisa pagar mensalidade nem criar qualquer tipo de cadastro para baixar seus Reels do Instagram ou Facebook.",
+      "Sim. O serviço é totalmente gratuito, sem assinaturas, sem limite diário de uso e sem necessidade de criar contas ou fornecer dados pessoais.",
   },
   {
-    question: "Preciso instalar algum aplicativo ou extensão?",
+    question: "Preciso instalar algum software ou extensão?",
     answer:
-      "Não. O BaixarReels funciona inteiramente no seu navegador web, seja no computador, tablet ou celular (Android e iOS). Basta copiar o link do Reel e colar aqui.",
+      "Não. O BaixarReels opera 100% no seu navegador (Chrome, Safari, Firefox, Edge), tanto em celulares (Android e iOS) quanto em computadores.",
   },
   {
-    question: "Como baixar Reels no celular (Android ou iPhone)?",
+    question: "Como salvar Reels no iPhone ou iPad?",
     answer:
-      "Abra o app do Instagram ou Facebook, toque no botão de compartilhar (o ícone de avião de papel ou seta) no Reel desejado e selecione 'Copiar link'. Em seguida, abra o navegador do celular, acesse www.baixarreels.bond, cole o link no campo de busca e toque em 'Baixar agora'.",
+      "No Safari, cole o link e toque em Baixar. O arquivo MP4 será baixado na pasta Downloads do navegador. Em seguida, toque no arquivo baixado, selecione Compartilhar e toque em 'Salvar Vídeo' para transferi-lo para a galeria de Fotos.",
   },
   {
-    question: "É possível baixar Reels de perfis ou contas privadas?",
+    question: "É possível baixar vídeos de contas ou perfis privados?",
     answer:
-      "Não. Por motivos de privacidade e conformidade com as diretrizes de segurança das plataformas, o BaixarReels processa exclusivamente Reels públicos que estejam acessíveis sem exigência de login ou senha.",
+      "Não. A ferramenta processa exclusivamente conteúdos com nível de privacidade público. Não burlamos travas de segurança nem acessamos perfis fechados.",
   },
   {
-    question: "Onde os vídeos ficam salvos após o download?",
+    question: "Os arquivos baixados possuem áudio?",
     answer:
-      "No Android e no computador (Windows/Mac/Linux), os vídeos são salvos automaticamente na sua pasta padrão de 'Downloads'. No iPhone (iOS), o arquivo geralmente fica no app 'Arquivos' ou na pasta de downloads do Safari, de onde você pode salvá-lo no rolo da câmera.",
+      "Sim. O arquivo MP4 preserva a faixa sonora original do Reel com áudio sincronizado.",
   },
   {
-    question: "O BaixarReels armazena cópias dos vídeos baixados?",
+    question: "O BaixarReels armazena cópias dos vídeos?",
     answer:
-      "Não. Nós respeitamos a sua privacidade e os direitos autorais. O BaixarReels não armazena vídeos permanentemente em servidores nem constrói catálogo público. Os links gerados são temporários e expiram rapidamente.",
+      "Não mantemos cópias permanentes em servidores. Todo o processamento é temporário e descartado após a conclusão.",
   },
 ];
 
@@ -49,8 +49,8 @@ interface FAQProps {
 
 export function FAQ({
   items = defaultFaqs,
-  title = "Perguntas Frequentes sobre o BaixarReels",
-  description = "Tire suas dúvidas sobre o funcionamento, compatibilidade e segurança do nosso baixador de Reels.",
+  title = "Perguntas frequentes",
+  description = "Informações sobre compatibilidade, formatos e diretrizes de privacidade.",
 }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -59,44 +59,37 @@ export function FAQ({
   };
 
   return (
-    <section id="faq" className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-4">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Dúvidas comuns</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+    <section id="faq" className="py-14 bg-white border-t border-zinc-200/80">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <div className="mb-8">
+          <h2 className="text-xl font-bold tracking-tight text-zinc-950">
             {title}
           </h2>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+          <p className="mt-1 text-xs sm:text-sm text-zinc-500">
             {description}
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-zinc-200 border-y border-zinc-200">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={idx}
-                className="rounded-xl border border-slate-200 bg-white shadow-2xs overflow-hidden transition-all duration-200"
-              >
+              <div key={idx} className="py-3.5">
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 hover:text-blue-600 transition-colors focus-visible:outline-none focus-visible:bg-slate-50"
+                  className="w-full text-left flex items-center justify-between gap-4 text-sm font-medium text-zinc-900 hover:text-blue-600 transition-colors focus-visible:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base leading-snug">{item.question}</span>
+                  <span className="leading-snug">{item.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                      isOpen ? "rotate-180 text-blue-600" : ""
+                    className={`w-4 h-4 text-zinc-400 transition-transform duration-150 shrink-0 ${
+                      isOpen ? "rotate-180 text-zinc-900" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
+                  <div className="pt-2.5 pb-1 text-zinc-600 text-xs sm:text-sm leading-relaxed">
                     {item.answer}
                   </div>
                 )}
@@ -108,4 +101,3 @@ export function FAQ({
     </section>
   );
 }
-

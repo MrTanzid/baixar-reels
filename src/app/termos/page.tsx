@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText, AlertCircle, ShieldAlert } from "lucide-react";
+import { FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Termos de Uso | BaixarReels",
@@ -13,93 +13,61 @@ export const metadata: Metadata = {
 
 export default function TermosPage() {
   return (
-    <div className="py-12 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-10 bg-white">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+        <nav className="flex items-center gap-2 text-[11px] text-zinc-500 mb-6">
+          <Link href="/" className="hover:text-zinc-950 transition-colors">
             Início
           </Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">Termos de Uso</span>
+          <span className="text-zinc-900 font-medium">Termos de Uso</span>
         </nav>
 
-        <header className="mb-10 pb-6 border-b border-slate-200">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-4">
-            <FileText className="w-4 h-4" />
-            <span>Condições Gerais de Serviço</span>
+        <header className="mb-8 pb-5 border-b border-zinc-200">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-200 mb-3">
+            <FileText className="w-3.5 h-3.5 opacity-70" />
+            <span>Condições de Uso</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 mb-1">
             Termos de Uso
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-xs text-zinc-500">
             Última atualização: Novembro de 2026
           </p>
         </header>
 
-        <div className="prose prose-slate max-w-none space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">1. Aceitação dos Termos</h2>
+        <div className="space-y-6 text-zinc-700 leading-relaxed text-sm">
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">1. Aceitação</h2>
             <p>
-              Ao acessar ou utilizar a plataforma <strong>BaixarReels</strong> (disponível no endereço eletrônico <code>https://www.baixarreels.bond</code>), você declara ter lido, compreendido e concordado expressamente com estes Termos de Uso. Caso discorde de qualquer disposição deste instrumento, solicitamos que interrompa imediatamente o uso do website.
+              O acesso e a utilização do <strong>BaixarReels</strong> implicam na aceitação integral das condições dispostas neste documento. Caso não concorde com os termos, encerre a utilização do serviço.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">2. Descrição do Serviço</h2>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">2. Finalidade e Limites de Uso</h2>
             <p>
-              O BaixarReels oferece aos usuários uma ferramenta gratuita de interface web para verificação de disponibilidade e download de arquivos de vídeo públicos veiculados nas redes sociais Instagram e Facebook. O serviço opera de maneira autônoma, sem exigir criação de conta de usuário ou download de aplicativos dedicados.
+              O BaixarReels fornece exclusivamente uma interface técnica para consulta e download de vídeos de acesso público disponíveis nas plataformas Instagram e Facebook. O usuário compromete-se a:
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">3. Uso Autorizado e Responsabilidades do Usuário</h2>
-            <p>
-              O usuário concorda em utilizar a ferramenta estritamente para finalidades legais e permitidas pela legislação brasileira e internacional. É expressamente proibido:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5">
-              <li>Utilizar o serviço para obter conteúdos que violem direitos de terceiros (propriedade intelectual, direitos de imagem ou privacidade).</li>
-              <li>Tentar contornar mecanismos de autenticação, barreiras de proteção DRM ou acessar perfis privados.</li>
-              <li>Realizar requisições automatizadas abusivas (scraping abusivo, ataques de negação de serviço ou sobrecarga intencional da infraestrutura).</li>
-              <li>Baixar conteúdos para redistribuição comercial, monetização não autorizada ou revenda.</li>
+            <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-zinc-600">
+              <li>Utilizar a ferramenta para fins pessoais ou de cópia de segurança autorizada.</li>
+              <li>Não utilizar o serviço para burlar restrições de contas privadas ou direitos autorais de terceiros.</li>
+              <li>Não sobrecarregar intencionalmente a infraestrutura através de scripts abusivos.</li>
             </ul>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">4. Propriedade Intelectual e Ausência de Vínculo</h2>
-            <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 space-y-2 text-sm">
-              <div className="flex items-center gap-2 font-bold text-slate-900">
-                <ShieldAlert className="w-4 h-4 text-slate-700" />
-                <span>Independência do Serviço</span>
-              </div>
-              <p>
-                O BaixarReels é uma iniciativa independente e não possui filiação, patrocínio, licenciamento ou qualquer relação oficial com a <strong>Meta Platforms, Inc.</strong>, o <strong>Instagram</strong> ou o <strong>Facebook</strong>. As marcas, logotipos e nomes citados pertencem aos seus respectivos titulares e são utilizados estritamente para identificação de compatibilidade técnica.
-              </p>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">3. Isenção de Vínculo com a Meta Platforms</h2>
+            <div className="p-3.5 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600 leading-relaxed">
+              O BaixarReels é uma ferramenta independente e não possui vínculo, parceria comercial, endosso ou afiliação oficial com a Meta Platforms, Inc., o Instagram ou o Facebook. As marcas citadas são de titularidade de seus respectivos proprietários e são empregadas unicamente para identificação de compatibilidade.
             </div>
-            <p>
-              A titularidade dos direitos autorais sobre qualquer vídeo processado permanece sob posse exclusiva do criador de conteúdo que realizou a publicação original. O BaixarReels não assume titularidade nem comercializa os arquivos.
-            </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">5. Isenção e Limitação de Responsabilidade</h2>
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">4. Propriedade Intelectual</h2>
             <p>
-              O serviço é disponibilizado &ldquo;como está&rdquo; (<em>as is</em>) e &ldquo;conforme disponível&rdquo; (<em>as available</em>). Não garantimos que a ferramenta funcionará ininterruptamente, livre de erros ou que qualquer link específico sempre terá opções de download disponíveis, visto que as redes sociais atualizam constantemente seus servidores e configurações de entrega.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">6. Notificações de Infração e Contato</h2>
-            <p>
-              Respeitamos integralmente os direitos de criadores. Se você é titular de direitos autorais de algum vídeo e deseja bloquear links ou reportar abusos, consulte as instruções detalhadas em nossa página de{" "}
-              <Link href="/copyright" className="text-blue-600 underline font-medium">
-                Direitos Autorais e DMCA
-              </Link>{" "}
-              ou entre em contato através de nossa página de{" "}
-              <Link href="/contato" className="text-blue-600 underline font-medium">
-                Contato
-              </Link>
-              .
+              A titularidade de qualquer obra audiovisual permanece integralmente sob posse do criador ou detentor original de direitos. O BaixarReels não comercializa vídeos nem reivindica qualquer direito sobre eles.
             </p>
           </section>
         </div>
@@ -107,4 +75,3 @@ export default function TermosPage() {
     </div>
   );
 }
-

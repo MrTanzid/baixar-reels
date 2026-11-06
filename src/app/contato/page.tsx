@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mail, Send, CheckCircle2, AlertCircle, HelpCircle, ShieldAlert } from "lucide-react";
+import { Mail, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 export default function ContatoPage() {
   const [formData, setFormData] = useState({
@@ -48,85 +48,85 @@ export default function ContatoPage() {
   };
 
   return (
-    <div className="py-12 bg-white">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-10 bg-white">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+        <nav className="flex items-center gap-2 text-[11px] text-zinc-500 mb-6">
+          <Link href="/" className="hover:text-zinc-950 transition-colors">
             Início
           </Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">Contato</span>
+          <span className="text-zinc-900 font-medium">Contato</span>
         </nav>
 
-        <header className="mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-4">
-            <Mail className="w-4 h-4" />
-            <span>Fale com a Equipe</span>
+        <header className="mb-8">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-200 mb-3">
+            <Mail className="w-3.5 h-3.5 opacity-70" />
+            <span>Suporte e Relatórios</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 mb-2">
             Contato e Relato de Abuso
           </h1>
-          <p className="text-slate-600 leading-relaxed">
-            Dúvidas, sugestões técnicas ou notificações sobre conteúdo e direitos autorais? Envie sua mensagem pelo formulário abaixo.
+          <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            Dúvidas operacionais, relatos de problemas ou notificações formais de direitos autorais.
           </p>
         </header>
 
         {status === "success" ? (
-          <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3 animate-in fade-in duration-200">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-6 h-6" />
+          <div className="p-6 rounded-xl bg-zinc-50 border border-zinc-200 text-center space-y-3 animate-in fade-in duration-150">
+            <div className="w-10 h-10 rounded-full bg-zinc-100 text-emerald-600 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold text-emerald-900">
-              Mensagem enviada com sucesso!
+            <h2 className="text-sm font-semibold text-zinc-900">
+              Mensagem enviada com sucesso
             </h2>
-            <p className="text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
-              Agradecemos pelo seu contato. Nossa equipe analisará sua solicitação e responderá o mais breve possível no e-mail informado.
+            <p className="text-xs text-zinc-600 max-w-sm mx-auto leading-relaxed">
+              Recebemos sua comunicação. Responderemos no endereço de e-mail informado caso necessário.
             </p>
-            <div className="pt-4">
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="px-5 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 font-semibold text-xs hover:bg-emerald-100 transition-colors"
+                className="px-4 py-1.5 rounded-lg bg-white border border-zinc-200 text-zinc-700 font-medium text-xs hover:bg-zinc-50 transition-colors"
               >
-                Enviar nova mensagem
+                Enviar outra mensagem
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
+          <form onSubmit={handleSubmit} className="p-5 sm:p-6 rounded-xl bg-zinc-50 border border-zinc-200 space-y-4">
             {status === "error" && feedbackMsg && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center gap-2.5"
+                className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                 <span>{feedbackMsg}</span>
               </div>
             )}
 
-            {/* Type selector */}
+            {/* Type */}
             <div>
-              <label htmlFor="contact-type" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                Motivo do Contato
+              <label htmlFor="contact-type" className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Motivo
               </label>
               <select
                 id="contact-type"
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                className="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+                className="w-full h-10 px-3 rounded-lg border border-zinc-300 bg-white text-zinc-900 text-xs focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/5 outline-none transition-all"
               >
-                <option value="support">Dúvida ou Suporte Geral</option>
-                <option value="bug">Relatar Erro / Vídeo que não baixa</option>
-                <option value="dmca">Direitos Autorais / Denúncia de Conteúdo (DMCA)</option>
+                <option value="support">Dúvida ou Suporte</option>
+                <option value="bug">Relato de Erro / Link não baixa</option>
+                <option value="dmca">Direitos Autorais / Notificação DMCA</option>
                 <option value="feedback">Sugestão de Melhoria</option>
               </select>
             </div>
 
             {/* Email */}
             <div>
-              <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                Seu E-mail para Retorno
+              <label htmlFor="contact-email" className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Seu E-mail
               </label>
               <input
                 id="contact-email"
@@ -134,50 +134,47 @@ export default function ContatoPage() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="seuemail@exemplo.com"
-                className="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+                className="w-full h-10 px-3 rounded-lg border border-zinc-300 bg-white text-zinc-900 text-xs placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/5 outline-none transition-all"
               />
-              <p className="text-xs text-slate-500 mt-1">
-                Utilizado exclusivamente para responder à sua solicitação. Não enviamos spam.
-              </p>
             </div>
 
-            {/* URL if relevant */}
+            {/* URL */}
             <div>
-              <label htmlFor="contact-url" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                Link do Reel (Opcional)
+              <label htmlFor="contact-url" className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Link do Reel (se aplicável)
               </label>
               <input
                 id="contact-url"
                 type="url"
                 value={formData.url}
                 onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                placeholder="https://www.instagram.com/reel/... ou https://www.facebook.com/reel/..."
-                className="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+                placeholder="https://www.instagram.com/reel/... ou facebook.com/reel/..."
+                className="w-full h-10 px-3 rounded-lg border border-zinc-300 bg-white text-zinc-900 text-xs placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/5 outline-none transition-all"
               />
             </div>
 
             {/* Message */}
             <div>
-              <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                Detalhes da Mensagem <span className="text-red-500">*</span>
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-zinc-700 mb-1.5">
+                Mensagem <span className="text-red-500">*</span>
               </label>
               <textarea
                 id="contact-message"
                 required
-                rows={5}
+                rows={4}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Descreva detalhadamente sua dúvida, o erro ocorrido ou a notificação legal de direitos autorais..."
-                className="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all resize-y"
+                placeholder="Descreva detalhadamente sua solicitação..."
+                className="w-full p-3 rounded-lg border border-zinc-300 bg-white text-zinc-900 text-xs placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-900/5 outline-none transition-all resize-y"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="w-full sm:w-auto px-8 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              className="px-5 h-10 rounded-lg bg-zinc-950 hover:bg-zinc-800 active:bg-black text-white font-medium text-xs transition-colors flex items-center justify-center gap-1.5 disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-zinc-950"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-3.5 h-3.5" />
               <span>{status === "submitting" ? "Enviando..." : "Enviar Mensagem"}</span>
             </button>
           </form>
@@ -186,4 +183,3 @@ export default function ContatoPage() {
     </div>
   );
 }
-

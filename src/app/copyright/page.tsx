@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldAlert, Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { ShieldAlert, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Direitos Autorais e Notificação DMCA | BaixarReels",
@@ -13,95 +13,81 @@ export const metadata: Metadata = {
 
 export default function CopyrightPage() {
   return (
-    <div className="py-12 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-10 bg-white">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/" className="hover:text-blue-600 transition-colors">
+        <nav className="flex items-center gap-2 text-[11px] text-zinc-500 mb-6">
+          <Link href="/" className="hover:text-zinc-950 transition-colors">
             Início
           </Link>
           <span>/</span>
-          <span className="text-slate-800 font-medium">Direitos Autorais</span>
+          <span className="text-zinc-900 font-medium">Direitos Autorais</span>
         </nav>
 
-        <header className="mb-10 pb-6 border-b border-slate-200">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-4">
-            <ShieldAlert className="w-4 h-4" />
-            <span>Proteção à Propriedade Intelectual</span>
+        <header className="mb-8 pb-5 border-b border-zinc-200">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-200 mb-3">
+            <ShieldAlert className="w-3.5 h-3.5 opacity-70" />
+            <span>Propriedade Intelectual</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
-            Direitos Autorais e Notificações DMCA
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 mb-1">
+            Direitos Autorais e DMCA
           </h1>
-          <p className="text-sm text-slate-500">
-            Procedimento oficial de notificação e remoção (Notice and Takedown)
+          <p className="text-xs text-zinc-500">
+            Procedimento formal para notificação e bloqueio de URLs
           </p>
         </header>
 
-        <div className="prose prose-slate max-w-none space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">
+        <div className="space-y-6 text-zinc-700 leading-relaxed text-sm">
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">
               1. Declaração de Princípios
             </h2>
             <p>
-              O <strong>BaixarReels</strong> respeita a propriedade intelectual de terceiros e espera que seus visitantes ajam em conformidade com as leis de direitos autorais aplicáveis no Brasil (Lei nº 9.610/1998) e internacionalmente (incluindo o Digital Millennium Copyright Act - DMCA).
+              O <strong>BaixarReels</strong> apoia e respeita integralmente os direitos de propriedade intelectual de criadores de conteúdo, agindo em estrita conformidade com a Lei de Direitos Autorais do Brasil (Lei nº 9.610/1998) e o Digital Millennium Copyright Act (DMCA).
             </p>
             <p>
-              Ressaltamos expressamente que o BaixarReels <strong>não hospeda nem transmite de forma permanente quaisquer arquivos de vídeo</strong>. A plataforma funciona estritamente como um intermediador tecnológico que localiza recursos públicos previamente disponibilizados na internet pelas plataformas oficiais.
+              Ressaltamos que a plataforma <strong>não hospeda nem replica de forma permanente nenhum arquivo em servidores próprios</strong>.
             </p>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">
-              2. Como enviar uma notificação de infração
+          <section className="space-y-2">
+            <h2 className="text-base font-bold text-zinc-900">
+              2. Procedimento de Notificação (Notice and Takedown)
             </h2>
             <p>
-              Caso você seja o detentor legítimo dos direitos autorais de um Reel ou represente formalmente o titular, e acredite que seu conteúdo não deva ser processado ou consultado através de nossa ferramenta, solicitamos que nos envie uma notificação por escrito contendo os seguintes elementos obrigatórios:
+              Se você é o titular de direitos autorais de um vídeo público do Instagram ou Facebook e não deseja que sua URL seja processada ou consultada em nosso sistema, forneça:
             </p>
-            <ol className="list-decimal pl-5 space-y-2">
-              <li>Identificação detalhada da obra protegida por direitos autorais supostamente violada.</li>
-              <li>A URL exata do Reel (Instagram ou Facebook) que você deseja bloquear no BaixarReels.</li>
-              <li>Seus dados de contato completos (nome completo, cargo ou relação com o titular, e-mail institucional e telefone).</li>
-              <li>Uma declaração de boa-fé afirmando que o uso contestado do material não foi autorizado pelo titular dos direitos ou pela lei.</li>
-              <li>Uma declaração sob pena de perjúrio de que as informações fornecidas na notificação são precisas e que você é o titular dos direitos ou está autorizado a agir em seu nome.</li>
-              <li>Assinatura física ou eletrônica da pessoa autorizada.</li>
+            <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600">
+              <li>Identificação clara da obra protegida por direitos autorais.</li>
+              <li>A URL exata do Reel a ser bloqueado.</li>
+              <li>Dados de contato para confirmação da titularidade.</li>
+              <li>Declaração de boa-fé afirmando que o uso contestado não foi autorizado.</li>
             </ol>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">
-              3. Canal de Envio e Prazo de Atendimento
+            <h2 className="text-base font-bold text-zinc-900">
+              3. Envio de Notificações
             </h2>
-            <p>
-              As notificações de infração de direitos autorais devem ser enviadas diretamente através do nosso formulário formal ou para o endereço de e-mail dedicado:
-            </p>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div>
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-                  E-mail Oficial para Assuntos de Copyright / DMCA
-                </span>
-                <span className="text-base font-bold text-blue-600">
+                <div className="font-semibold text-zinc-700 uppercase tracking-wide text-[10px]">
+                  E-mail Oficial DMCA
+                </div>
+                <div className="font-mono text-zinc-950 text-sm font-semibold">
                   dmca@baixarreels.bond
-                </span>
+                </div>
               </div>
               <Link
                 href="/contato"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors shadow-2xs"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-950 text-white font-medium hover:bg-zinc-800 transition-colors"
               >
-                <Mail className="w-4 h-4" />
-                Preencher formulário de denúncia
+                <Mail className="w-3.5 h-3.5" />
+                <span>Formulário de denúncia</span>
               </Link>
             </div>
-            <p className="text-xs text-slate-500">
-              Comprometemo-nos a responder e aplicar o bloqueio técnico da URL contestada em nossa plataforma em até 48 horas úteis após a confirmação da titularidade.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-slate-900">
-              4. Bloqueio Permanente de URLs
-            </h2>
-            <p>
-              Ao receber uma notificação válida, o BaixarReels inclui a URL e seu identificador em uma lista de exclusão estrita, impossibilitando novas consultas ou processamentos do referido vídeo através da nossa infraestrutura.
+            <p className="text-xs text-zinc-500">
+              A aplicação do bloqueio técnico da URL contestada é concluída em até 48 horas úteis após a confirmação.
             </p>
           </section>
         </div>
@@ -109,4 +95,3 @@ export default function CopyrightPage() {
     </div>
   );
 }
-

@@ -11,28 +11,34 @@ export function Logo({ className = "", showText = true }: LogoProps) {
     <Link
       href="/"
       aria-label="BaixarReels - Página Inicial"
-      className={`inline-flex items-center gap-2.5 group transition-opacity hover:opacity-90 ${className}`}
+      className={`inline-flex items-center gap-3 group transition-opacity hover:opacity-90 ${className}`}
     >
-      <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm transition-transform duration-150 group-hover:scale-105">
+      {/* Precision Mechanical Aperture Mark */}
+      <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-150 group-hover:scale-[1.02]">
         <svg
-          className="w-5 h-5"
           viewBox="0 0 24 24"
           fill="none"
+          className="w-4 h-4 text-zinc-400 group-hover:text-zinc-200 transition-colors"
+          strokeWidth="1.5"
           stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
         >
-          <circle cx="12" cy="12" r="10" />
-          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+          <circle cx="12" cy="12" r="9" stroke="currentColor" className="opacity-40" />
+          <circle cx="12" cy="12" r="5" stroke="currentColor" className="opacity-70" />
+          <circle cx="12" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="17.5" r="0.8" fill="currentColor" stroke="none" />
+          <circle cx="6.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
+          <polygon points="10.5,9.5 14.5,12 10.5,14.5" fill="#2563eb" stroke="none" />
         </svg>
       </div>
+
       {showText && (
-        <span className="text-xl font-bold tracking-tight text-gray-900">
-          Baixar<span className="text-blue-600">Reels</span>
+        <span className="flex items-center gap-1.5 font-bold tracking-tight text-zinc-950 text-base">
+          <span>Baixar</span>
+          <span className="text-zinc-500 font-normal">Reels</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 ml-0.5" />
         </span>
       )}
     </Link>
   );
 }
-

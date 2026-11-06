@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #111827;
+  --background: #fafafa;
+  --foreground: #09090b;
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --card: #ffffff;
-  --card-foreground: #111827;
-  --muted: #64748b;
-  --muted-light: #f1f5f9;
-  --border: #e2e8f0;
-  --success: #16a34a;
-  --error: #dc2626;
+  --card-foreground: #09090b;
+  --muted: #52525b;
+  --muted-light: #f4f4f5;
+  --border: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --success: #15803d;
+  --error: #b91c1c;
 }
 
 @theme {
@@ -24,9 +25,11 @@
   --color-muted: var(--muted);
   --color-muted-light: var(--muted-light);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
   --color-success: var(--success);
   --color-error: var(--error);
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
@@ -37,6 +40,7 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Accessible focus styling */
@@ -48,4 +52,21 @@ body {
 /* Tabular numerals for timestamps and counters */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Mechanical keycap styling for keyboard shortcuts */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #71717a;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 4px;
+  padding: 2px 4px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
 }

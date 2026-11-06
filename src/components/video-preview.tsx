@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, RefreshCw, CheckCircle2, Video, Clock, ShieldCheck, ExternalLink } from "lucide-react";
+import { Download, RefreshCw, Check, Clock, Video } from "lucide-react";
+import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 export interface VideoMetadataResult {
   title?: string | null;
@@ -22,7 +23,6 @@ interface VideoPreviewProps {
 export function VideoPreview({ video, onReset }: VideoPreviewProps) {
   const [downloading, setDownloading] = useState(false);
 
-  // Format seconds to mm:ss
   const formatDuration = (seconds?: number | null) => {
     if (!seconds || seconds <= 0) return null;
     const mins = Math.floor(seconds / 60);
@@ -33,7 +33,6 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
   const handleDownload = () => {
     setDownloading(true);
     if (video.downloadUrl) {
-      // Direct or signed proxy download
       const anchor = document.createElement("a");
       anchor.href = video.downloadUrl;
       anchor.target = "_blank";
@@ -43,31 +42,17 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
       anchor.click();
       document.body.removeChild(anchor);
     } else if (video.jobId) {
-      // Use internal download endpoint
       window.open(`/api/v1/jobs/${video.jobId}/download`, "_blank");
     }
     setTimeout(() => setDownloading(false), 2000);
   };
 
-  const platformLabel =
-    video.platform === "instagram"
-      ? "Instagram Reel"
-      : video.platform === "facebook"
-      ? "Facebook Reel"
-      : "Reel";
-
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden animate-in fade-in duration-200">
-      {/* Success banner */}
-      <div className="bg-emerald-50 border-b border-emerald-100 px-6 py-3 flex items-center gap-2.5 text-emerald-800 text-sm font-medium">
-        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-        <span>Vídeo disponível para baixar</span>
-      </div>
-
-      <div className="p-6 sm:p-8">
-        <div className="flex flex-col sm:flex-row gap-6 items-start">
-          {/* Thumbnail Preview */}
-          <div className="relative w-full sm:w-48 aspect-[9/16] sm:aspect-square max-h-64 sm:max-h-none rounded-xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
+    <div className="w-full bg-white rounded-xl border border-zinc-200 shadow-2xs overflow-hidden animate-in fade-in duration-200">
+      <div className="p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row gap-4 items-start">
+          {/* Thumbnail Module */}
+          <div className="relative w-full sm:w-36 aspect-[9/16] sm:aspect-square rounded-lg bg-zinc-100 border border-zinc-200 overflow-hidden shrink-0 flex items-center justify-center">
             {video.thumbnail ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -77,65 +62,67 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
                 loading="lazy"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center text-slate-400 p-4 text-center">
-                <Video className="w-10 h-10 mb-2 stroke-1" />
-                <span className="text-xs">Prévia indisponível</span>
+              <div className="flex flex-col items-center justify-center text-zinc-400 p-2 text-center">
+                <Video className="w-6 h-6 mb-1 stroke-1" />
+                <span className="text-[10px]">Sem prévia</span>
               </div>
             )}
-            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-sm">
-              {platformLabel}
-            </span>
+
+            <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-zinc-950/80 text-white text-[10px] font-mono tracking-tight flex items-center gap-1 backdrop-blur-xs">
+              {video.platform === "instagram" ? (
+                <InstagramIcon className="w-2.5 h-2.5" />
+              ) : (
+                <FacebookIcon className="w-2.5 h-2.5" />
+              )}
+              <span>{video.platform}</span>
+            </div>
           </div>
 
-          {/* Details & Actions */}
-          <div className="flex-1 flex flex-col justify-between w-full h-full">
-            <div className="space-y-3">
-              <h3 className="text-base sm:text-lg font-semibold text-slate-900 line-clamp-2 leading-snug">
-                {video.title || `Vídeo ${platformLabel} verificado`}
+          {/* Details & Download Action */}
+          <div className="flex-1 flex flex-col justify-between w-full h-full min-h-[140px]">
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold text-zinc-900 line-clamp-2 leading-snug">
+                {video.title || "Reel público verificado"}
               </h3>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-mono">
                 {video.duration ? (
-                  <span className="inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-md font-medium tabular-nums">
-                    <Clock className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="inline-flex items-center gap-1 bg-zinc-100 px-2 py-0.5 rounded text-[11px] tabular-nums">
+                    <Clock className="w-3 h-3 text-zinc-400" />
                     {formatDuration(video.duration)}
                   </span>
                 ) : null}
 
-                <span className="inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-md font-medium">
-                  Formato: {video.outputFormat || "MP4 (HD)"}
+                <span className="bg-zinc-100 px-2 py-0.5 rounded text-[11px]">
+                  {video.outputFormat || "MP4"}
                 </span>
 
-                <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  Verificado e Seguro
+                <span className="text-emerald-700 text-[11px] flex items-center gap-1">
+                  <Check className="w-3 h-3" />
+                  Pronto para download
                 </span>
               </div>
-
-              <p className="text-xs text-slate-500 leading-relaxed pt-1">
-                Lembre-se de respeitar os direitos autorais do criador original ao salvar este conteúdo.
-              </p>
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-6 mt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+            <div className="pt-4 mt-2 border-t border-zinc-100 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleDownload}
                 disabled={downloading}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 active:bg-blue-800 transition-all shadow-sm disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-950 text-white font-medium text-xs hover:bg-zinc-800 active:bg-black transition-colors disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-zinc-950"
               >
-                <Download className="w-4 h-4" />
-                {downloading ? "Iniciando download..." : "Baixar vídeo"}
+                <Download className="w-3.5 h-3.5" />
+                {downloading ? "Iniciando..." : "Baixar vídeo"}
               </button>
 
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium text-sm hover:bg-slate-50 active:bg-slate-100 transition-colors focus-visible:ring-2 focus-visible:ring-slate-300"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-zinc-600 font-medium text-xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors"
               >
-                <RefreshCw className="w-4 h-4 text-slate-500" />
-                Novo download
+                <RefreshCw className="w-3 h-3 text-zinc-400" />
+                Outro link
               </button>
             </div>
           </div>
@@ -144,4 +131,3 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
     </div>
   );
 }
-
