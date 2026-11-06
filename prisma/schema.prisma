@@ -1,0 +1,108 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum JobStatus {
+  PENDING
+  VALIDATING
+  PROCESSING
+  COMPLETED
+  FAILED
+  EXPIRED
+  UNAVAILABLE
+}
+
+model Platform {
+  id        String          @id @default(uuid())
+  name      String          @unique
+  slug      String          @unique
+  isActive  Boolean         @default(true)
+  jobs      ProcessingJob[]
+  createdAt DateTime        @default(now())
+
+  @@map("platforms")
+}
+
+model ProcessingJob {
+  id                String            @id @default(uuid())
+  platformId        String
+  sourceUrlHash     String
+  status            JobStatus         @default(PENDING)
+  providerName      String?
+  videoTitle        String?
+  thumbnailUrl      String?
+  videoDuration     Int?
+  outputFormat      String?           @default("MP4")
+  downloadUrl       String?
+  downloadAvailable Boolean           @default(false)
+  expiresAt         DateTime
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  platform          Platform          @relation(fields: [platformId], references: [id])
+  downloadEvents    DownloadEvent[]
+  processingErrors  ProcessingError[]
+
+  @@index([status, createdAt])
+  @@index([expiresAt])
+  @@index([platformId])
+  @@index([sourceUrlHash])
+  @@map("processing_jobs")
+}
+
+model DownloadEvent {
+  id             String        @id @default(uuid())
+  jobId          String
+  downloadStatus String
+  fileSize       BigInt?
+  ipHash         String?
+  createdAt      DateTime      @default(now())
+  job            ProcessingJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, createdAt])
+  @@map("download_events")
+}
+
+model ProcessingError {
+  id           String        @id @default(uuid())
+  jobId        String?
+  errorCode    String
+  safeMessage  String
+  providerName String?
+  createdAt    DateTime      @default(now())
+  job          ProcessingJob? @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([errorCode, createdAt])
+  @@map("processing_errors")
+}
+
+model RateLimitEvent {
+  id           String   @id @default(uuid())
+  ipHash       String
+  endpoint     String
+  requestCount Int      @default(1)
+  windowStart  DateTime @default(now())
+  expiresAt    DateTime
+
+  @@index([ipHash, endpoint])
+  @@index([expiresAt])
+  @@map("rate_limit_events")
+}
+
+model FeedbackReport {
+  id        String   @id @default(uuid())
+  type      String   // "support", "bug", "dmca", "feedback"
+  email     String?
+  url       String?
+  message   String
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+
+  @@index([type, status])
+  @@map("feedback_reports")
+}
+
