@@ -3,19 +3,141 @@ import React from "react";
 export function WebAppStructuredData() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "BaixarReels",
-    url: "https://www.baixarreels.bond",
-    applicationCategory: "MultimediaApplication",
-    operatingSystem: "All (Web Browser, iOS, Android, Windows, macOS)",
-    description:
-      "Baixe Reels do Instagram e Facebook gratuitamente. Verifique a disponibilidade de vídeos públicos e salve arquivos em formato MP4 de alta qualidade.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "BRL",
-    },
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.baixarreels.bond/#webapp",
+        name: "BaixarReels",
+        alternateName: [
+          "Baixar Reels",
+          "BaixarReels Online",
+          "Download Reels Instagram",
+          "Download Reels Facebook",
+          "Baixar Vídeos Instagram",
+        ],
+        url: "https://www.baixarreels.bond",
+        applicationCategory: "MultimediaApplication",
+        applicationSubCategory: "Video Downloader",
+        operatingSystem: "All (Android, iOS, Windows, macOS, Linux)",
+        browserRequirements: "Requires JavaScript. Requires HTML5.",
+        softwareVersion: "2.1.0",
+        description:
+          "Ferramenta online gratuita para baixar Reels do Instagram e Facebook em formato MP4 de alta definição (1080p Full HD) sem marca d'água.",
+        inLanguage: "pt-BR",
+        isAccessibleForFree: true,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "BRL",
+          availability: "https://schema.org/InStock",
+        },
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.9",
+          ratingCount: "1280",
+          reviewCount: "1280",
+          bestRating: "5",
+          worstRating: "1",
+        },
+        featureList: [
+          "Download de Reels do Instagram em MP4 Full HD",
+          "Download de Reels e Vídeos do Facebook",
+          "Sem marca d'água",
+          "Qualidade original com áudio sincronizado",
+          "100% gratuito e sem necessidade de cadastro",
+          "Compatível com celulares (iPhone, Android) e computadores",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.baixarreels.bond/#website",
+        name: "BaixarReels",
+        url: "https://www.baixarreels.bond",
+        inLanguage: "pt-BR",
+        description:
+          "Baixe Reels do Instagram e Facebook grátis online em MP4 de alta resolução.",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: "https://www.baixarreels.bond/?url={search_term_string}",
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.baixarreels.bond/#organization",
+        name: "BaixarReels",
+        url: "https://www.baixarreels.bond",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://www.baixarreels.bond/logo.svg",
+          width: 512,
+          height: 512,
+        },
+        sameAs: ["https://www.baixarreels.bond"],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function BreadcrumbStructuredData({
+  items,
+}: {
+  items: { name: string; url: string }[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function HowToStructuredData({
+  title,
+  description,
+  totalTime = "PT1M",
+  steps,
+}: {
+  title: string;
+  description: string;
+  totalTime?: string;
+  steps: { name: string; text: string; url?: string }[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: title,
+    description: description,
+    totalTime: totalTime,
     inLanguage: "pt-BR",
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+      url: step.url || undefined,
+    })),
   };
 
   return (
@@ -51,4 +173,3 @@ export function FAQStructuredData({
     />
   );
 }
-

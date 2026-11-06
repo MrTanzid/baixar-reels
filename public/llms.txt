@@ -1,0 +1,26 @@
+# BaixarReels - Downloader de Reels do Instagram e Facebook
+
+> BaixarReels (https://www.baixarreels.bond) é uma ferramenta web online gratuita para baixar Reels do Instagram e Facebook em MP4 de alta definição (1080p Full HD) sem marca d'água.
+
+## Recursos Principais
+- **Download de Reels do Instagram**: Baixe vídeos públicos do Instagram diretamente via link nos formatos /reel/ e /reels/.
+- **Download de Reels do Facebook**: Suporte a links /reel/, /share/r/ e fb.watch.
+- **Qualidade Original**: Suporte a resoluções até 1080p Full HD com áudio original sincronizado.
+- **Sem Marca d'Água**: O vídeo baixado é entregue limpo, sem marcas d'água adicionais.
+- **100% Gratuito e Ilimitado**: Sem cobranças, planos premium ou necessidade de login/cadastro.
+- **Multiplataforma**: Compatível com navegadores móveis (Safari no iPhone, Chrome no Android) e computadores (Windows, Mac, Linux).
+
+## Como Funciona
+1. O usuário copia o link do Reel público no Instagram ou Facebook.
+2. Cola a URL na caixa de pesquisa do BaixarReels.
+3. Clica em "Baixar" para processar o link e salvar o arquivo MP4 diretamente no dispositivo.
+
+## Páginas Oficiais
+- Início: https://www.baixarreels.bond
+- Downloader do Instagram: https://www.baixarreels.bond/instagram
+- Downloader do Facebook: https://www.baixarreels.bond/facebook
+- Guia Instagram: https://www.baixarreels.bond/como-baixar-reels-do-instagram
+- Guia Facebook: https://www.baixarreels.bond/como-baixar-reels-do-facebook
+- Política de Privacidade: https://www.baixarreels.bond/privacidade
+- Termos de Uso: https://www.baixarreels.bond/termos
+- Contato: https://www.baixarreels.bond/contato

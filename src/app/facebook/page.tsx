@@ -2,20 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight } from "lucide-react";
+import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels do Facebook Grátis e Online | BaixarReels",
+  title: "Baixar Reels do Facebook Grátis em MP4 Alta Resolução | BaixarReels",
   description:
-    "Veja como baixar vídeos do Facebook Reels online. Cole o link e verifique as opções de download disponíveis de forma rápida, segura e gratuita.",
+    "Baixe Reels e vídeos do Facebook grátis online em MP4 alta definição sem marca d'água. Compatível com Android, iPhone e PC. Suporta links /reel/, /share/r/ e fb.watch.",
+  keywords: [
+    "baixar reels facebook",
+    "baixar reels do facebook",
+    "download reels facebook",
+    "baixar vídeo facebook",
+    "salvar reels facebook",
+    "baixar reels facebook online gratis",
+    "baixar reels facebook mp4",
+    "baixar reels facebook hd",
+    "baixar video facebook fb.watch",
+  ],
   alternates: {
     canonical: "https://www.baixarreels.bond/facebook",
   },
   openGraph: {
-    title: "Baixar Reels do Facebook Grátis e Online | BaixarReels",
+    title: "Baixar Reels do Facebook Grátis em MP4 Alta Resolução | BaixarReels",
     description:
-      "Baixe vídeos do Facebook Reels online de maneira rápida, fácil e sem necessidade de cadastro.",
+      "Baixe vídeos e Reels do Facebook online em MP4 sem marca d'água de forma rápida, segura e gratuita.",
     url: "https://www.baixarreels.bond/facebook",
     locale: "pt_BR",
     type: "website",
@@ -26,28 +38,46 @@ const facebookFaqs = [
   {
     question: "Como copiar o link de um Reel no Facebook?",
     answer:
-      "No app do Facebook, abra o Reel desejado, toque no botão 'Compartilhar' (ícone de seta) e selecione 'Copiar link'. No computador, basta copiar a URL da barra do navegador.",
+      "No aplicativo do Facebook, abra o Reel desejado, toque no botão 'Compartilhar' (ícone de seta) e selecione 'Copiar link'. No computador, clique com o botão direito no vídeo ou copie a URL diretamente da barra de endereço.",
   },
   {
-    question: "Quais links do Facebook são aceitos?",
+    question: "Quais links do Facebook são aceitos pelo BaixarReels?",
     answer:
-      "Suportamos links do tipo facebook.com/reel/, links móveis /share/r/ e links curtos oficiais fb.watch.",
+      "Suportamos links do tipo facebook.com/reel/, links de compartilhamento mobile facebook.com/share/r/ e links curtos oficiais fb.watch. Todos os formatos públicos são reconhecidos automaticamente.",
   },
   {
-    question: "Posso baixar Reels de perfis ou grupos privados?",
+    question: "Os vídeos do Facebook são baixados em alta qualidade (HD)?",
     answer:
-      "Não. Processamos exclusivamente Reels com configuração de privacidade pública, sem violar as regras de acesso das contas.",
+      "Sim. Nosso downloader prioriza a versão em Alta Qualidade (HD / 1080p ou 720p) disponibilizada pelo Facebook, entregando o arquivo em formato MP4 limpo.",
+  },
+  {
+    question: "Como salvar vídeos do Facebook no iPhone (iOS)?",
+    answer:
+      "Cole o link no BaixarReels pelo Safari e toque em Baixar. Quando o arquivo for baixado, abra a pasta de Downloads no Safari, toque no vídeo, selecione Compartilhar e clique em 'Salvar Vídeo' para transferir para o app Fotos.",
+  },
+  {
+    question: "Posso baixar Reels de perfis ou grupos privados do Facebook?",
+    answer:
+      "Não. Por motivos estritos de segurança e privacidade dos membros, o BaixarReels processa somente Reels e publicações com configuração de privacidade pública.",
   },
   {
     question: "Preciso fazer login na minha conta do Facebook?",
     answer:
-      "Não. O BaixarReels não requer nenhuma credencial de login ou senha para funcionar.",
+      "Não. O BaixarReels nunca solicita credenciais de login, senhas ou tokens de acesso. Você pode baixar vídeos de forma 100% anônima e gratuita.",
   },
 ];
 
 export default function FacebookPage() {
   return (
     <div className="flex flex-col">
+      {/* Breadcrumb Structured Data */}
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Início", url: "https://www.baixarreels.bond" },
+          { name: "Facebook Reels", url: "https://www.baixarreels.bond/facebook" },
+        ]}
+      />
+
       {/* Hero & Downloader with TTech Ambient Grid & Glow */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
@@ -64,15 +94,23 @@ export default function FacebookPage() {
             Baixar Reels do Facebook.
           </h1>
 
-          <p className="max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Baixe vídeos do Facebook Reels online de maneira rápida e fácil. Salve conteúdos públicos em MP4 diretamente no seu smartphone ou computador.
+          <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Baixe vídeos e Reels do Facebook online em alta definição MP4 de maneira rápida, fácil e gratuita. Sem programas instalados, sem marca d&apos;água e sem necessidade de login.
           </p>
 
           <div className="w-full pt-2">
             <Downloader
               initialPlatform="facebook"
-              placeholderText="Cole o link do Facebook Reel (ex: facebook.com/reel/...)"
+              placeholderText="Cole o link do Facebook Reel (ex: facebook.com/reel/... ou fb.watch/...)"
             />
+          </div>
+
+          {/* Quick Answer Block / Featured Snippet Target */}
+          <div className="max-w-2xl mx-auto mt-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-white">Como baixar Reels do Facebook:</strong> Para baixar um Reel do Facebook, toque no botão Compartilhar da publicação e clique em <em>Copiar link</em>. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique no botão <strong>Baixar</strong> para salvar o vídeo original em MP4 com áudio sincronizado.
+            </div>
           </div>
         </div>
       </section>
@@ -82,18 +120,21 @@ export default function FacebookPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
-              <h2 className="text-xl font-bold font-mono text-white">
-                Instruções de download
+              <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider">
+                Instruções Práticas
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Como baixar vídeos e Reels do Facebook
               </h2>
               <div className="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 <p>
-                  1. <strong className="text-zinc-200">Copie o link:</strong> No Facebook, toque em Compartilhar no Reel e selecione <em>Copiar link</em>.
+                  1. <strong className="text-zinc-200">Copie o link do Facebook:</strong> No app do Facebook ou navegador web, toque em Compartilhar no vídeo ou Reel público e clique em <em>Copiar link</em>.
                 </p>
                 <p>
-                  2. <strong className="text-zinc-200">Cole no BaixarReels:</strong> Insira a URL copiada no campo de busca acima.
+                  2. <strong className="text-zinc-200">Cole no BaixarReels:</strong> Cole a URL (suporta <code>facebook.com/reel/</code>, <code>fb.watch</code> e <code>/share/r/</code>) no campo acima e clique em <strong className="text-[#a7f432]">Baixar</strong>.
                 </p>
                 <p>
-                  3. <strong className="text-zinc-200">Conclua o download:</strong> Clique em <em className="text-[#a7f432]">Baixar</em> para salvar o arquivo de vídeo MP4 em alta resolução.
+                  3. <strong className="text-zinc-200">Salve o arquivo MP4:</strong> Escolha a qualidade (HD ou SD) e grave o arquivo diretamente no seu celular ou computador.
                 </p>
               </div>
 
@@ -102,7 +143,7 @@ export default function FacebookPage() {
                   href="/como-baixar-reels-do-facebook"
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432] hover:underline transition-colors"
                 >
-                  <span>Ver tutorial completo para Facebook</span>
+                  <span>Ver guia completo com passo a passo ilustrado</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -110,24 +151,28 @@ export default function FacebookPage() {
 
             <div className="bg-[#0c0c0c] p-6 rounded-2xl border border-[#1f1f1f] space-y-4 shadow-sm">
               <div className="text-xs font-bold uppercase font-mono tracking-wider text-[#a7f432]">
-                Recursos para Facebook
+                Compatibilidade Facebook
               </div>
               <ul className="space-y-3 text-xs text-zinc-400">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Reconhecimento automático de links móveis (<code>/share/r/</code>)</span>
+                  <span>Suporte a links diretos <code>facebook.com/reel/</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Download direto no formato universal MP4</span>
+                  <span>Suporte a links móveis <code>facebook.com/share/r/</code> e <code>fb.watch</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Compatível com Android, iOS, Windows e macOS</span>
+                  <span>Opções de download em Alta Qualidade (HD) e Qualidade Padrão (SD)</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <span>Sem marca d&apos;água e com áudio preservado</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Lock className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-                  <span>Sem login: total proteção da sua conta</span>
+                  <span>Totalmente seguro: sem login ou senha do Facebook</span>
                 </li>
               </ul>
             </div>
@@ -135,15 +180,61 @@ export default function FacebookPage() {
         </div>
       </section>
 
-      {/* Cross link to Instagram */}
-      <section className="py-10 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+      {/* Device Instructions for Facebook */}
+      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="mb-10 text-center sm:text-left">
+            <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
+              Guia por Dispositivo
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              Salvar Reels do Facebook no Smartphone e PC
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Smartphone className="w-4 h-4" />
+                <span>iPhone / iPad (iOS)</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Use o Safari para abrir o BaixarReels, cole o link do Facebook e baixe o MP4. Abra o arquivo em Downloads, selecione Compartilhar e clique em <strong className="text-zinc-200">&apos;Salvar Vídeo&apos;</strong> para enviar para a galeria do Fotos.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Smartphone className="w-4 h-4" />
+                <span>Android (Chrome)</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Cole a URL do Facebook no navegador Chrome. O download inicia de imediato e o vídeo é salvo automaticamente na pasta <strong className="text-zinc-200">Downloads</strong> para assistir offline quando quiser.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Monitor className="w-4 h-4" />
+                <span>Computador Desktop</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Copie a URL da publicação na barra de endereços do Facebook web, insira no BaixarReels e faça o download em MP4 HD no Chrome, Firefox ou Edge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Cross Link to Instagram */}
+      <section className="py-10 bg-black border-b border-[#1f1f1f]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-sm font-semibold text-white">
-              Precisa baixar vídeos do Instagram?
+              Quer baixar vídeos do Instagram Reels?
             </div>
             <div className="text-xs text-zinc-400">
-              Ferramenta otimizada para Reels públicos da rede social.
+              Processamento rápido para links públicos do Instagram com áudio sincronizado.
             </div>
           </div>
           <Link
@@ -151,7 +242,7 @@ export default function FacebookPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-[#a7f432]/40 text-zinc-200 hover:text-[#a7f432] text-xs font-mono font-medium transition-all shadow-2xs"
           >
             <InstagramIcon className="w-4 h-4 text-[#a7f432]" />
-            <span>Acessar baixador de Instagram</span>
+            <span>Baixar Reels do Instagram</span>
           </Link>
         </div>
       </section>
@@ -159,8 +250,8 @@ export default function FacebookPage() {
       {/* FAQ */}
       <FAQ
         items={facebookFaqs}
-        title="Dúvidas sobre Facebook Reels"
-        description="Perguntas frequentes sobre o download de vídeos e Reels do Facebook."
+        title="Dúvidas frequentes sobre baixar Reels do Facebook"
+        description="Esclarecimentos sobre formatos, segurança, links do Facebook e qualidade de imagem."
       />
     </div>
   );

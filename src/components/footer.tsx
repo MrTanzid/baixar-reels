@@ -13,7 +13,7 @@ export function Footer() {
           <div className="space-y-3">
             <Logo />
             <p className="text-zinc-500 leading-relaxed text-[11px] pt-1">
-              Ferramenta rápida e independente para verificação e download de Reels públicos do Instagram e Facebook.
+              Downloader independente de Reels públicos do Instagram e Facebook. Baixe vídeos em MP4 Full HD sem marca d&apos;água e com áudio original.
             </p>
             <div className="text-[11px] font-mono text-zinc-500">
               Disponível em <span className="text-[#a7f432]">Português (Brasil)</span>
@@ -31,7 +31,7 @@ export function Footer() {
           {/* Ferramentas */}
           <div className="space-y-2.5">
             <div className="text-white font-mono font-semibold text-xs tracking-wide">
-              Ferramentas
+              Ferramentas Principais
             </div>
             <ul className="space-y-2 text-[11px]">
               <li>
@@ -46,12 +46,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/como-baixar-reels-do-instagram" className="hover:text-[#a7f432] transition-colors">
-                  Como baixar no Instagram
+                  Como Baixar Reels no Celular e PC
                 </Link>
               </li>
               <li>
                 <Link href="/como-baixar-reels-do-facebook" className="hover:text-[#a7f432] transition-colors">
-                  Como baixar no Facebook
+                  Como Baixar Reels do Facebook
                 </Link>
               </li>
             </ul>
@@ -80,7 +80,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/contato" className="hover:text-[#a7f432] transition-colors">
-                  Relatar Abuso
+                  Contato &amp; Relatar Abuso
                 </Link>
               </li>
             </ul>
@@ -97,8 +97,35 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Popular Search Keywords / Topics Pill Cloud for Internal Relevance */}
+        <div className="mt-10 pt-6 border-t border-[#1f1f1f]">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+            Pesquisas Frequentes
+          </div>
+          <div className="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+            <Link href="/" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              baixar reels grátis
+            </Link>
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              baixar reels instagram 1080p
+            </Link>
+            <Link href="/facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              baixar reels facebook sem marca d&apos;água
+            </Link>
+            <Link href="/como-baixar-reels-do-instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              como salvar reels no iphone
+            </Link>
+            <Link href="/como-baixar-reels-do-facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              como baixar video facebook celular
+            </Link>
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+              download reels instagram mp4
+            </Link>
+          </div>
+        </div>
+
         {/* Disclaimer & Copyright */}
-        <div className="mt-12 pt-6 border-t border-[#1f1f1f] text-[11px] text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="mt-8 pt-6 border-t border-[#1f1f1f] text-[11px] text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
             O BaixarReels não é afiliado ou endossado pela Meta Platforms, Instagram ou Facebook.
           </p>

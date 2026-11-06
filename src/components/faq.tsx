@@ -2,42 +2,48 @@
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { FAQStructuredData } from "@/components/structured-data";
 
-interface FAQItem {
+export interface FAQItem {
   question: string;
   answer: string;
 }
 
-const defaultFaqs: FAQItem[] = [
+export const defaultFaqs: FAQItem[] = [
   {
     question: "O BaixarReels é gratuito?",
     answer:
-      "Sim. O serviço é totalmente gratuito, sem assinaturas, sem limite diário de uso e sem necessidade de criar contas ou fornecer dados pessoais.",
+      "Sim. O serviço é totalmente gratuito, sem cobranças, sem limite diário de downloads e sem necessidade de criar contas ou fornecer senhas.",
   },
   {
-    question: "Preciso instalar algum software ou extensão?",
+    question: "Os Reels são baixados com áudio original e sem marca d'água?",
     answer:
-      "Não. O BaixarReels opera 100% no seu navegador (Chrome, Safari, Firefox, Edge), tanto em celulares (Android e iOS) quanto em computadores.",
+      "Sim. O arquivo de vídeo MP4 entregue mantém a faixa de áudio sincronizada e não possui nenhuma marca d'água ou logotipo adicionado.",
   },
   {
-    question: "Como salvar Reels no iPhone ou iPad?",
+    question: "Como baixar Reels no celular (iPhone e Android)?",
     answer:
-      "No Safari, cole o link e toque em Baixar. O arquivo MP4 será baixado na pasta Downloads do navegador. Em seguida, toque no arquivo baixado, selecione Compartilhar e toque em 'Salvar Vídeo' para transferi-lo para a galeria de Fotos.",
+      "Basta copiar o link do Reel no aplicativo do Instagram ou Facebook, abrir o BaixarReels no navegador do celular (Safari ou Chrome), colar o link e tocar em Baixar. No iPhone, após o download no Safari, toque no arquivo e escolha 'Salvar Vídeo' para mover para a galeria de Fotos.",
   },
   {
-    question: "É possível baixar vídeos de contas ou perfis privados?",
+    question: "Quais formatos e resoluções são suportados?",
     answer:
-      "Não. A ferramenta processa exclusivamente conteúdos com nível de privacidade público. Não burlamos travas de segurança nem acessamos perfis fechados.",
+      "Suportamos o formato universal MP4 em resoluções de até 1080p Full HD e 720p HD, garantindo compatibilidade imediata com qualquer player de vídeo ou rede social.",
   },
   {
-    question: "Os arquivos baixados possuem áudio?",
+    question: "Preciso instalar algum aplicativo ou extensão?",
     answer:
-      "Sim. O arquivo MP4 preserva a faixa sonora original do Reel com áudio sincronizado.",
+      "Não. O BaixarReels funciona 100% online no seu navegador (Chrome, Safari, Edge, Firefox). Não há necessidade de instalar extensões, plugins ou apps de terceiros.",
   },
   {
-    question: "O BaixarReels armazena cópias dos vídeos?",
+    question: "É possível baixar Reels de contas privadas?",
     answer:
-      "Não mantemos cópias permanentes em servidores. Todo o processamento é temporário e descartado após a conclusão.",
+      "Não. Por respeito estrito às políticas de privacidade das plataformas e à segurança dos criadores, o BaixarReels processa exclusivamente publicações com visibilidade pública.",
+  },
+  {
+    question: "É seguro usar o BaixarReels?",
+    answer:
+      "Sim. Nossa conexão é totalmente protegida por criptografia SSL (HTTPS). Não armazenamos suas informações pessoais, senhas ou histórico de downloads.",
   },
 ];
 
@@ -60,6 +66,7 @@ export function FAQ({
 
   return (
     <section id="faq" className="py-16 bg-black border-t border-[#1f1f1f]">
+      <FAQStructuredData items={items} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
           <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">

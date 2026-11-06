@@ -28,24 +28,38 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.baixarreels.bond"),
   title: {
-    default: "Baixar Reels Grátis | Instagram e Facebook - BaixarReels",
+    default: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD - BaixarReels",
     template: "%s | BaixarReels",
   },
   description:
-    "Baixe Reels do Instagram e Facebook gratuitamente. Cole o link do vídeo e verifique as opções disponíveis de forma simples e rápida.",
+    "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água. Rápido, seguro e sem cadastro. Compatível com celular (Android, iPhone) e PC.",
   keywords: [
     "baixar reels",
     "baixar reels instagram",
     "baixar reels do instagram",
     "baixar reels facebook",
     "baixar reels do facebook",
+    "download reels instagram",
     "baixar vídeo instagram",
     "baixar vídeo facebook",
-    "baixar vídeos online",
+    "salvar reels",
+    "baixar reels online gratis",
+    "baixar reels sem marca d'agua",
+    "baixar reels mp4",
+    "baixar reels hd 1080p",
+    "baixar videos online",
   ],
-  authors: [{ name: "BaixarReels" }],
+  authors: [{ name: "BaixarReels", url: "https://www.baixarreels.bond" }],
   creator: "BaixarReels",
   publisher: "BaixarReels",
+  applicationName: "BaixarReels",
+  alternates: {
+    canonical: "https://www.baixarreels.bond",
+    languages: {
+      "pt-BR": "https://www.baixarreels.bond",
+      "x-default": "https://www.baixarreels.bond",
+    },
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -57,20 +71,26 @@ export const metadata: Metadata = {
     ],
     apple: "/icon.svg",
   },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "BaixarReels",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: "https://www.baixarreels.bond",
     siteName: "BaixarReels",
-    title: "Baixar Reels Grátis | Instagram e Facebook - BaixarReels",
+    title: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD - BaixarReels",
     description:
-      "Baixe Reels do Instagram e Facebook gratuitamente. Cole o link do vídeo e verifique as opções disponíveis de forma simples e rápida.",
+      "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água. Rápido, seguro e sem cadastro. Compatível com celular e PC.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Baixar Reels Grátis | Instagram e Facebook - BaixarReels",
+    title: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD - BaixarReels",
     description:
-      "Baixe Reels do Instagram e Facebook gratuitamente de forma simples e rápida.",
+      "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água de forma simples e rápida.",
   },
   robots: {
     index: true,

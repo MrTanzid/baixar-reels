@@ -2,20 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight } from "lucide-react";
+import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels do Instagram Grátis e Online | BaixarReels",
+  title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",
   description:
-    "Veja como baixar vídeos do Instagram Reels online. Cole o link, verifique a disponibilidade e consulte as opções permitidas de forma rápida e segura.",
+    "Baixe Reels do Instagram grátis online em MP4 alta definição 1080p sem marca d'água. Compatível com celulares (Android, iPhone) e PC. Salve com áudio original em 1 clique.",
+  keywords: [
+    "baixar reels instagram",
+    "baixar reels do instagram",
+    "download reels instagram",
+    "baixar video instagram",
+    "salvar reels instagram",
+    "baixar reels instagram online gratis",
+    "baixar reels instagram mp4",
+    "baixar reels instagram 1080p",
+    "baixar audio reels instagram",
+  ],
   alternates: {
     canonical: "https://www.baixarreels.bond/instagram",
   },
   openGraph: {
-    title: "Baixar Reels do Instagram Grátis e Online | BaixarReels",
+    title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",
     description:
-      "Baixe vídeos do Instagram Reels online de forma simples, gratuita e sem necessidade de aplicativo.",
+      "Baixe vídeos do Instagram Reels online em alta resolução MP4 sem marca d'água. 100% grátis e rápido.",
     url: "https://www.baixarreels.bond/instagram",
     locale: "pt_BR",
     type: "website",
@@ -26,33 +38,51 @@ const instagramFaqs = [
   {
     question: "Como copiar o link de um Reel no Instagram?",
     answer:
-      "No aplicativo oficial do Instagram ou no site, localize o Reel, toque no ícone de compartilhamento (seta ou aviãozinho) e selecione 'Copiar link'.",
+      "No aplicativo oficial do Instagram ou no navegador web, abra o Reel desejado, toque no ícone de compartilhamento (seta ou aviãozinho) e clique em 'Copiar link'.",
+  },
+  {
+    question: "O BaixarReels baixa Reels com áudio e em alta definição 1080p?",
+    answer:
+      "Sim. O arquivo MP4 gerado preserva o áudio original sincronizado e entrega a maior resolução disponibilizada pelo servidor do Instagram (até 1080p Full HD).",
+  },
+  {
+    question: "Como salvar Reels do Instagram no iPhone (iOS)?",
+    answer:
+      "Abra o Safari, acerte a URL no BaixarReels e toque em Baixar. Quando o arquivo MP4 terminar de carregar, toque nele, selecione o ícone de Compartilhamento do iOS e selecione 'Salvar Vídeo' para transferi-lo direto para a galeria de Fotos.",
+  },
+  {
+    question: "O vídeo baixado tem marca d'água?",
+    answer:
+      "Não. O BaixarReels entrega o fluxo de vídeo limpo, exatamente como publicado pelo autor original, sem adicionar marcas d'água, logotipos ou carimbos ao arquivo.",
   },
   {
     question: "O BaixarReels funciona com qualquer link do Instagram?",
     answer:
-      "Suportamos links públicos do Instagram nos formatos instagram.com/reel/ e instagram.com/reels/. O perfil precisa ser público.",
-  },
-  {
-    question: "Consigo baixar vídeos com áudio original?",
-    answer:
-      "Sim. Sempre que o arquivo de vídeo original contiver áudio, ele será preservado no arquivo MP4 entregue.",
+      "Suportamos links públicos do Instagram nos formatos instagram.com/reel/ e instagram.com/reels/. O perfil deve ser público para que o conteúdo possa ser processado.",
   },
   {
     question: "Posso baixar Reels de contas privadas?",
     answer:
-      "Não. Por respeito estrito à privacidade e às políticas de segurança da plataforma, conteúdos de perfis fechados ou com restrições não são acessados.",
+      "Não. Em respeito integral à privacidade dos usuários e às diretrizes de segurança, conteúdos de perfis fechados ou restritos não são acessados nem armazenados.",
   },
   {
-    question: "É seguro usar o BaixarReels?",
+    question: "É necessário instalar algum aplicativo ou fazer cadastro?",
     answer:
-      "Sim. Não solicitamos dados de login, não exigimos permissões no aparelho e não armazenamos arquivos permanentes.",
+      "Não. O BaixarReels opera 100% online no seu navegador. Você não precisa baixar APKs, instalar aplicativos na App Store ou fornecer seu login e senha.",
   },
 ];
 
 export default function InstagramPage() {
   return (
     <div className="flex flex-col">
+      {/* Breadcrumb Structured Data */}
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Início", url: "https://www.baixarreels.bond" },
+          { name: "Instagram Reels", url: "https://www.baixarreels.bond/instagram" },
+        ]}
+      />
+
       {/* Hero & Downloader with TTech Ambient Grid & Glow */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
@@ -69,8 +99,8 @@ export default function InstagramPage() {
             Baixar Reels do Instagram.
           </h1>
 
-          <p className="max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Baixe vídeos do Instagram Reels online de forma simples e gratuita. Sem instalar programas e com preservação de áudio e alta resolução.
+          <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
+            Baixe vídeos do Instagram Reels online em alta resolução MP4 (até 1080p Full HD) com áudio original e sem marca d&apos;água. 100% grátis, sem aplicativos e sem cadastro.
           </p>
 
           <div className="w-full pt-2">
@@ -78,6 +108,14 @@ export default function InstagramPage() {
               initialPlatform="instagram"
               placeholderText="Cole o link do Instagram Reel (ex: instagram.com/reel/...)"
             />
+          </div>
+
+          {/* Quick Answer Block / Featured Snippet Target */}
+          <div className="max-w-2xl mx-auto mt-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-white">Como baixar Reels do Instagram:</strong> Copie o link do Reel no aplicativo do Instagram através do botão Compartilhar → Copiar Link. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique em <strong>Baixar</strong> para salvar o vídeo original em MP4 1080p com áudio integrado no seu smartphone ou computador.
+            </div>
           </div>
         </div>
       </section>
@@ -87,18 +125,21 @@ export default function InstagramPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
-              <h2 className="text-xl font-bold font-mono text-white">
-                Instruções de download
+              <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider">
+                Passo a Passo
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                Como baixar Reels do Instagram em 3 passos
               </h2>
               <div className="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 <p>
-                  1. <strong className="text-zinc-200">Copie a URL:</strong> No aplicativo do Instagram, toque em Compartilhar no Reel desejado e selecione <em>Copiar link</em>.
+                  1. <strong className="text-zinc-200">Copie o link do Reel:</strong> No aplicativo do Instagram, abra o vídeo, toque no ícone de compartilhamento (avião de papel ou três pontos) e clique em <em>Copiar link</em>.
                 </p>
                 <p>
-                  2. <strong className="text-zinc-200">Insira no campo:</strong> Cole o link na ferramenta acima para iniciar a verificação instantânea.
+                  2. <strong className="text-zinc-200">Cole na ferramenta:</strong> Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em <strong className="text-[#a7f432]">Baixar</strong>.
                 </p>
                 <p>
-                  3. <strong className="text-zinc-200">Salve o arquivo:</strong> Clique em <em className="text-[#a7f432]">Baixar</em> para salvar o arquivo de vídeo MP4 diretamente no seu dispositivo.
+                  3. <strong className="text-zinc-200">Faça o download do MP4:</strong> Selecione a resolução desejada e salve o vídeo limpo diretamente na sua galeria ou pasta de downloads.
                 </p>
               </div>
 
@@ -107,7 +148,7 @@ export default function InstagramPage() {
                   href="/como-baixar-reels-do-instagram"
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432] hover:underline transition-colors"
                 >
-                  <span>Ver tutorial completo com capturas de tela</span>
+                  <span>Ver tutorial detalhado para iPhone e Android</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -115,24 +156,28 @@ export default function InstagramPage() {
 
             <div className="bg-[#0c0c0c] p-6 rounded-2xl border border-[#1f1f1f] space-y-4 shadow-sm">
               <div className="text-xs font-bold uppercase font-mono tracking-wider text-[#a7f432]">
-                Especificações Técnicas
+                Vantagens Técnicas no Instagram
               </div>
               <ul className="space-y-3 text-xs text-zinc-400">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Compatível com URLs <code>instagram.com/reel/</code></span>
+                  <span>Compatível com todos os links <code>instagram.com/reel/</code> e <code>/reels/</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Formato padrão MP4 com faixa de áudio integrada</span>
+                  <span>Formato MP4 universal com faixa de áudio sincronizada</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
-                  <span>Suporte completo ao Safari no iPhone e Chrome no Android</span>
+                  <span>Suporte completo ao Safari no iPhone (salvar em Fotos) e Chrome no Android</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <span>Sem marca d&apos;água nem compressão desnecessária</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Lock className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-                  <span>Apenas Reels públicos (privacidade preservada)</span>
+                  <span>Apenas Reels públicos (sua privacidade e segurança 100% garantidas)</span>
                 </li>
               </ul>
             </div>
@@ -140,15 +185,61 @@ export default function InstagramPage() {
         </div>
       </section>
 
+      {/* Device Instructions for Instagram */}
+      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="mb-10 text-center sm:text-left">
+            <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
+              Guia por Dispositivo
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              Salvar Reels do Instagram no Celular ou Computador
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Smartphone className="w-4 h-4" />
+                <span>iPhone (iOS Safari)</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Cole o link no Safari, clique em Baixar e confirme o download. Em seguida, acesse a pasta Downloads, toque no ícone de compartilhamento e selecione <strong className="text-zinc-200">&apos;Salvar Vídeo&apos;</strong> para colocar na galeria do iPhone.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Smartphone className="w-4 h-4" />
+                <span>Android (Chrome)</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Abra o Google Chrome, cole a URL e toque em Baixar. O arquivo MP4 é salvo imediatamente na pasta <strong className="text-zinc-200">Downloads</strong> e pode ser assistido no app Galeria ou Fotos sem internet.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+                <Monitor className="w-4 h-4" />
+                <span>PC / Mac / Linux</span>
+              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Abra o Instagram no computador, copie a URL do Reel na barra de navegação, cole no BaixarReels e faça o download direto do arquivo de vídeo original com máxima velocidade.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Cross Link to Facebook */}
-      <section className="py-10 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+      <section className="py-10 bg-black border-b border-[#1f1f1f]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-sm font-semibold text-white">
-              Precisa baixar vídeos do Facebook?
+              Também quer baixar Reels e vídeos do Facebook?
             </div>
             <div className="text-xs text-zinc-400">
-              Compatível com links diretos de Reels e publicações públicas.
+              Compatível com URLs diretas de Facebook Reels, Watch e vídeos compartilhados.
             </div>
           </div>
           <Link
@@ -156,7 +247,7 @@ export default function InstagramPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-[#a7f432]/40 text-zinc-200 hover:text-[#a7f432] text-xs font-mono font-medium transition-all shadow-2xs"
           >
             <FacebookIcon className="w-4 h-4 text-[#a7f432]" />
-            <span>Acessar baixador de Facebook</span>
+            <span>Baixar Reels do Facebook</span>
           </Link>
         </div>
       </section>
@@ -164,8 +255,8 @@ export default function InstagramPage() {
       {/* FAQ */}
       <FAQ
         items={instagramFaqs}
-        title="Dúvidas sobre Instagram Reels"
-        description="Perguntas frequentes sobre o processamento de vídeos do Instagram."
+        title="Dúvidas frequentes sobre baixar Reels do Instagram"
+        description="Tudo o que você precisa saber sobre formatos, áudio, privacidade e compatibilidade."
       />
     </div>
   );
