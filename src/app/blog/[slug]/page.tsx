@@ -197,7 +197,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Quick Share Buttons in Header */}
             <div className="shrink-0">
-              <ShareButtons title={post.title} />
+              <ShareButtons
+                title={post.title}
+                url={`https://www.baixarreels.bond/blog/${post.slug}`}
+              />
             </div>
           </div>
 
@@ -248,7 +251,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     Compartilhe com seus amigos e ajude outros criadores:
                   </div>
                 </div>
-                <ShareButtons title={post.title} />
+                <ShareButtons
+                  title={post.title}
+                  url={`https://www.baixarreels.bond/blog/${post.slug}`}
+                />
               </div>
 
               {/* Author Bio Card (Google E-E-A-T Quality Signal) */}

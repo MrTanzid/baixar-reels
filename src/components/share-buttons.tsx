@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { Share2, Check, Copy, MessageCircle } from "lucide-react";
 
 interface ShareButtonsProps {
@@ -9,29 +9,36 @@ interface ShareButtonsProps {
   className?: string;
 }
 
+const emptySubscribe = () => () => {};
+
 export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
 
-  const getShareUrl = () => {
-    if (url) return url;
-    if (typeof window !== "undefined") return window.location.href;
-    return "https://www.baixarreels.bond";
-  };
+  // useSyncExternalStore is the React 19 idiomatic standard for client-only browser properties
+  // It guarantees zero hydration mismatches and causes no setState-in-effect lint warnings
+  const clientLocationHref = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.href,
+    () => "https://www.baixarreels.bond"
+  );
 
-  const shareData = {
-    title: title,
-    text: `${title} - BaixarReels`,
-    url: getShareUrl(),
-  };
+  const activeUrl = url || clientLocationHref;
+  const encodedUrl = encodeURIComponent(activeUrl);
+  const encodedText = encodeURIComponent(`${title} - BaixarReels`);
 
   const handleNativeShare = async () => {
+    const finalUrl = url || (typeof window !== "undefined" ? window.location.href : activeUrl);
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         if ("vibrate" in navigator) navigator.vibrate(10);
-        await navigator.share(shareData);
+        await navigator.share({
+          title,
+          text: `${title} - BaixarReels`,
+          url: finalUrl,
+        });
         return;
       } catch {
-        // User cancelled
+        // User cancelled or share dismissed
       }
     }
     handleCopyLink();
@@ -39,77 +46,69 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
 
   const handleCopyLink = async () => {
     try {
+      const finalUrl = url || (typeof window !== "undefined" ? window.location.href : activeUrl);
       if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(getShareUrl());
+        await navigator.clipboard.writeText(finalUrl);
         if ("vibrate" in navigator) navigator.vibrate(15);
         setCopied(true);
         setTimeout(() => setCopied(false), 2200);
       }
     } catch {
-      // Fallback
+      // Clipboard write failed
     }
   };
-
-  const encodedUrl = encodeURIComponent(getShareUrl());
-  const encodedText = encodeURIComponent(`${title} - BaixarReels`);
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {/* Primary Native Share Button (optimized for mobile) */}
       <button
-        type="button"
         onClick={handleNativeShare}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] border border-[#27272a] text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer active:scale-95 touch-manipulation"
-        title="Compartilhar"
+        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-lime-400 text-black font-semibold text-xs hover:bg-lime-300 transition-colors shadow-sm active:scale-95"
+        aria-label="Compartilhar este artigo"
       >
-        <Share2 className="w-3.5 h-3.5 text-[#a7f432]" />
+        <Share2 className="w-3.5 h-3.5" />
         <span>Compartilhar</span>
       </button>
 
       {/* Copy Link Button */}
       <button
-        type="button"
         onClick={handleCopyLink}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] border border-[#27272a] text-xs font-mono text-zinc-200 hover:text-white transition-all cursor-pointer active:scale-95 touch-manipulation"
-        title="Copiar Link"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/80 hover:text-white text-xs font-mono transition-colors active:scale-95"
+        aria-label={copied ? "Link copiado" : "Copiar link do artigo"}
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-[#a7f432]" />
-            <span className="text-[#a7f432]">Copiado!</span>
+            <Check className="w-3.5 h-3.5 text-lime-400" />
+            <span className="text-lime-400 font-semibold">Copiado!</span>
           </>
         ) : (
           <>
-            <Copy className="w-3.5 h-3.5 text-zinc-400" />
+            <Copy className="w-3.5 h-3.5 text-white/60" />
             <span>Copiar Link</span>
           </>
         )}
       </button>
 
-      {/* Direct WhatsApp Share (huge in Brazil / mobile) */}
+      {/* Direct WhatsApp Share */}
       <a
         href={`https://api.whatsapp.com/send?text=${encodedText}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#141414] hover:bg-[#25D366]/20 border border-[#27272a] hover:border-[#25D366]/50 text-zinc-300 hover:text-[#25D366] transition-all cursor-pointer active:scale-95"
-        title="Compartilhar no WhatsApp"
+        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/10 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] transition-colors"
         aria-label="Compartilhar no WhatsApp"
       >
         <MessageCircle className="w-4 h-4" />
       </a>
 
-      {/* X / Twitter Share */}
+      {/* Direct X / Twitter Share */}
       <a
         href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#141414] hover:bg-white/10 border border-[#27272a] hover:border-zinc-500 text-zinc-300 hover:text-white transition-all cursor-pointer active:scale-95"
-        title="Compartilhar no X"
-        aria-label="Compartilhar no X"
+        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/70 hover:text-white transition-colors"
+        aria-label="Compartilhar no X (Twitter)"
       >
-        <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
+        <span className="font-bold text-xs">𝕏</span>
       </a>
     </div>
   );
