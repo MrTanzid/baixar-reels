@@ -41,6 +41,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "melhores-ferramentas-para-baixar-reels-online",
     title: "5 Melhores Formas de Baixar Reels Online com Segurança em 2026",
+    metaTitle: "5 Melhores Formas de Baixar Reels Online Grátis 2026",
+    metaDescription:
+      "Conheça as melhores ferramentas para baixar Reels online com segurança e sem vírus. Compare sites web, atalhos do iOS e opções nativas em 2026.",
     description:
       "Comparativo prático entre os principais métodos para salvar vídeos curtos: sites online, atalhos do iOS e recursos nativos. Saiba como evitar malwares e anúncios chatos.",
     publishedAt: "2026-11-04",

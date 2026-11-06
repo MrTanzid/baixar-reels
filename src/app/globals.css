@@ -61,6 +61,17 @@ body {
   background: radial-gradient(ellipse at center, rgba(167, 244, 50, 0.15) 0%, rgba(167, 244, 50, 0.03) 50%, transparent 75%);
 }
 
+/* Mobile ergonomics and touch performance */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Accessible focus styling */
 :focus-visible {
   outline: 2px solid var(--primary);

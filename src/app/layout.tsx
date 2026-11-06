@@ -4,6 +4,10 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WebAppStructuredData } from "@/components/structured-data";
 import { GoogleAnalytics } from "@/components/analytics";
+import { ReadingProgress } from "@/components/reading-progress";
+import { BackToTop } from "@/components/back-to-top";
+import { MobileBottomNav } from "@/components/mobile-nav";
+import { OfflineIndicator } from "@/components/offline-indicator";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -119,12 +123,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }}>
-      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-[#a7f432] selection:text-black">
+      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-[#a7f432] selection:text-black pb-16 md:pb-0">
+        <ReadingProgress />
+        <OfflineIndicator />
         <GoogleAnalytics />
         <WebAppStructuredData />
         <Header />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <BackToTop />
+        <MobileBottomNav />
       </body>
     </html>
   );
