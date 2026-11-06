@@ -2,6 +2,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
+  metaTitle?: string;
+  metaDescription?: string;
   publishedAt: string;
   updatedAt: string;
   author: {
@@ -19,6 +21,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "como-baixar-reels-do-instagram-e-facebook",
     title: "Baixar Reels: O Guia Definitivo para Salvar Vídeos em 1080p sem Marca d'Água",
+    metaTitle: "Como Baixar Reels do Instagram e Facebook em 1080p",
+    metaDescription:
+      "Aprenda como baixar Reels do Instagram e Facebook em 1080p Full HD sem marca d'água. Salve vídeos MP4 com áudio original no celular ou PC.",
     description:
       "Aprenda como baixar Reels do Instagram e Facebook no iPhone, Android e PC com qualidade máxima original e áudio sincronizado. Sem aplicativos arriscados e sem perder tempo.",
     publishedAt: "2026-11-06",

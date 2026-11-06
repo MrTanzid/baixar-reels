@@ -22,15 +22,18 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return { title: "Artigo não encontrado | BaixarReels" };
 
+  const pageTitle = post.metaTitle || `${post.title} | BaixarReels`;
+  const pageDescription = post.metaDescription || post.description;
+
   return {
-    title: `${post.title} | BaixarReels`,
-    description: post.description,
+    title: pageTitle,
+    description: pageDescription,
     alternates: {
       canonical: `https://www.baixarreels.bond/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | BaixarReels`,
-      description: post.description,
+      title: pageTitle,
+      description: pageDescription,
       url: `https://www.baixarreels.bond/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
