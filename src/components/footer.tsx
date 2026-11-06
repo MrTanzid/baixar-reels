@@ -54,6 +54,11 @@ export function Footer() {
                   Como Baixar Reels do Facebook
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="hover:text-[#a7f432] transition-colors">
+                  Blog &amp; Guias Técnicos
+                </Link>
+              </li>
             </ul>
           </div>
 

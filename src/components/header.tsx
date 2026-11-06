@@ -15,6 +15,7 @@ export function Header() {
     { href: "/instagram", label: "Instagram", icon: InstagramIcon },
     { href: "/facebook", label: "Facebook", icon: FacebookIcon },
     { href: "/como-baixar-reels-do-instagram", label: "Guia", icon: BookOpen },
+    { href: "/blog", label: "Blog", icon: BookOpen },
     { href: "/#faq", label: "Dúvidas", icon: HelpCircle },
   ];
 

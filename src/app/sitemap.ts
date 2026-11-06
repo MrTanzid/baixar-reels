@@ -36,6 +36,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/blog`,
+      lastModified: currentDate,
+      changeFrequency: "daily" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/blog/como-baixar-reels-do-instagram-e-facebook`,
+      lastModified: currentDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/privacidade`,
       lastModified: currentDate,
       changeFrequency: "monthly" as const,
