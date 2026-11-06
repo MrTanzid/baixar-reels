@@ -11,10 +11,10 @@ export function Logo({ className = "", showText = true }: LogoProps) {
     <Link
       href="/"
       aria-label="BaixarReels - Página Inicial"
-      className={`inline-flex items-center gap-3 group transition-opacity hover:opacity-90 ${className}`}
+      className={`inline-flex items-center gap-2.5 group select-none ${className}`}
     >
-      {/* Precision Mechanical Aperture Mark */}
-      <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 shadow-sm transition-transform duration-150 group-hover:scale-[1.02]">
+      {/* Precision Mechanical Aperture Mark with TTech-style Neon Lime Accent */}
+      <div className="w-8 h-8 relative rounded-xl bg-[#141414] text-foreground border border-[#27272a] flex items-center justify-center shadow-xs shrink-0 overflow-hidden group-hover:scale-105 group-hover:border-zinc-500 transition-all">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -28,16 +28,22 @@ export function Logo({ className = "", showText = true }: LogoProps) {
           <circle cx="12" cy="17.5" r="0.8" fill="currentColor" stroke="none" />
           <circle cx="6.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
           <circle cx="17.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
-          <polygon points="10.5,9.5 14.5,12 10.5,14.5" fill="#3b82f6" stroke="none" />
+          <polygon points="10.5,9.5 14.5,12 10.5,14.5" fill="#a7f432" stroke="none" />
         </svg>
       </div>
 
       {showText && (
-        <span className="flex items-center gap-1.5 font-bold tracking-tight text-zinc-100 text-base">
-          <span>Baixar</span>
-          <span className="text-zinc-400 font-normal">Reels</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 ml-0.5" />
-        </span>
+        <div className="flex flex-col">
+          <div className="flex items-center gap-1.5 leading-none">
+            <span className="text-base sm:text-lg font-bold font-mono tracking-tight text-foreground">
+              Baixar<span className="text-[#a7f432]">Reels</span>
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_8px_#a7f432]" />
+          </div>
+          <span className="text-[10px] tracking-wider uppercase font-mono font-medium text-muted-foreground hidden sm:inline mt-0.5">
+            Online Downloader
+          </span>
+        </div>
       )}
     </Link>
   );

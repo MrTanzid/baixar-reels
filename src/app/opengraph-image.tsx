@@ -18,7 +18,7 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#09090b",
+          backgroundColor: "#000000",
           color: "#fafafa",
           fontFamily: "system-ui, sans-serif",
           position: "relative",
@@ -29,7 +29,7 @@ export default async function Image() {
           style={{
             position: "absolute",
             inset: "24px",
-            border: "1px solid #27272a",
+            border: "1px solid #1f1f1f",
             borderRadius: "16px",
             pointerEvents: "none",
           }}
@@ -42,8 +42,8 @@ export default async function Image() {
               width: "48px",
               height: "48px",
               borderRadius: "12px",
-              backgroundColor: "#18181b",
-              border: "1px solid #3f3f46",
+              backgroundColor: "#141414",
+              border: "1px solid #27272a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -58,15 +58,15 @@ export default async function Image() {
               stroke="#fafafa"
               strokeWidth="2"
             >
-              <circle cx="12" cy="12" r="9" stroke="#52525b" />
-              <polygon points="10,8 16,12 10,16" fill="#3b82f6" stroke="none" />
+              <circle cx="12" cy="12" r="9" stroke="#3f3f46" />
+              <polygon points="10,8 16,12 10,16" fill="#a7f432" stroke="none" />
             </svg>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
             <span style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.03em" }}>
               Baixar
             </span>
-            <span style={{ fontSize: "28px", fontWeight: "400", color: "#a1a1aa" }}>
+            <span style={{ fontSize: "28px", fontWeight: "700", color: "#a7f432" }}>
               Reels
             </span>
             <div
@@ -74,7 +74,7 @@ export default async function Image() {
                 width: "8px",
                 height: "8px",
                 borderRadius: "50%",
-                backgroundColor: "#3b82f6",
+                backgroundColor: "#a7f432",
                 marginLeft: "4px",
               }}
             />
@@ -90,16 +90,16 @@ export default async function Image() {
               gap: "8px",
               padding: "6px 14px",
               borderRadius: "9999px",
-              backgroundColor: "#18181b",
+              backgroundColor: "#141414",
               border: "1px solid #27272a",
-              color: "#a1a1aa",
+              color: "#fafafa",
               fontSize: "15px",
               fontWeight: "500",
               alignSelf: "flex-start",
             }}
           >
-            <div style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#3b82f6" }} />
-            <span>Processamento direto · 100% online · Sem cadastro</span>
+            <div style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#a7f432" }} />
+            <span style={{ fontFamily: "monospace" }}>Processamento direto · 100% online · Sem cadastro</span>
           </div>
 
           <div
@@ -137,7 +137,7 @@ export default async function Image() {
             fontFamily: "monospace",
           }}
         >
-          <span>https://www.baixarreels.bond</span>
+          <span style={{ color: "#a7f432" }}>https://www.baixarreels.bond</span>
           <span>Instagram · Facebook</span>
         </div>
       </div>

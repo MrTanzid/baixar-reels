@@ -19,13 +19,13 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#1f1f1f] bg-black/80 backdrop-blur-md transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
+        <div className="flex items-center justify-between h-16">
           <Logo />
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Navegação Principal">
+          <nav className="hidden md:flex items-center gap-1.5" aria-label="Navegação Principal">
             {navLinks.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
@@ -33,13 +33,13 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all ${
                     isActive
-                      ? "text-white bg-zinc-800/80 font-semibold shadow-xs"
-                      : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/60"
+                      ? "text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 shadow-2xs"
+                      : "text-zinc-400 hover:text-zinc-100 hover:bg-[#141414]"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 opacity-70" />
+                  <Icon className="w-3.5 h-3.5 opacity-80" />
                   {item.label}
                 </Link>
               );
@@ -51,7 +51,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors"
+              className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-[#141414] border border-transparent hover:border-[#27272a] transition-colors"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
             >
@@ -63,7 +63,7 @@ export function Header() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-b border-zinc-800 bg-zinc-950 px-4 py-3 space-y-1">
+        <div className="md:hidden border-b border-[#1f1f1f] bg-black/95 px-4 py-3 space-y-1">
           {navLinks.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -72,10 +72,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                className={`flex items-center gap-2.5 px-3 py-2 text-sm font-mono font-medium rounded-lg transition-colors ${
                   isActive
-                    ? "text-white bg-zinc-900 font-semibold"
-                    : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50"
+                    ? "text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-[#141414]"
                 }`}
               >
                 <Icon className="w-4 h-4 text-zinc-400" />

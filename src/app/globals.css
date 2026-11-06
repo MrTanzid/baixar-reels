@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
+  --background: #000000;
   --foreground: #fafafa;
-  --primary: #2563eb;
-  --primary-hover: #3b82f6;
-  --card: #121215;
+  --primary: #a7f432;
+  --primary-hover: #bcf756;
+  --primary-foreground: #000000;
+  --surface-1: #0c0c0c;
+  --surface-2: #141414;
+  --card: #0c0c0c;
   --card-foreground: #fafafa;
   --muted: #a1a1aa;
-  --muted-light: #18181b;
-  --border: #27272a;
-  --border-subtle: #18181b;
-  --success: #22c55e;
+  --muted-foreground: #71717a;
+  --border: #1f1f1f;
+  --border-subtle: #141414;
+  --success: #a7f432;
   --error: #ef4444;
 }
 
@@ -20,14 +23,18 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-muted: var(--muted);
-  --color-muted-light: var(--muted-light);
+  --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
   --color-success: var(--success);
   --color-error: var(--error);
+  --color-lime: #a7f432;
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -41,6 +48,17 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dot grid matching ttech.bond */
+.bg-grid-subtle {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Atmospheric ambient glow matching ttech.bond */
+.ambient-glow {
+  background: radial-gradient(ellipse at center, rgba(167, 244, 50, 0.15) 0%, rgba(167, 244, 50, 0.03) 50%, transparent 75%);
 }
 
 /* Accessible focus styling */
@@ -64,9 +82,9 @@ body {
   font-weight: 600;
   line-height: 1;
   color: #a1a1aa;
-  background-color: #18181b;
+  background-color: #141414;
   border: 1px solid #27272a;
   border-radius: 4px;
   padding: 2px 5px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
 }

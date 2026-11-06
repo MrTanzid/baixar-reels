@@ -8,46 +8,51 @@ import { ArrowRight, ShieldCheck, Zap, Lock, Smartphone } from "lucide-react";
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* Hero & Central Downloader Deck */}
-      <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 bg-zinc-950 border-b border-zinc-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          {/* Subtle utility badge */}
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+      {/* Hero & Central Downloader Deck with TTech Ambient Grid & Glow */}
+      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
+        {/* Subtle dot grid pattern matching ttech.bond */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
+        {/* Ambient volt lime glow matching ttech.bond */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[320px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-5">
+          {/* TTech-style utility badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
             <span>Processamento direto · 100% online · Sem cadastro</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100 leading-[1.12] mb-4">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1]">
             Baixar Reels do Instagram e Facebook.
           </h1>
 
-          <p className="max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed mb-7">
+          <p className="max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
             Cole a URL de um Reel público para obter o arquivo de vídeo original em MP4 com áudio sincronizado e alta definição.
           </p>
 
           {/* Main Downloader Console */}
-          <div className="w-full">
+          <div className="w-full pt-2">
             <Downloader />
           </div>
         </div>
       </section>
 
       {/* Quick Platform Access */}
-      <section className="py-10 bg-zinc-950/70 border-b border-zinc-900">
+      <section className="py-12 bg-black border-b border-[#1f1f1f]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Instagram Card */}
             <Link
               href="/instagram"
-              className="group p-5 rounded-xl border border-zinc-800/90 bg-zinc-900/60 hover:bg-zinc-900 hover:border-zinc-700 transition-all flex items-start gap-3.5"
+              className="group p-5 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] hover:bg-[#0f140f]/60 hover:border-[#a7f432]/40 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all flex items-start gap-4"
             >
-              <div className="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-zinc-950 transition-colors">
-                <InstagramIcon className="w-4 h-4" />
+              <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-[#a7f432]/50 transition-all">
+                <InstagramIcon className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <div className="text-sm font-semibold text-zinc-100 flex items-center gap-1 group-hover:text-blue-400 transition-colors">
+                <div className="text-sm font-semibold font-mono text-zinc-100 flex items-center gap-1 group-hover:text-[#a7f432] transition-colors">
                   <span>Reels do Instagram</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Compatível com links padrão <code>/reel/</code> e <code>/reels/</code>. Áudio original integrado.
@@ -58,15 +63,15 @@ export default function HomePage() {
             {/* Facebook Card */}
             <Link
               href="/facebook"
-              className="group p-5 rounded-xl border border-zinc-800/90 bg-zinc-900/60 hover:bg-zinc-900 hover:border-zinc-700 transition-all flex items-start gap-3.5"
+              className="group p-5 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] hover:bg-[#0f140f]/60 hover:border-[#a7f432]/40 hover:shadow-[0_8px_30px_rgba(167,244,50,0.06)] transition-all flex items-start gap-4"
             >
-              <div className="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-300 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-zinc-950 transition-colors">
-                <FacebookIcon className="w-4 h-4" />
+              <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-[#a7f432]/50 transition-all">
+                <FacebookIcon className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <div className="text-sm font-semibold text-zinc-100 flex items-center gap-1 group-hover:text-blue-400 transition-colors">
+                <div className="text-sm font-semibold font-mono text-zinc-100 flex items-center gap-1 group-hover:text-[#a7f432] transition-colors">
                   <span>Reels do Facebook</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
                 </div>
                 <p className="text-xs text-zinc-400 leading-relaxed">
                   Suporta URLs diretas e links de compartilhamento mobile (<code>fb.watch</code> e <code>/share/r/</code>).
@@ -78,23 +83,23 @@ export default function HomePage() {
       </section>
 
       {/* How it Works: 3-Step Clear Workflow */}
-      <section className="py-14 bg-zinc-950 border-b border-zinc-900">
+      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="mb-10">
-            <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+            <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
               Fluxo simples
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               Como baixar vídeos em 3 etapas
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <div className="w-7 h-7 rounded-md bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200 flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] font-mono text-xs font-bold text-[#a7f432] flex items-center justify-center shadow-xs">
                 01
               </div>
-              <h3 className="text-sm font-semibold text-zinc-100">
+              <h3 className="text-sm font-semibold text-white">
                 Copie o link do Reel
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -102,11 +107,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="space-y-2">
-              <div className="w-7 h-7 rounded-md bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200 flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] font-mono text-xs font-bold text-[#a7f432] flex items-center justify-center shadow-xs">
                 02
               </div>
-              <h3 className="text-sm font-semibold text-zinc-100">
+              <h3 className="text-sm font-semibold text-white">
                 Cole no campo de busca
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -114,11 +119,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="space-y-2">
-              <div className="w-7 h-7 rounded-md bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200 flex items-center justify-center">
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] font-mono text-xs font-bold text-[#a7f432] flex items-center justify-center shadow-xs">
                 03
               </div>
-              <h3 className="text-sm font-semibold text-zinc-100">
+              <h3 className="text-sm font-semibold text-white">
                 Baixe o arquivo MP4
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -130,14 +135,14 @@ export default function HomePage() {
       </section>
 
       {/* Technical Specifications / Architecture Pillars */}
-      <section className="py-14 bg-zinc-950/70 border-b border-zinc-900">
+      <section className="py-16 bg-black border-b border-[#1f1f1f]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/90 space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#27272a] space-y-2.5 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+                <ShieldCheck className="w-4.5 h-4.5" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
+              <h3 className="text-xs font-bold uppercase font-mono tracking-wider text-zinc-200">
                 Privacidade Absoluta
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -145,11 +150,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/90 space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 flex items-center justify-center">
-                <Smartphone className="w-4 h-4 text-blue-400" />
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#27272a] space-y-2.5 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+                <Smartphone className="w-4.5 h-4.5" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
+              <h3 className="text-xs font-bold uppercase font-mono tracking-wider text-zinc-200">
                 Multiplataforma Nativo
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
@@ -157,11 +162,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/90 space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 flex items-center justify-center">
-                <Zap className="w-4 h-4 text-amber-400" />
+            <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#27272a] space-y-2.5 transition-all">
+              <div className="w-9 h-9 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+                <Zap className="w-4.5 h-4.5" />
               </div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
+              <h3 className="text-xs font-bold uppercase font-mono tracking-wider text-zinc-200">
                 Resolução Original
               </h3>
               <p className="text-xs text-zinc-400 leading-relaxed">

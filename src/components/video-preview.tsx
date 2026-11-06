@@ -48,11 +48,11 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
   };
 
   return (
-    <div className="w-full bg-zinc-900/90 rounded-xl border border-zinc-800 shadow-2xs overflow-hidden animate-in fade-in duration-200">
+    <div className="w-full bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-xl overflow-hidden animate-in fade-in duration-200">
       <div className="p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row gap-4 items-start">
           {/* Thumbnail Module */}
-          <div className="relative w-full sm:w-36 aspect-[9/16] sm:aspect-square rounded-lg bg-zinc-950 border border-zinc-800/80 overflow-hidden shrink-0 flex items-center justify-center">
+          <div className="relative w-full sm:w-36 aspect-[9/16] sm:aspect-square rounded-xl bg-black border border-[#27272a] overflow-hidden shrink-0 flex items-center justify-center">
             {video.thumbnail ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -64,15 +64,15 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
             ) : (
               <div className="flex flex-col items-center justify-center text-zinc-500 p-2 text-center">
                 <Video className="w-6 h-6 mb-1 stroke-1" />
-                <span className="text-[10px]">Sem prévia</span>
+                <span className="text-[10px] font-mono">Sem prévia</span>
               </div>
             )}
 
-            <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-zinc-950/90 text-zinc-200 text-[10px] font-mono tracking-tight flex items-center gap-1 border border-zinc-800 backdrop-blur-xs">
+            <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/90 text-zinc-200 text-[10px] font-mono tracking-tight flex items-center gap-1 border border-[#27272a] backdrop-blur-xs">
               {video.platform === "instagram" ? (
-                <InstagramIcon className="w-2.5 h-2.5" />
+                <InstagramIcon className="w-2.5 h-2.5 text-[#a7f432]" />
               ) : (
-                <FacebookIcon className="w-2.5 h-2.5" />
+                <FacebookIcon className="w-2.5 h-2.5 text-[#a7f432]" />
               )}
               <span>{video.platform}</span>
             </div>
@@ -87,17 +87,17 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
 
               <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 font-mono">
                 {video.duration ? (
-                  <span className="inline-flex items-center gap-1 bg-zinc-800/80 border border-zinc-700/50 px-2 py-0.5 rounded text-[11px] tabular-nums text-zinc-300">
+                  <span className="inline-flex items-center gap-1 bg-[#141414] border border-[#27272a] px-2 py-0.5 rounded text-[11px] tabular-nums text-zinc-300">
                     <Clock className="w-3 h-3 text-zinc-400" />
                     {formatDuration(video.duration)}
                   </span>
                 ) : null}
 
-                <span className="bg-zinc-800/80 border border-zinc-700/50 px-2 py-0.5 rounded text-[11px] text-zinc-300">
+                <span className="bg-[#141414] border border-[#27272a] px-2 py-0.5 rounded text-[11px] text-zinc-300">
                   {video.outputFormat || "MP4"}
                 </span>
 
-                <span className="text-emerald-400 text-[11px] flex items-center gap-1 font-medium">
+                <span className="text-[#a7f432] text-[11px] flex items-center gap-1 font-medium">
                   <Check className="w-3 h-3" />
                   Pronto para download
                 </span>
@@ -105,21 +105,21 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 mt-2 border-t border-zinc-800/80 flex flex-wrap gap-2">
+            <div className="pt-4 mt-2 border-t border-[#1f1f1f] flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleDownload}
                 disabled={downloading}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-white text-zinc-950 font-medium text-xs hover:bg-zinc-200 active:bg-zinc-300 transition-colors disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                 {downloading ? "Iniciando..." : "Baixar vídeo"}
               </button>
 
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-700/80 bg-zinc-800/60 text-zinc-300 font-medium text-xs hover:bg-zinc-800 hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#27272a] bg-[#141414] text-zinc-300 font-medium text-xs hover:bg-[#1a1a1a] hover:text-white transition-colors"
               >
                 <RefreshCw className="w-3 h-3 text-zinc-400" />
                 Outro link

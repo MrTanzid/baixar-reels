@@ -143,10 +143,10 @@ export function Downloader({
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      {/* Precision Dark Console Deck */}
-      <div className="bg-zinc-900/90 rounded-xl border border-zinc-800 shadow-xl p-2 sm:p-2.5 transition-all">
+      {/* Precision TTech-style Dark Console Deck */}
+      <div className="bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-[0_0_50px_-15px_rgba(167,244,50,0.08)] p-2.5 sm:p-3 transition-all">
         <form onSubmit={handleSubmit}>
-          <div className="relative flex flex-col sm:flex-row items-stretch gap-2">
+          <div className="relative flex flex-col sm:flex-row items-stretch gap-2.5">
             {/* Input field */}
             <div className="relative flex-1 flex items-center">
               <label htmlFor={inputId} className="sr-only">
@@ -161,35 +161,35 @@ export function Downloader({
                   if (state === "error") setErrorMessage(null);
                 }}
                 placeholder={placeholderText}
-                className="w-full h-12 pl-3.5 pr-20 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 text-sm focus:bg-zinc-950 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 transition-all outline-none"
+                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-500 text-sm focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 transition-all outline-none font-mono"
                 autoComplete="off"
                 spellCheck="false"
                 disabled={state === "validating" || state === "processing"}
               />
 
               {/* Right side inline controls */}
-              <div className="absolute right-2 flex items-center gap-1">
+              <div className="absolute right-2.5 flex items-center gap-1.5">
                 {url ? (
                   <button
                     type="button"
                     onClick={handleClear}
                     title="Limpar campo"
                     aria-label="Limpar campo"
-                    className="p-1 rounded text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition-colors"
+                    className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-[#141414] transition-colors"
                   >
-                    <X className="w-3.5 h-3.5" />
+                    <X className="w-4 h-4" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={handlePaste}
                     title="Colar link"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-800/60 border border-zinc-700/60 text-[11px] font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-[#a7f432] hover:border-[#a7f432]/40 transition-all shadow-2xs"
                   >
                     {copiedNotification ? (
-                      <Check className="w-3 h-3 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-[#a7f432]" />
                     ) : (
-                      <Clipboard className="w-3 h-3 text-zinc-400" />
+                      <Clipboard className="w-3.5 h-3.5 text-zinc-400" />
                     )}
                     <span className="hidden sm:inline">Colar</span>
                     <span className="hidden md:inline kbd ml-0.5">{isMac ? "⌘V" : "Ctrl+V"}</span>
@@ -198,40 +198,40 @@ export function Downloader({
               </div>
             </div>
 
-            {/* Primary Action Button - High Contrast Off-White on Dark */}
+            {/* Primary Action Button - Electric Lime Accent */}
             <button
               type="submit"
               disabled={state === "validating" || state === "processing"}
-              className="h-12 px-6 rounded-lg bg-white hover:bg-zinc-200 active:bg-zinc-300 text-zinc-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 shadow-sm"
+              className="h-12 sm:h-13 px-7 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[#a7f432] focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
             >
               <span>Baixar</span>
-              <ArrowRight className="w-3.5 h-3.5 opacity-70" />
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
 
           {/* Under-input status and recognition row */}
-          <div className="mt-2 pt-2 border-t border-zinc-800/80 flex items-center justify-between px-1 text-xs text-zinc-400">
+          <div className="mt-2.5 pt-2.5 border-t border-[#1f1f1f] flex items-center justify-between px-1 text-xs text-zinc-400">
             <div className="flex items-center gap-2">
               {detectedPlatform === "instagram" ? (
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-pink-500" />
-                  <InstagramIcon className="w-3 h-3 opacity-70" />
-                  <span className="font-mono text-[11px]">instagram.com</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_6px_#a7f432]" />
+                  <InstagramIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+                  <span className="font-mono text-[11px] text-[#a7f432]">instagram.com detectado</span>
                 </span>
               ) : detectedPlatform === "facebook" ? (
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                  <FacebookIcon className="w-3 h-3 opacity-70" />
-                  <span className="font-mono text-[11px]">facebook.com</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_6px_#a7f432]" />
+                  <FacebookIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+                  <span className="font-mono text-[11px] text-[#a7f432]">facebook.com detectado</span>
                 </span>
               ) : (
-                <span className="text-[11px] text-zinc-500">
+                <span className="text-[11px] font-mono text-zinc-500">
                   Compatível com Reels públicos do Instagram e Facebook
                 </span>
               )}
             </div>
 
-            <div className="text-[11px] text-zinc-500 hidden sm:block">
+            <div className="text-[11px] font-mono text-zinc-500 hidden sm:block">
               Sem cadastro · MP4 original
             </div>
           </div>
