@@ -49,8 +49,9 @@ export class InstagramProvider implements VideoProvider {
     // If an authorized partner API key is configured in environment:
     if (apiKey) {
       try {
-        // Try configured instagram-downloader-api5 endpoint
+        // Try verified instagram-downloader-api5 endpoint
         const endpoints = [
+          `https://instagram-downloader-api5.p.rapidapi.com/api/v1/download?url=${encodeURIComponent(url)}`,
           `https://instagram-downloader-api5.p.rapidapi.com/downloadMedia?url=${encodeURIComponent(url)}`,
           `https://instagram-downloader-api5.p.rapidapi.com/index?url=${encodeURIComponent(url)}`,
           `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/get-info-rapidapi`,
@@ -71,12 +72,13 @@ export class InstagramProvider implements VideoProvider {
                 "x-rapidapi-host": host,
               },
               ...(isPost ? { body: JSON.stringify({ url }) } : {}),
-              signal: AbortSignal.timeout(6000),
+              signal: AbortSignal.timeout(8000),
             });
 
             if (res.ok) {
               const data = await res.json();
               const downloadUrl =
+                (Array.isArray(data?.result) ? data.result[0]?.url : null) ||
                 data?.download_url ||
                 data?.media ||
                 data?.url ||
@@ -88,7 +90,7 @@ export class InstagramProvider implements VideoProvider {
                   {
                     url: downloadUrl,
                     format: "MP4",
-                    quality: data?.quality || "HD",
+                    quality: data?.quality || "1080p Full HD",
                   },
                 ];
               }

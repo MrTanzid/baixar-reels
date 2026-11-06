@@ -58,19 +58,31 @@ export class FacebookProvider implements VideoProvider {
 
         if (res.ok) {
           const data = await res.json();
-          const downloadUrl =
-            data?.links?.["Download High Quality"] ||
-            data?.links?.["Download Low Quality"] ||
-            data?.links?.["Download SD Quality"];
+          const options: DownloadOption[] = [];
 
-          if (downloadUrl) {
-            return [
-              {
-                url: downloadUrl,
-                format: "MP4",
-                quality: data?.links?.["Download High Quality"] ? "HD (720p/1080p)" : "SD",
-              },
-            ];
+          if (data?.links?.["Download High Quality"]) {
+            options.push({
+              url: data.links["Download High Quality"],
+              format: "MP4",
+              quality: "HD (1080p/720p)",
+            });
+          }
+
+          if (data?.links?.["Download Low Quality"]) {
+            options.push({
+              url: data.links["Download Low Quality"],
+              format: "MP4",
+              quality: "SD (480p)",
+            });
+          }
+
+          if (options.length > 0) {
+            return options;
+          }
+
+          const fallbackUrl = data?.links?.["Download SD Quality"] || data?.downloadUrl;
+          if (fallbackUrl) {
+            return [{ url: fallbackUrl, format: "MP4", quality: "SD" }];
           }
         }
       } catch (err) {
