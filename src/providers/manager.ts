@@ -1,4 +1,4 @@
-import { VideoProvider, ProviderResolutionResult } from "./provider-interface";
+import { VideoProvider } from "./provider-interface";
 import { InstagramProvider } from "./instagram";
 import { FacebookProvider } from "./facebook";
 import { prisma } from "@/lib/prisma";

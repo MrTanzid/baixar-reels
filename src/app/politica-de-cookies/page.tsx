@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cookie, ShieldCheck, Settings, Info, ArrowRight } from "lucide-react";
+import { Cookie, ShieldCheck, Settings, Info } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 
 export const metadata: Metadata = {

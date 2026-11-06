@@ -4,7 +4,7 @@ import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
+import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",

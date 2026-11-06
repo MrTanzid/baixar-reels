@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { BreadcrumbStructuredData, HowToStructuredData } from "@/components/structured-data";
 import { InstagramIcon } from "@/components/icons";
-import { ArrowRight, ShieldCheck, AlertCircle, Smartphone, CheckCircle2, Clock, Calendar, Check } from "lucide-react";
+import { ArrowRight, AlertCircle, CheckCircle2, Clock, Calendar } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Como Baixar Reels do Instagram no Celular e PC (Passo a Passo 2026) | BaixarReels",

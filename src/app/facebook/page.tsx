@@ -4,7 +4,7 @@ import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
+import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Baixar Reels do Facebook Grátis em MP4 Alta Resolução | BaixarReels",

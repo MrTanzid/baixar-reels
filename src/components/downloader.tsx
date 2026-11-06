@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useId } from "react";
+import React, { useState, useId } from "react";
 import { ArrowRight, AlertCircle, RefreshCw, X, Clipboard, Check } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { LoadingState } from "@/components/loading-state";
@@ -20,36 +20,31 @@ export function Downloader({
 }: DownloaderProps) {
   const inputId = useId();
   const [url, setUrl] = useState("");
-  const [detectedPlatform, setDetectedPlatform] = useState<PlatformType>("unknown");
   const [state, setState] = useState<"idle" | "validating" | "processing" | "completed" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [result, setResult] = useState<VideoMetadataResult | null>(null);
   const [copiedNotification, setCopiedNotification] = useState(false);
-  const [isMac, setIsMac] = useState(false);
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && navigator.userAgent.includes("Mac")) {
-      setIsMac(true);
-    }
-  }, []);
+  const isMac = React.useSyncExternalStore(
+    () => () => {},
+    () => typeof navigator !== "undefined" && navigator.userAgent.includes("Mac"),
+    () => false
+  );
 
-  useEffect(() => {
+  const detectedPlatform: PlatformType = React.useMemo(() => {
     const trimmed = url.trim().toLowerCase();
-    if (!trimmed) {
-      setDetectedPlatform("unknown");
-      return;
-    }
+    if (!trimmed) return "unknown";
     if (trimmed.includes("instagram.com") || trimmed.includes("instagr.am")) {
-      setDetectedPlatform("instagram");
-    } else if (
+      return "instagram";
+    }
+    if (
       trimmed.includes("facebook.com") ||
       trimmed.includes("fb.watch") ||
       trimmed.includes("fb.com")
     ) {
-      setDetectedPlatform("facebook");
-    } else {
-      setDetectedPlatform("unknown");
+      return "facebook";
     }
+    return "unknown";
   }, [url]);
 
   const handlePaste = async () => {

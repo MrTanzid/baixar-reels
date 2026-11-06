@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ShieldCheck, Scale, ArrowRight, ExternalLink } from "lucide-react";
+import { AlertTriangle, ShieldCheck, Scale, ExternalLink } from "lucide-react";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 
 export const metadata: Metadata = {

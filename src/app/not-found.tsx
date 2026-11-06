@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Home, Video } from "lucide-react";
+import { Home, Video } from "lucide-react";
 
 export default function NotFound() {
   return (

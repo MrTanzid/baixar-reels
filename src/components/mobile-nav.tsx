@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Clipboard, ArrowUp } from "lucide-react";
+import { Home, BookOpen, Clipboard } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 export function MobileBottomNav() {

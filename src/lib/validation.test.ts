@@ -1,5 +1,5 @@
 import { validateAndParseUrl } from "./validation";
-import { isPrivateOrReservedHost, sha256 } from "./security";
+import { isPrivateOrReservedHost } from "./security";
 
 function runTests() {
   console.log("=== INICIANDO SUÍTE DE TESTES DE VALIDAÇÃO E SEGURANÇA ===");

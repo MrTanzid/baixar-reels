@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Search, ArrowUpDown, LayoutGrid, Table as TableIcon, Check, X } from "lucide-react";
+import { Search, ArrowUpDown, LayoutGrid, Table as TableIcon } from "lucide-react";
 
 export interface TableColumn {
   key: string;
@@ -11,7 +11,7 @@ export interface TableColumn {
 
 export interface TableRow {
   id: string | number;
-  [key: string]: any;
+  [key: string]: string | number | boolean | React.ReactNode | undefined;
 }
 
 interface InteractiveTableProps {
@@ -24,7 +24,6 @@ interface InteractiveTableProps {
 export function InteractiveTable({
   columns,
   rows,
-  title,
   defaultView = "table",
 }: InteractiveTableProps) {
   const [searchTerm, setSearchTerm] = useState("");

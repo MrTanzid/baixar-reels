@@ -9,15 +9,9 @@ import {
   Check,
   X,
   ArrowRight,
-  ShieldCheck,
-  Zap,
   Terminal,
-  Download,
-  Share2,
   Sparkles,
   ChevronDown,
-  Layers,
-  Lock,
 } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { FAQStructuredData } from "@/components/structured-data";

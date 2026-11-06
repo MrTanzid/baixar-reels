@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog-posts";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, User, Sparkles } from "lucide-react";
 import { BlogPostContent } from "./blog-post-content";
 import { TableOfContents, TOCItem } from "@/components/table-of-contents";
 import { ShareButtons } from "@/components/share-buttons";

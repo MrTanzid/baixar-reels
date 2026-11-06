@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ListOrdered, ChevronDown, ChevronUp, Hash } from "lucide-react";
+import { ListOrdered, ChevronDown, ChevronUp } from "lucide-react";
 
 export interface TOCItem {
   id: string;

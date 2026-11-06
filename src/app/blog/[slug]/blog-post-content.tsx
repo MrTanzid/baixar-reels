@@ -2,22 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Check,
-  Download,
-  Smartphone,
-  Monitor,
-  ShieldCheck,
-  AlertCircle,
-  Zap,
-  Film,
-  Sparkles,
-  ArrowRight,
-  Clock,
-  Lock,
-  Layers,
-  X,
-} from "lucide-react";
 import { FAQStructuredData } from "@/components/structured-data";
 import { InteractiveTable } from "@/components/interactive-table";
 

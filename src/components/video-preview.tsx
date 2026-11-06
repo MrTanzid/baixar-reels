@@ -21,6 +21,10 @@ interface VideoPreviewProps {
   onReset: () => void;
 }
 
+function getDownloadFilename(platform: string) {
+  return `baixarreels-${platform}-video.mp4`;
+}
+
 export function VideoPreview({ video, onReset }: VideoPreviewProps) {
   const [downloading, setDownloading] = useState(false);
 
@@ -39,7 +43,7 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
       anchor.href = targetUrl;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
-      anchor.setAttribute("download", `baixarreels-${video.platform}-${Date.now()}.mp4`);
+      anchor.setAttribute("download", getDownloadFilename(video.platform));
       document.body.appendChild(anchor);
       anchor.click();
       document.body.removeChild(anchor);

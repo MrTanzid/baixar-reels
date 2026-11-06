@@ -8,7 +8,7 @@ import {
   ComparisonLedger,
   InteractiveFAQ,
 } from "@/components/home-interactive-sections";
-import { Check, ChevronDown, ShieldCheck, Zap, Sparkles } from "lucide-react";
+import { Check, ChevronDown, ShieldCheck, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog-posts";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
-import { ArrowRight, Calendar, Clock, BookOpen, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, BookOpen, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Blog & Tutoriais | BaixarReels",

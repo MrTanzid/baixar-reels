@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { type = "dmca", email, message, url } = body;
+    const { email, message, url } = body;
 
     if (!message || typeof message !== "string" || !message.trim()) {
       return NextResponse.json(
