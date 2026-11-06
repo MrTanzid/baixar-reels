@@ -94,11 +94,11 @@ export default function FacebookPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-5xl mx-auto">
-            Baixar Reels do Facebook.
+            Baixe Reels e vídeos do Facebook em alta definição.
           </h1>
 
-          <p className="max-w-3xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
-            Baixe vídeos e Reels do Facebook online em alta definição MP4 de maneira rápida, fácil e gratuita. Sem programas instalados, sem marca d&apos;água e sem necessidade de login.
+          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
+            Cole a URL da publicação. Salve vídeos e Reels públicos em MP4 HD no smartphone ou PC sem anúncios invasivos e sem pedir senha.
           </p>
 
           <div className="w-full max-w-5xl mx-auto pt-2">
@@ -109,11 +109,36 @@ export default function FacebookPage() {
             />
           </div>
 
-          {/* Quick Answer Block / Featured Snippet Target */}
-          <div className="w-full max-w-5xl mx-auto mt-4 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3 shadow-lg">
-            <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-white">Como baixar Reels do Facebook:</strong> Para baixar um Reel do Facebook, toque no botão Compartilhar da publicação e clique em <em>Copiar link</em>. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique no botão <strong>Baixar</strong> para salvar o vídeo original em MP4 com áudio sincronizado.
+          {/* Quick Proof Points */}
+          <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <Check className="w-4 h-4 stroke-[2.5]" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">Sem marca d&apos;água</div>
+                <div className="text-zinc-400">Vídeo 100% limpo original</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <Film className="w-4 h-4" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">Qualidade HD e SD</div>
+                <div className="text-zinc-400">Escolha a melhor resolução</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">100% Gratuito</div>
+                <div className="text-zinc-400">Sem cadastro nem login</div>
+              </div>
             </div>
           </div>
         </div>

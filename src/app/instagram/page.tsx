@@ -99,11 +99,11 @@ export default function InstagramPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-5xl mx-auto">
-            Baixar Reels do Instagram.
+            Baixe Reels do Instagram em 1080p Full HD.
           </h1>
 
-          <p className="max-w-3xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
-            Baixe vídeos do Instagram Reels online em alta resolução MP4 (até 1080p Full HD) com áudio original e sem marca d&apos;água. 100% grátis, sem aplicativos e sem cadastro.
+          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
+            Cole a URL do vídeo público. Salve o arquivo MP4 com áudio original estéreo direto no rolo da câmera do iPhone ou no Android em segundos.
           </p>
 
           <div className="w-full max-w-5xl mx-auto pt-2">
@@ -114,11 +114,36 @@ export default function InstagramPage() {
             />
           </div>
 
-          {/* Quick Answer Block / Featured Snippet Target */}
-          <div className="w-full max-w-5xl mx-auto mt-4 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3 shadow-lg">
-            <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-white">Como baixar Reels do Instagram:</strong> Copie o link do Reel no aplicativo do Instagram através do botão Compartilhar → Copiar Link. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique em <strong>Baixar</strong> para salvar o vídeo original em MP4 1080p com áudio integrado no seu smartphone ou computador.
+          {/* Quick Proof Points */}
+          <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <Check className="w-4 h-4 stroke-[2.5]" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">Sem marca d&apos;água</div>
+                <div className="text-zinc-400">Vídeo 100% limpo original</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <Smartphone className="w-4 h-4" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">Salva na Galeria / Fotos</div>
+                <div className="text-zinc-400">Compatível com iPhone e Android</div>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div className="text-xs">
+                <div className="text-white font-semibold">100% Gratuito</div>
+                <div className="text-zinc-400">Sem limites diários nem cadastro</div>
+              </div>
             </div>
           </div>
         </div>

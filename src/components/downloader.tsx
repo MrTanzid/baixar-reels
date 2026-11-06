@@ -200,13 +200,13 @@ export function Downloader({
               </div>
             </div>
 
-            {/* Primary Action Button - Electric Lime Accent */}
+            {/* Primary Action Button - Electric Lime Accent (Clear Verb + Outcome) */}
             <button
               type="submit"
               disabled={state === "validating" || state === "processing"}
-              className="h-12 sm:h-13 px-7 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[#a7f432] focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
+              className="h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[#a7f432] focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
             >
-              <span>Baixar</span>
+              <span>Baixar Vídeo MP4</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
