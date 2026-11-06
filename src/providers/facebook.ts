@@ -47,7 +47,8 @@ export class FacebookProvider implements VideoProvider {
 
     if (apiKey) {
       try {
-        const res = await fetch("https://facebook-reel-and-video-downloader.p.rapidapi.com/app/main.php", {
+        const apiUrl = `https://facebook-reel-and-video-downloader.p.rapidapi.com/app/main.php?url=${encodeURIComponent(url)}`;
+        const res = await fetch(apiUrl, {
           method: "GET",
           headers: {
             "x-rapidapi-key": apiKey,
@@ -57,12 +58,17 @@ export class FacebookProvider implements VideoProvider {
 
         if (res.ok) {
           const data = await res.json();
-          if (data && data.links && data.links["Download High Quality"]) {
+          const downloadUrl =
+            data?.links?.["Download High Quality"] ||
+            data?.links?.["Download Low Quality"] ||
+            data?.links?.["Download SD Quality"];
+
+          if (downloadUrl) {
             return [
               {
-                url: data.links["Download High Quality"],
+                url: downloadUrl,
                 format: "MP4",
-                quality: "HD (720p/1080p)",
+                quality: data?.links?.["Download High Quality"] ? "HD (720p/1080p)" : "SD",
               },
             ];
           }

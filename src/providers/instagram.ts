@@ -49,26 +49,52 @@ export class InstagramProvider implements VideoProvider {
     // If an authorized partner API key is configured in environment:
     if (apiKey) {
       try {
-        const res = await fetch("https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/get-info-rapidapi", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-rapidapi-key": apiKey,
-            "x-rapidapi-host": "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com",
-          },
-          body: JSON.stringify({ url }),
-        });
+        // Try configured instagram-downloader-api5 endpoint
+        const endpoints = [
+          `https://instagram-downloader-api5.p.rapidapi.com/downloadMedia?url=${encodeURIComponent(url)}`,
+          `https://instagram-downloader-api5.p.rapidapi.com/index?url=${encodeURIComponent(url)}`,
+          `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/get-info-rapidapi`,
+        ];
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.download_url) {
-            return [
-              {
-                url: data.download_url,
-                format: "MP4",
-                quality: data.quality || "HD",
+        for (const ep of endpoints) {
+          try {
+            const host = ep.includes("instagram-downloader-api5")
+              ? "instagram-downloader-api5.p.rapidapi.com"
+              : "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com";
+
+            const isPost = ep.includes("get-info-rapidapi");
+            const res = await fetch(ep, {
+              method: isPost ? "POST" : "GET",
+              headers: {
+                ...(isPost ? { "Content-Type": "application/json" } : {}),
+                "x-rapidapi-key": apiKey,
+                "x-rapidapi-host": host,
               },
-            ];
+              ...(isPost ? { body: JSON.stringify({ url }) } : {}),
+              signal: AbortSignal.timeout(6000),
+            });
+
+            if (res.ok) {
+              const data = await res.json();
+              const downloadUrl =
+                data?.download_url ||
+                data?.media ||
+                data?.url ||
+                (Array.isArray(data?.media) ? data.media[0]?.url : null) ||
+                data?.data?.[0]?.url;
+
+              if (downloadUrl) {
+                return [
+                  {
+                    url: downloadUrl,
+                    format: "MP4",
+                    quality: data?.quality || "HD",
+                  },
+                ];
+              }
+            }
+          } catch {
+            // Continue to next endpoint attempt
           }
         }
       } catch (err) {
