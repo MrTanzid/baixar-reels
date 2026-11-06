@@ -13,6 +13,7 @@ export interface VideoMetadataResult {
   downloadAvailable: boolean;
   downloadUrl?: string;
   jobId?: string;
+  options?: Array<{ url: string; quality?: string; format?: string }>;
 }
 
 interface VideoPreviewProps {
@@ -30,11 +31,12 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const handleDownload = () => {
+  const handleDownload = (customUrl?: string) => {
     setDownloading(true);
-    if (video.downloadUrl) {
+    const targetUrl = customUrl || video.downloadUrl;
+    if (targetUrl) {
       const anchor = document.createElement("a");
-      anchor.href = video.downloadUrl;
+      anchor.href = targetUrl;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
       anchor.setAttribute("download", `baixarreels-${video.platform}-${Date.now()}.mp4`);
@@ -106,15 +108,34 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
 
             {/* Action Buttons */}
             <div className="pt-4 mt-2 border-t border-[#1f1f1f] flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={handleDownload}
-                disabled={downloading}
-                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 stroke-[2.5]" />
-                {downloading ? "Iniciando..." : "Baixar vídeo"}
-              </button>
+              {video.options && video.options.length > 1 ? (
+                video.options.map((opt, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => handleDownload(opt.url)}
+                    disabled={downloading}
+                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 cursor-pointer ${
+                      i === 0
+                        ? "bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)]"
+                        : "border border-[#27272a] bg-[#141414] hover:bg-[#1a1a1a] hover:border-[#a7f432]/40 text-zinc-200"
+                    }`}
+                  >
+                    <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+                    {downloading ? "Iniciando..." : `Baixar ${opt.quality || "MP4"}`}
+                  </button>
+                ))
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleDownload()}
+                  disabled={downloading}
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+                  {downloading ? "Iniciando..." : "Baixar vídeo"}
+                </button>
+              )}
 
               <button
                 type="button"

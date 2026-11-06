@@ -11,10 +11,12 @@ type PlatformType = "instagram" | "facebook" | "unknown";
 interface DownloaderProps {
   initialPlatform?: "instagram" | "facebook" | "all";
   placeholderText?: string;
+  className?: string;
 }
 
 export function Downloader({
   placeholderText = "Cole o link do Instagram Reel ou Facebook Reel...",
+  className = "w-full max-w-5xl mx-auto",
 }: DownloaderProps) {
   const inputId = useId();
   const [url, setUrl] = useState("");
@@ -142,7 +144,7 @@ export function Downloader({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className={className}>
       {/* Precision TTech-style Dark Console Deck */}
       <div className="bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-[0_0_50px_-15px_rgba(167,244,50,0.08)] p-2.5 sm:p-3 transition-all">
         <form onSubmit={handleSubmit}>

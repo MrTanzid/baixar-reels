@@ -4,7 +4,7 @@ import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
 import { BreadcrumbStructuredData } from "@/components/structured-data";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film } from "lucide-react";
+import { Check, Lock, ArrowRight, CheckCircle2, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",
@@ -83,40 +83,50 @@ export default function InstagramPage() {
         ]}
       />
 
-      {/* Hero & Downloader with TTech Ambient Grid & Glow */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
-        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[360px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
+      {/* Hero & Downloader with TTech Ambient Grid & Glow (Full Viewport First View + Wide Elements) */}
+      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center py-6 sm:py-10 border-b border-[#1f1f1f]">
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[420px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6">
+        {/* Top spacer */}
+        <div className="w-full h-1 sm:h-2" />
+
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6 my-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
             <InstagramIcon className="w-3.5 h-3.5 text-[#a7f432]" />
             <span>Instagram Reels Downloader</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.1] max-w-4xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-5xl mx-auto">
             Baixar Reels do Instagram.
           </h1>
 
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
+          <p className="max-w-3xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
             Baixe vídeos do Instagram Reels online em alta resolução MP4 (até 1080p Full HD) com áudio original e sem marca d&apos;água. 100% grátis, sem aplicativos e sem cadastro.
           </p>
 
-          <div className="w-full max-w-3xl mx-auto pt-2">
+          <div className="w-full max-w-5xl mx-auto pt-2">
             <Downloader
               initialPlatform="instagram"
               placeholderText="Cole o link do Instagram Reel (ex: instagram.com/reel/...)"
+              className="w-full max-w-5xl mx-auto"
             />
           </div>
 
           {/* Quick Answer Block / Featured Snippet Target */}
-          <div className="max-w-3xl mx-auto mt-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
+          <div className="w-full max-w-5xl mx-auto mt-4 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-left text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3 shadow-lg">
             <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
             <div>
               <strong className="text-white">Como baixar Reels do Instagram:</strong> Copie o link do Reel no aplicativo do Instagram através do botão Compartilhar → Copiar Link. Em seguida, cole a URL no <span className="text-[#a7f432] font-semibold">BaixarReels</span> e clique em <strong>Baixar</strong> para salvar o vídeo original em MP4 1080p com áudio integrado no seu smartphone ou computador.
             </div>
           </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="pt-4 pb-1 relative z-10 flex flex-col items-center gap-1 text-zinc-500 font-mono text-[11px] animate-pulse">
+          <span className="tracking-wider uppercase text-[10px]">Role para instruções</span>
+          <ChevronDown className="w-4 h-4 text-[#a7f432]" />
         </div>
       </section>
 
