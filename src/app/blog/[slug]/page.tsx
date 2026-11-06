@@ -24,6 +24,8 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const instant = false;
+
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
     slug: post.slug,
