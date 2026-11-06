@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { Menu, X, HelpCircle, BookOpen } from "lucide-react";
+import { Menu, X, HelpCircle, BookOpen, Home } from "lucide-react";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
   const navLinks = [
+    { href: "/", label: "Início", icon: Home },
     { href: "/instagram", label: "Instagram", icon: InstagramIcon },
     { href: "/facebook", label: "Facebook", icon: FacebookIcon },
     { href: "/como-baixar-reels-do-instagram", label: "Guia", icon: BookOpen },
