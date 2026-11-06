@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx src/lib/validation.test.ts"
   },
   "dependencies": {
     "@neon/config": "^1.11.3",
