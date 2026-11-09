@@ -33,7 +33,7 @@ export default function PoliticaCookiesPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -43,8 +43,8 @@ export default function PoliticaCookiesPage() {
         {/* Page Header */}
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <Cookie className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <Cookie className="w-3.5 h-3.5 text-lime" />
             <span>Transparência LGPD</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -75,7 +75,7 @@ export default function PoliticaCookiesPage() {
         <div className="space-y-8 text-zinc-300 leading-relaxed text-sm">
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Info className="w-4 h-4 text-[#a7f432]" />
+              <Info className="w-4 h-4 text-lime" />
               1. O Que São Cookies?
             </h2>
             <p className="text-zinc-400">
@@ -85,7 +85,7 @@ export default function PoliticaCookiesPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Cookie className="w-4 h-4 text-[#a7f432]" />
+              <Cookie className="w-4 h-4 text-lime" />
               2. Quais Categorias de Cookies Utilizamos?
             </h2>
             <div className="space-y-4">
@@ -109,7 +109,7 @@ export default function PoliticaCookiesPage() {
                   Para custear a infraestrutura de servidores e manter o serviço 100% gratuito e ilimitado para todos os usuários, veiculamos anúncios via redes parceiras certificadas, como o Google AdSense.
                 </p>
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  O Google e seus parceiros utilizam cookies para exibir anúncios com base em visitas anteriores a este e outros sites. Você pode desativar anúncios personalizados visitando as <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] underline">Configurações de Anúncios do Google</a> ou no portal <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] underline">AboutAds Choices</a>.
+                  O Google e seus parceiros utilizam cookies para exibir anúncios com base em visitas anteriores a este e outros sites. Você pode desativar anúncios personalizados visitando as <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-lime underline">Configurações de Anúncios do Google</a> ou no portal <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-lime underline">AboutAds Choices</a>.
                 </p>
               </div>
             </div>
@@ -117,7 +117,7 @@ export default function PoliticaCookiesPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Settings className="w-4 h-4 text-[#a7f432]" />
+              <Settings className="w-4 h-4 text-lime" />
               3. Como Gerenciar ou Desativar Cookies
             </h2>
             <p className="text-zinc-400">
@@ -125,22 +125,22 @@ export default function PoliticaCookiesPage() {
             </p>
             <ul className="list-disc list-inside space-y-1.5 text-zinc-400 pl-2 text-xs font-mono">
               <li>
-                <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] hover:underline">
+                <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-lime hover:underline">
                   Google Chrome
                 </a>
               </li>
               <li>
-                <a href="https://support.apple.com/pt-br/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] hover:underline">
+                <a href="https://support.apple.com/pt-br/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-lime hover:underline">
                   Apple Safari
                 </a>
               </li>
               <li>
-                <a href="https://support.mozilla.org/pt-BR/kb/protecao-aprimorada-contra-rastreamento-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] hover:underline">
+                <a href="https://support.mozilla.org/pt-BR/kb/protecao-aprimorada-contra-rastreamento-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-lime hover:underline">
                   Mozilla Firefox
                 </a>
               </li>
               <li>
-                <a href="https://support.microsoft.com/pt-br/windows/gerenciar-cookies-no-microsoft-edge-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] hover:underline">
+                <a href="https://support.microsoft.com/pt-br/windows/gerenciar-cookies-no-microsoft-edge-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener noreferrer" className="text-lime hover:underline">
                   Microsoft Edge
                 </a>
               </li>
@@ -149,11 +149,11 @@ export default function PoliticaCookiesPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#a7f432]" />
+              <ShieldCheck className="w-4 h-4 text-lime" />
               4. Dúvidas e Atendimento
             </h2>
             <p className="text-zinc-400">
-              Para obter mais informações sobre o tratamento de dados pessoais no BaixarReels, leia nossa <Link href="/privacidade" className="text-[#a7f432] hover:underline font-mono">Política de Privacidade</Link> ou entre em contato pelo e-mail <a href="mailto:privacidade@baixarreels.bond" className="text-[#a7f432] hover:underline font-mono">privacidade@baixarreels.bond</a>.
+              Para obter mais informações sobre o tratamento de dados pessoais no BaixarReels, leia nossa <Link href="/privacidade" className="text-lime hover:underline font-mono">Política de Privacidade</Link> ou entre em contato pelo e-mail <a href="mailto:privacidade@baixarreels.bond" className="text-lime hover:underline font-mono">privacidade@baixarreels.bond</a>.
             </p>
           </section>
         </div>

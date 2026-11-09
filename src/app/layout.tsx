@@ -149,7 +149,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-[#a7f432] selection:text-black pb-16 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-lime selection:text-black pb-16 md:pb-0">
         <ReadingProgress />
         <OfflineIndicator />
         <GoogleAnalytics />

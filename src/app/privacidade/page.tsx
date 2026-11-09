@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -34,8 +34,8 @@ export default function PrivacidadePage() {
 
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <ShieldCheck className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <ShieldCheck className="w-3.5 h-3.5 text-lime" />
             <span>LGPD (Lei 13.709/2018)</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -96,7 +96,7 @@ export default function PrivacidadePage() {
             <h2 className="text-base font-bold font-mono text-white">4. Direitos do Titular (LGPD)</h2>
             <p className="text-zinc-400">
               Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), qualquer titular de dados pode solicitar esclarecimentos ou requerer a exclusão de eventuais comunicações mantidas em canais de suporte através da nossa página de{" "}
-              <Link href="/contato" className="text-[#a7f432] underline font-medium">
+              <Link href="/contato" className="text-lime underline font-medium">
                 Contato
               </Link>
               .
@@ -106,7 +106,7 @@ export default function PrivacidadePage() {
           {/* Section 5: Mandatory Google AdSense & Third-Party Advertising Policy */}
           <section className="space-y-3 pt-4 border-t border-[#1f1f1f]">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Megaphone className="w-4 h-4 text-[#a7f432]" />
+              <Megaphone className="w-4 h-4 text-lime" />
               <span>5. Publicidade, Parceiros Terceiros e Cookies do Google</span>
             </h2>
             <div className="space-y-2 text-zinc-400 text-xs sm:text-sm leading-relaxed">
@@ -126,7 +126,7 @@ export default function PrivacidadePage() {
                     href="https://myadcenter.google.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#a7f432] underline font-medium"
+                    className="text-lime underline font-medium"
                   >
                     Configurações de Anúncios do Google (Minha Central de Anúncios)
                   </a>
@@ -135,7 +135,7 @@ export default function PrivacidadePage() {
                     href="http://www.aboutads.info/choices/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#a7f432] underline font-medium"
+                    className="text-lime underline font-medium"
                   >
                     www.aboutads.info
                   </a>
@@ -144,7 +144,7 @@ export default function PrivacidadePage() {
               </ul>
               <p className="pt-1">
                 Para detalhes adicionais sobre as categorias de cookies utilizadas, consulte nossa{" "}
-                <Link href="/politica-de-cookies" className="text-[#a7f432] underline font-medium">
+                <Link href="/politica-de-cookies" className="text-lime underline font-medium">
                   Política de Cookies
                 </Link>
                 .
