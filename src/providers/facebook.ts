@@ -14,7 +14,7 @@ export class FacebookProvider implements VideoProvider {
     const trimmed = url.toLowerCase();
     return (
       (trimmed.includes("facebook.com") || trimmed.includes("fb.watch") || trimmed.includes("fb.com")) &&
-      (trimmed.includes("/reel/") || trimmed.includes("/reels/") || trimmed.includes("/share/r/") || trimmed.includes("fb.watch"))
+      (trimmed.includes("/reel/") || trimmed.includes("/reels/") || trimmed.includes("/share/") || trimmed.includes("/watch") || trimmed.includes("/videos/") || trimmed.includes("fb.watch"))
     );
   }
 

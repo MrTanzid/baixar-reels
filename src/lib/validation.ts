@@ -105,14 +105,15 @@ export function validateAndParseUrl(rawUrl: string): ValidationResult {
   }
 
   if (isFacebook) {
-    // Valid Facebook Reel paths: /reel/, /share/r/, /watch/, fb.watch shortlinks
+    // Valid Facebook Reel & Video paths: /reel/, /reels/, /share/, /watch, fb.watch
     const isFbWatch = host === "fb.watch";
     const isValidPath =
       isFbWatch ||
       pathname.startsWith("/reel/") ||
       pathname.startsWith("/reels/") ||
-      pathname.startsWith("/share/r/") ||
-      pathname.startsWith("/watch");
+      pathname.startsWith("/share/") ||
+      pathname.startsWith("/watch") ||
+      pathname.startsWith("/videos/");
 
     if (!isValidPath && pathname === "/") {
       return {

@@ -36,6 +36,9 @@ function runTests() {
   const v3 = validateAndParseUrl("https://www.facebook.com/share/r/987654321/");
   assert(v3.isValid && v3.platform === "facebook", "Valida Facebook share /r/ link");
 
+  const v3v = validateAndParseUrl("https://www.facebook.com/share/v/1DtZwXXdZK/");
+  assert(v3v.isValid && v3v.platform === "facebook", "Valida Facebook share /v/ link");
+
   const v4 = validateAndParseUrl("https://fb.watch/mXyZ123/");
   assert(v4.isValid && v4.platform === "facebook", "Valida fb.watch link");
 
