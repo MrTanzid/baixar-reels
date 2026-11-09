@@ -4,12 +4,13 @@ import React from "react";
 interface LogoProps {
   className?: string;
   showText?: boolean;
+  href?: string;
 }
 
-export function Logo({ className = "", showText = true }: LogoProps) {
+export function Logo({ className = "", showText = true, href = "/" }: LogoProps) {
   return (
     <Link
-      href="/"
+      href={href}
       aria-label="BaixarReels - Página Inicial"
       className={`inline-flex items-center gap-2.5 group select-none ${className}`}
     >

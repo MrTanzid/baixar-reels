@@ -34,9 +34,7 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full border-b border-[#1f1f1f] bg-black/80 backdrop-blur-md transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 gap-4">
-          <Link href={isEnglish ? "/en" : "/"} className="shrink-0">
-            <Logo />
-          </Link>
+          <Logo href={isEnglish ? "/en" : "/"} />
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-1.5" aria-label="Navegação Principal">
