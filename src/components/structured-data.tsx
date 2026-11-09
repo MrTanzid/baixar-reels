@@ -72,9 +72,11 @@ export function WebAppStructuredData() {
         url: "https://www.baixarreels.bond",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.baixarreels.bond/logo.svg",
+          url: "https://www.baixarreels.bond/logo-square.png",
+          contentUrl: "https://www.baixarreels.bond/logo-square.png",
           width: 512,
           height: 512,
+          caption: "BaixarReels Logo",
         },
         sameAs: ["https://www.baixarreels.bond"],
       },

@@ -106,7 +106,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       name: "BaixarReels",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.baixarreels.bond/logo.svg",
+        url: "https://www.baixarreels.bond/logo-square.png",
       },
     },
     mainEntityOfPage: {
