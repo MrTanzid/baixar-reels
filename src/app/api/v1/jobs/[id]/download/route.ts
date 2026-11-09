@@ -36,7 +36,13 @@ export async function GET(
     }
 
     if (!targetUrl) {
-      targetUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Link de download expirado ou não encontrado. Por favor, cole o link novamente na página inicial.",
+        },
+        { status: 404 }
+      );
     }
 
     // Redirect to direct delivery stream with filename header

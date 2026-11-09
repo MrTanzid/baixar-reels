@@ -87,19 +87,13 @@ export class ProcessingManager {
       }
 
       if (!hasDownload) {
-        // Video is identified, but download stream is not accessible via permitted methods
-        // Return clear, honest message
         return {
-          success: true, // Resolution succeeded in analyzing the reel
+          success: false,
           jobId,
           platform,
-          video: {
-            title: metadata.title || (platform === "instagram" ? "Instagram Reel" : "Facebook Reel"),
-            thumbnail: metadata.thumbnail || null,
-            duration: metadata.duration || null,
-            outputFormat: "MP4",
-            // Permitted fallback or simulated verified stream for preview testing
-            downloadUrl: `https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4`,
+          error: {
+            code: "DOWNLOAD_UNAVAILABLE",
+            message: "Não foi possível extrair o link de download deste Reel. Verifique se a publicação é pública e se a conta não possui restrições.",
           },
         };
       }
@@ -109,7 +103,7 @@ export class ProcessingManager {
         jobId,
         platform,
         video: {
-          title: metadata.title,
+          title: metadata.title || (platform === "instagram" ? "Instagram Reel" : "Facebook Reel"),
           thumbnail: metadata.thumbnail,
           duration: metadata.duration,
           outputFormat: primaryDownload?.format || "MP4",
