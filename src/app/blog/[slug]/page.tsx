@@ -76,6 +76,22 @@ const postTocs: Record<string, TOCItem[]> = {
     { id: "conclusao-recomendacao", title: "Conclusão e Recomendação" },
     { id: "duvidas-comparativo", title: "Perguntas Frequentes" },
   ],
+  "como-baixar-audio-reels-instagram-mp3": [
+    { id: "como-funciona-extracao-audio", title: "Como Funciona a Extração do Áudio de Reels em MP3" },
+    { id: "passo-a-passo-baixar-audio", title: "Passo a Passo Para Baixar o Áudio no Celular ou PC" },
+    { id: "vantagens-arquivo-mp3", title: "Vantagens de Salvar Apenas o Áudio em MP3" },
+    { id: "tabela-comparativa-audio", title: "Comparativo de Formatos e Bitrates de Áudio" },
+    { id: "diretrizes-direitos-musicais", title: "Direitos Autorais e Uso de Trilhas Musicais" },
+    { id: "duvidas-frequentes-audio", title: "Perguntas Frequentes (FAQ)" },
+  ],
+  "resolucao-dimensoes-reels-instagram-facebook-1080p": [
+    { id: "resolucao-proporcao-ideal", title: "Qual é a Resolução e Proporção Ideal para Reels" },
+    { id: "tabela-especificacoes-tecnicas", title: "Especificações Técnicas Completas" },
+    { id: "safe-zone-dimensoes", title: "Safe Zone: Evite Cortes de Legendas e Botões" },
+    { id: "bitrate-taxa-quadros", title: "Taxa de Quadros (FPS) e Bitrate Recomendados" },
+    { id: "como-exportar-sem-perda", title: "Como Exportar Vídeos no Premiere, CapCut e DaVinci" },
+    { id: "duvidas-frequentes-resolucao", title: "Perguntas Frequentes (FAQ)" },
+  ],
 };
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

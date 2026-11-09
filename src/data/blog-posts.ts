@@ -57,5 +57,45 @@ export const blogPosts: BlogPost[] = [
     coverImage:
       "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
   },
+  {
+    slug: "como-baixar-audio-reels-instagram-mp3",
+    title: "Como Baixar Áudio do Reels do Instagram em MP3 (Sem Vídeo)",
+    metaTitle: "Como Baixar Áudio do Reels em MP3 Online Grátis 2026",
+    metaDescription:
+      "Aprenda como baixar áudio do Reels do Instagram em MP3 sem baixar o arquivo de vídeo. Extraia músicas e vozes em alta fidelidade no celular ou PC.",
+    description:
+      "Guia completo e rápido para extrair e baixar áudio do Reels em formato MP3. Salve trilhas sonoras virais, efeitos de som e dublagens com máxima nitidez sonora.",
+    publishedAt: "2026-11-08",
+    updatedAt: "2026-11-09",
+    author: {
+      name: "Equipe BaixarReels",
+      role: "Engenharia de Mídia & Áudio",
+    },
+    category: "Tutoriais & Áudio",
+    readingTime: "6 min de leitura",
+    coverImage:
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
+    featured: false,
+  },
+  {
+    slug: "resolucao-dimensoes-reels-instagram-facebook-1080p",
+    title: "Resolução e Dimensões Ideais para Reels do Instagram e Facebook (1080x1920)",
+    metaTitle: "Resolução e Dimensões de Reels: Guia Completo 1080x1920",
+    metaDescription:
+      "Descubra as dimensões, proporção 9:16 e resolução ideal para Reels do Instagram e Facebook em 1080x1920. Evite perda de qualidade e cortes indesejados.",
+    description:
+      "Manual técnico de especificações para criadores e editores. Entenda safe zones, taxas de bitrate, codecs H.264 e como exportar vídeos sem compressão agressiva.",
+    publishedAt: "2026-11-09",
+    updatedAt: "2026-11-09",
+    author: {
+      name: "Equipe BaixarReels",
+      role: "Laboratório de Software",
+    },
+    category: "Produção de Vídeo",
+    readingTime: "7 min de leitura",
+    coverImage:
+      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+    featured: false,
+  },
 ];
 

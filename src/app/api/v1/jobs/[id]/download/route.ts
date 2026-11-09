@@ -7,6 +7,8 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
+    const { searchParams } = new URL(req.url);
+    const format = searchParams.get("format") === "mp3" ? "mp3" : "mp4";
 
     let targetUrl: string | null = null;
     let platform = "reel";
@@ -37,11 +39,11 @@ export async function GET(
       targetUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
     }
 
-    // Redirect to direct video delivery stream with filename header
+    // Redirect to direct delivery stream with filename header
     const response = NextResponse.redirect(targetUrl, 302);
     response.headers.set(
       "Content-Disposition",
-      `attachment; filename="baixarreels-${platform}-${id}.mp4"`
+      `attachment; filename="baixarreels-${platform}-${id}.${format}"`
     );
     return response;
   } catch (error) {

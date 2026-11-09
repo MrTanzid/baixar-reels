@@ -9,6 +9,12 @@ export function BlogPostContent({ slug }: { slug: string }) {
   if (slug === "melhores-ferramentas-para-baixar-reels-online") {
     return <ToolsComparisonPost />;
   }
+  if (slug === "como-baixar-audio-reels-instagram-mp3") {
+    return <AudioReelsPost />;
+  }
+  if (slug === "resolucao-dimensoes-reels-instagram-facebook-1080p") {
+    return <ResolutionDimensionsPost />;
+  }
 
   return <GuidePost />;
 }
@@ -424,6 +430,405 @@ function ToolsComparisonPost() {
 
         <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
           {comparisonFaqs.map((item, idx) => (
+            <div key={idx} className="py-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{item.question}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// =========================================================================
+// POST 3: COMO BAIXAR AUDIO DO REELS DO INSTAGRAM EM MP3
+// =========================================================================
+function AudioReelsPost() {
+  const audioFaqs = [
+    {
+      question: "Posso baixar apenas o áudio de um Reel sem fazer o download do vídeo?",
+      answer:
+        "Sim. Ao colar o link da publicação no BaixarReels, basta selecionar a opção 'Baixar Áudio (MP3)'. O sistema extrai a trilha de som e gera o download direto do arquivo de áudio sem gastar espaço com vídeo.",
+    },
+    {
+      question: "Qual é o formato e a taxa de bits do áudio baixado?",
+      answer:
+        "O arquivo é disponibilizado no formato MP3 padrão de 320 kbps ou AAC original com taxa de amostragem de 48 kHz, assegurando compatibilidade com todos os tocadores de música e editores de vídeo.",
+    },
+    {
+      question: "O criador do vídeo recebe notificação quando eu extraio o áudio?",
+      answer:
+        "Não. A extração é realizada de forma totalmente anônima através de dados públicos da publicação. Nenhuma notificação é enviada ao perfil de origem.",
+    },
+    {
+      question: "Posso usar a música baixada em meus próprios vídeos comerciais?",
+      answer:
+        "Não para uso comercial direto, a menos que a música seja de domínio público ou licenciada sob Creative Commons. Músicas comerciais e faixas protegidas por direitos autorais pertencem às suas respectivas gravadoras e artistas.",
+    },
+    {
+      question: "Funciona tanto no iPhone quanto no celular Android e computador?",
+      answer:
+        "Sim. O serviço funciona diretamente no navegador web de qualquer dispositivo (Safari, Google Chrome, Firefox ou Edge), sem necessidade de instalar extensões ou softwares externos.",
+    },
+  ];
+
+  const audioComparisonColumns = [
+    { key: "formato", label: "Formato de Arquivo" },
+    { key: "bitrate", label: "Taxa de Bits (Qualidade)" },
+    { key: "tamanho", label: "Tamanho Médio (60s)" },
+    { key: "compatibilidade", label: "Compatibilidade" },
+    { key: "destaque", label: "Recomendação" },
+  ];
+
+  const audioComparisonRows = [
+    { id: "1", formato: "MP3 (320 kbps)", bitrate: "320 kbps / 48 kHz", tamanho: "~2.4 MB", compatibilidade: "Universal (100% dos apps)", destaque: "Ideal para escuta e edição", highlight: true },
+    { id: "2", formato: "AAC Original", bitrate: "128 - 256 kbps", tamanho: "~1.5 MB", compatibilidade: "Excelente (iOS e Android)", destaque: "Áudio nativo do Instagram" },
+    { id: "3", formato: "Vídeo MP4 Completo", bitrate: "Vídeo 1080p + Áudio", tamanho: "~15 a 45 MB", compatibilidade: "Gasta 10x mais memória", destaque: "Apenas se precisar da imagem" },
+    { id: "4", formato: "WAV Sem Perdas", bitrate: "1411 kbps não comprimido", tamanho: "~10 MB", compatibilidade: "Desnecessário para web", destaque: "Não oferecido pelo Instagram" },
+  ];
+
+  return (
+    <div className="mt-8 space-y-12 text-zinc-300 leading-relaxed text-sm sm:text-base">
+      <FAQStructuredData items={audioFaqs} />
+
+      {/* Hero Capsule */}
+      <div className="p-5 sm:p-6 rounded-2xl bg-[#0c0c0c] border border-lime/30 text-zinc-200">
+        <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
+          Se você precisa aprender <strong className="text-lime">como baixar áudio do Reels do Instagram em MP3</strong> sem salvar o arquivo de vídeo completo, saiba que o procedimento é imediato, gratuito e não exige instalação de nenhum programa. O sistema separa a trilha sonora e disponibiliza o download direto em segundos.
+        </p>
+      </div>
+
+      {/* Section 1 */}
+      <section id="como-funciona-extracao-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Como Funciona a Extração do Áudio de Reels em MP3?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            A extração de áudio de Reels funciona separando o fluxo estéreo AAC contido no contêiner MP4 do Instagram e empacotando essa trilha sonora em um arquivo autônomo MP3 compatível com qualquer celular, computador ou mesa de som.
+          </p>
+        </div>
+        <p>
+          Quando um criador publica um Reel no Instagram, a plataforma unifica imagem e áudio em um fluxo otimizado para celulares. Ferramentas tradicionais forçam você a baixar o vídeo inteiro de 30 ou 50 megabytes para depois ter o trabalho de abrir um conversor. No{" "}
+          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            BaixarReels
+          </Link>
+          , essa etapa é feita instantaneamente na nuvem, entregando apenas o arquivo de áudio puro com peso inferior a 3 megabytes.
+        </p>
+      </section>
+
+      {/* Section 2 */}
+      <section id="passo-a-passo-baixar-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Passo a Passo Para Baixar o Áudio no Celular ou PC
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Para baixar o áudio de qualquer Reel público em MP3, basta copiar o link da publicação no Instagram, colar na barra de busca do BaixarReels e clicar no botão &quot;Baixar Áudio (MP3)&quot;.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div className="p-5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2">
+            <div className="w-7 h-7 rounded-lg bg-lime/10 border border-lime/30 text-lime font-mono font-bold text-xs flex items-center justify-center">
+              1
+            </div>
+            <h3 className="text-sm font-bold text-white">Copie o Link do Reel</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              No aplicativo do Instagram, toque no botão de compartilhar (ícone de aviãozinho de papel) e selecione &quot;Copiar link&quot;.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2">
+            <div className="w-7 h-7 rounded-lg bg-lime/10 border border-lime/30 text-lime font-mono font-bold text-xs flex items-center justify-center">
+              2
+            </div>
+            <h3 className="text-sm font-bold text-white">Cole no BaixarReels</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Abra seu navegador, acesse o BaixarReels e cole a URL no campo de busca central. O link é verificado na hora.
+            </p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2">
+            <div className="w-7 h-7 rounded-lg bg-lime/10 border border-lime/30 text-lime font-mono font-bold text-xs flex items-center justify-center">
+              3
+            </div>
+            <h3 className="text-sm font-bold text-white">Baixe em MP3</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Clique em &quot;Baixar Áudio (MP3)&quot;. O arquivo será salvo diretamente na pasta de downloads com o som original intacto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3 */}
+      <section id="vantagens-arquivo-mp3" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Vantagens de Salvar Apenas o Áudio em MP3
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Salvar somente a faixa em MP3 economiza até 90% do espaço de memória no aparelho, consome significativamente menos dados de internet móvel e facilita a inclusão da faixa em estações de edição e reprodutores musicais.
+          </p>
+        </div>
+        <p>
+          Criadores de conteúdo, editores de áudio, podcasters e estudantes utilizam áudios de Reels para analisar tendências de sonoplastia, ensaiar dublagens ou guardar trechos inspiradores de palestras e entrevistas. Fazer o download exclusivo da trilha sonora evita sobrecarregar o rolo da câmera com vídeos que nunca serão assistidos visualmente.
+        </p>
+      </section>
+
+      {/* Section 4: Interactive Table */}
+      <section id="tabela-comparativa-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Comparativo de Formatos e Bitrates de Áudio
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            O formato MP3 configurado em 320 kbps oferece o melhor equilíbrio técnico entre fidelidade sonora estéreo e peso de arquivo reduzido para celulares e computadores.
+          </p>
+        </div>
+
+        <InteractiveTable
+          columns={audioComparisonColumns}
+          rows={audioComparisonRows}
+          title="Tabela de Formatos de Áudio"
+        />
+      </section>
+
+      {/* Section 5 */}
+      <section id="diretrizes-direitos-musicais" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Direitos Autorais e Uso de Trilhas Musicais
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Áudios extraídos de Reels devem ser utilizados estritamente para fins pessoais, estudos, arquivamento privado e referências criativas, sendo proibida a comercialização sem licença prévia dos autores.
+          </p>
+        </div>
+        <p>
+          O BaixarReels incentiva as boas práticas digitais e apoia a proteção da propriedade intelectual de músicos, produtores e narradores. Caso você pretenda utilizar um som para monetizar vídeos no YouTube ou comerciais de marcas, verifique sempre se a trilha possui licença comercial ativa na biblioteca de áudios de sua plataforma de veiculação.
+        </p>
+        <p className="text-xs text-zinc-400 font-mono">
+          Este serviço faz parte da rede de ferramentas digitais e utilitários da{" "}
+          <a
+            href="https://www.ttech.bond"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline hover:text-[#bbf758]"
+          >
+            TTech
+          </a>
+          , dedicada a soluções seguras e transparentes para a web aberta.
+        </p>
+      </section>
+
+      {/* Section 6: FAQ */}
+      <section id="duvidas-frequentes-audio" className="space-y-6 pt-6 border-t border-[#1f1f1f] scroll-mt-24">
+        <div className="space-y-1">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
+            Perguntas Frequentes
+          </div>
+          <h2 className="text-2xl font-bold text-white">
+            Dúvidas sobre download de áudio do Reels
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+          {audioFaqs.map((item, idx) => (
+            <div key={idx} className="py-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{item.question}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// =========================================================================
+// POST 4: RESOLUCAO E DIMENSOES IDEAIS PARA REELS (1080x1920)
+// =========================================================================
+function ResolutionDimensionsPost() {
+  const resolutionFaqs = [
+    {
+      question: "Qual é o tamanho e a proporção oficial do Reels no Instagram e Facebook?",
+      answer:
+        "O tamanho ideal é 1080 x 1920 pixels com proporção vertical 9:16. Essa é a resolução padrão adotada pelas plataformas para garantir preenchimento total da tela em celulares sem barras pretas.",
+    },
+    {
+      question: "Posso postar Reels em resolução 4K (2160x3840)?",
+      answer:
+        "Não é recomendado. Quando você sobe um vídeo em 4K, os servidores do Instagram e Facebook aplicam uma compressão muito mais agressiva para diminuir a banda, o que frequentemente resulta em artefatos visuais e aspecto pior do que um arquivo bem renderizado em 1080p nativo.",
+    },
+    {
+      question: "O que é a Safe Zone (área segura) do Reels?",
+      answer:
+        "É a área central da tela onde elementos visuais importantes como legendas, textos e rostos devem permanecer. Deixe livres pelo menos 220 pixels no topo e 420 pixels na parte inferior para que os botões de curtir, comentários e a legenda do perfil não fiquem sobrepostos ao seu conteúdo.",
+    },
+    {
+      question: "Qual deve ser a taxa de bits (bitrate) ao exportar o vídeo?",
+      answer:
+        "Recomenda-se um bitrate entre 12 Mbps e 16 Mbps com codec H.264 (MP4) e áudio em AAC 48 kHz. Esse intervalo garante nitidez máxima sem ativar a compressão destrutiva do algoritmo da Meta.",
+    },
+    {
+      question: "Reels em 60 fps tem melhor engajamento do que em 30 fps?",
+      answer:
+        "Vídeos de ação, esportes e tutoriais dinâmicos se beneficiam muito da fluidez dos 60 fps. Para vídeos estáticos, diálogos ou vlogs comuns, 30 fps com bitrate sólido é suficiente e economiza tamanho de arquivo.",
+    },
+  ];
+
+  const specsColumns = [
+    { key: "parametro", label: "Parâmetro Técnico" },
+    { key: "especificacao", label: "Especificação Ideal (Full HD)" },
+    { key: "limite", label: "Limite da Plataforma" },
+    { key: "impacto", label: "Impacto no Algoritmo" },
+  ];
+
+  const specsRows = [
+    { id: "1", parametro: "Dimensões em Pixels", especificacao: "1080 x 1920 px", limite: "Máx. 1080p de exibição", impacto: "Zero barras pretas laterais", highlight: true },
+    { id: "2", parametro: "Proporção de Tela (Aspect Ratio)", especificacao: "Vertical 9:16", limite: "Requer formato vertical", impacto: "Garante visualização imersiva" },
+    { id: "3", parametro: "Codec de Vídeo", especificacao: "H.264 / AVC (MP4)", limite: "H.265 pode sofrer recodificação", impacto: "Processamento veloz sem falhas" },
+    { id: "4", parametro: "Taxa de Quadros (FPS)", especificacao: "30 fps ou 60 fps constantes", limite: "Máximo 60 fps", impacto: "Movimento suave sem engasgos" },
+    { id: "5", parametro: "Bitrate de Vídeo", especificacao: "12 a 15 Mbps", limite: "Vídeos > 25 Mbps são recomprimidos", impacto: "Mantém nitidez sem pixelização" },
+    { id: "6", parametro: "Áudio Integrado", especificacao: "AAC estéreo a 48 kHz / 320 kbps", limite: "Canais estéreo padrão", impacto: "Som límpido e equilibrado" },
+  ];
+
+  return (
+    <div className="mt-8 space-y-12 text-zinc-300 leading-relaxed text-sm sm:text-base">
+      <FAQStructuredData items={resolutionFaqs} />
+
+      {/* Hero Capsule */}
+      <div className="p-5 sm:p-6 rounded-2xl bg-[#0c0c0c] border border-lime/30 text-zinc-200">
+        <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
+          A <strong className="text-lime">resolução e dimensões ideais para Reels do Instagram e Facebook</strong> são exatamente 1080 pixels de largura por 1920 pixels de altura, na proporção vertical 9:16. Utilizar essas especificações evita cortes automáticos, faixas pretas nas laterais e a indesejada compressão excessiva da Meta.
+        </p>
+      </div>
+
+      {/* Section 1 */}
+      <section id="resolucao-proporcao-ideal" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Qual é a Resolução e Proporção Ideal para Reels?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            A resolução padrão recomendada para Reels no Instagram e no Facebook é 1080 x 1920 pixels na proporção vertical 9:16 (Full HD), garantindo visualização imersiva em tela cheia na grande maioria dos smartphones modernos.
+          </p>
+        </div>
+        <p>
+          Muitos criadores cometem o erro de gravar na horizontal (16:9) e postar com barras pretas em cima e embaixo, ou subir arquivos em 4K pesados na esperança de que a qualidade aumente. O algoritmo da Meta comprime qualquer vídeo acima de 1080p, aplicando um redimensionamento agressivo que muitas vezes estraga a nitidez da gravação. Configurar sua timeline de edição diretamente em 1080x1920 entrega exatamente o arquivo que o sistema espera receber.
+        </p>
+      </section>
+
+      {/* Section 2: Technical Specs Table */}
+      <section id="tabela-especificacoes-tecnicas" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Especificações Técnicas Completas (Instagram e Facebook)
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            As especificações técnicas oficiais exigem contêiner MP4 com codec de vídeo H.264, áudio estéreo AAC em 48 kHz e taxa de quadros constante entre 30 fps e 60 fps.
+          </p>
+        </div>
+
+        <InteractiveTable
+          columns={specsColumns}
+          rows={specsRows}
+          title="Especificações Técnicas para Reels"
+        />
+      </section>
+
+      {/* Section 3: Safe Zone */}
+      <section id="safe-zone-dimensoes" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Safe Zone: Como Evitar Cortes de Legendas e Botões
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            A Safe Zone (área segura) do Reels exige deixar uma margem livre de 220 pixels no topo (onde fica a barra superior do app) e 420 pixels na parte inferior (onde ficam a legenda, o nome do criador e o ícone de áudio), além de 80 pixels na margem direita ocupada pelos botões de interação.
+          </p>
+        </div>
+        <p>
+          Se você posicionar textos, legendas automáticas ou gráficos fora da área segura, os elementos visuais da interface do Instagram (botão de curtir, comentar, compartilhar e legenda da publicação) ficarão sobrepostos, tornando a leitura impossível e prejudicando o tempo de retenção do vídeo.
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f]">
+            <div className="text-lime font-mono font-bold text-xs mb-1">Margem Superior (220 px)</div>
+            <p className="text-xs text-zinc-400">
+              Espaço reservado para o menu do app, câmera de selfie do celular e indicadores de sinal.
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f]">
+            <div className="text-lime font-mono font-bold text-xs mb-1">Margem Inferior (420 px)</div>
+            <p className="text-xs text-zinc-400">
+              Espaço reservado para o nome do autor, descrição, hashtag e nome da música em reprodução.
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f]">
+            <div className="text-lime font-mono font-bold text-xs mb-1">Margem Direita (80 px)</div>
+            <p className="text-xs text-zinc-400">
+              Coluna lateral ocupada pelos botões verticais de curtida, balão de comentários e compartilhamento.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Bitrate and FPS */}
+      <section id="bitrate-taxa-quadros" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Taxa de Quadros (FPS) e Bitrate Recomendados
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Recomenda-se renderizar Reels com taxa de quadros em 30 fps ou 60 fps constantes e taxa de bits alvo (target bitrate) entre 12 Mbps e 15 Mbps com codificação VBR de 2 passos (2-pass).
+          </p>
+        </div>
+        <p>
+          Evite a todo custo gravar com taxa de quadros variável (VFR), que ocorre frequentemente em gravações de tela de celulares. A taxa variável gera dessincronização entre o áudio da boca e a imagem do apresentador após o processamento nos servidores do Facebook e Instagram.
+        </p>
+      </section>
+
+      {/* Section 5: Exporting in Editors */}
+      <section id="como-exportar-sem-perda" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Como Exportar Vídeos no Premiere, CapCut e DaVinci Resolve
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Ao finalizar seu projeto em editores como Adobe Premiere, CapCut ou DaVinci Resolve, defina o perfil de exportação como MP4 / H.264, perfil High Profile 4.2 e áudio estéreo em AAC 320 kbps a 48 kHz.
+          </p>
+        </div>
+        <p>
+          No aplicativo do Instagram, ative a opção &quot;Carregar em alta qualidade&quot; nas configurações de uso de dados da sua conta antes de publicar. Essa configuração impede que o aplicativo reduza a resolução do arquivo para economizar pacote móvel durante o envio.
+        </p>
+        <p className="text-xs text-zinc-400 font-mono">
+          Precisa conferir ou calcular proporções de aspecto para diferentes formatos de tela? Explore os utilitários de mídia e calculadoras disponíveis na rede parceira{" "}
+          <a
+            href="https://www.ttech.bond"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline hover:text-[#bbf758]"
+          >
+            TTech
+          </a>
+          .
+        </p>
+      </section>
+
+      {/* Section 6: FAQ */}
+      <section id="duvidas-frequentes-resolucao" className="space-y-6 pt-6 border-t border-[#1f1f1f] scroll-mt-24">
+        <div className="space-y-1">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
+            Perguntas Frequentes
+          </div>
+          <h2 className="text-2xl font-bold text-white">
+            Dúvidas sobre dimensões e resolução de Reels
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+          {resolutionFaqs.map((item, idx) => (
             <div key={idx} className="py-4 space-y-1.5">
               <h3 className="text-sm font-semibold text-white">{item.question}</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>

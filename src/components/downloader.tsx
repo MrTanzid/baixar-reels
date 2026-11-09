@@ -239,7 +239,7 @@ export function Downloader({
             </div>
 
             <div className="text-[11px] font-mono text-zinc-500 hidden sm:block">
-              Sem cadastro · MP4 original
+              {lang === "en" ? "No signup · MP4 & MP3 Audio" : "Sem cadastro · MP4 & Áudio MP3"}
             </div>
           </div>
         </form>
@@ -251,7 +251,11 @@ export function Downloader({
           <LoadingState
             statusText={
               state === "validating"
-                ? "Verificando o link do vídeo..."
+                ? lang === "en"
+                  ? "Verifying reel link..."
+                  : "Verificando o link do vídeo..."
+                : lang === "en"
+                ? "Fetching download streams..."
                 : "Obtendo opções de download..."
             }
           />
@@ -274,7 +278,7 @@ export function Downloader({
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 transition-colors shrink-0"
           >
             <RefreshCw className="w-3 h-3" />
-            Tentar
+            {lang === "en" ? "Retry" : "Tentar"}
           </button>
         </div>
       )}
@@ -282,7 +286,7 @@ export function Downloader({
       {/* State: Completed Result Card */}
       {state === "completed" && result && (
         <div className="mt-4">
-          <VideoPreview video={result} onReset={handleClear} />
+          <VideoPreview video={result} onReset={handleClear} lang={lang} />
         </div>
       )}
     </div>
