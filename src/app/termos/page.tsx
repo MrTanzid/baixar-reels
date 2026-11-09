@@ -17,7 +17,7 @@ export default function TermosPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -26,8 +26,8 @@ export default function TermosPage() {
 
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <FileText className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <FileText className="w-3.5 h-3.5 text-lime" />
             <span>Condições de Uso</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">

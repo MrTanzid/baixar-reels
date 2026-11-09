@@ -33,7 +33,7 @@ export default function AvisoLegalPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -43,8 +43,8 @@ export default function AvisoLegalPage() {
         {/* Page Header */}
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <AlertTriangle className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <AlertTriangle className="w-3.5 h-3.5 text-lime" />
             <span>Isenção de Responsabilidade</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -67,7 +67,7 @@ export default function AvisoLegalPage() {
         <div className="space-y-8 text-zinc-300 leading-relaxed text-sm">
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Scale className="w-4 h-4 text-[#a7f432]" />
+              <Scale className="w-4 h-4 text-lime" />
               1. Marcas Registradas de Terceiros
             </h2>
             <p className="text-zinc-400">
@@ -80,7 +80,7 @@ export default function AvisoLegalPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#a7f432]" />
+              <ShieldCheck className="w-4 h-4 text-lime" />
               2. Natureza do Serviço e Ausência de Hospedagem
             </h2>
             <p className="text-zinc-400">
@@ -96,7 +96,7 @@ export default function AvisoLegalPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <Scale className="w-4 h-4 text-[#a7f432]" />
+              <Scale className="w-4 h-4 text-lime" />
               3. Responsabilidade do Usuário
             </h2>
             <p className="text-zinc-400">
@@ -111,7 +111,7 @@ export default function AvisoLegalPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-[#a7f432]" />
+              <AlertTriangle className="w-4 h-4 text-lime" />
               4. Limitação de Garantias
             </h2>
             <p className="text-zinc-400">
@@ -124,11 +124,11 @@ export default function AvisoLegalPage() {
 
           <section className="space-y-3">
             <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
-              <ExternalLink className="w-4 h-4 text-[#a7f432]" />
+              <ExternalLink className="w-4 h-4 text-lime" />
               5. Denúncias e Remoções (DMCA)
             </h2>
             <p className="text-zinc-400">
-              Respeitamos integralmente a propriedade intelectual. Se você é titular de direitos autorais e deseja solicitar o bloqueio de determinado link em nossa ferramenta, siga as orientações detalhadas em nossa página de <Link href="/copyright" className="text-[#a7f432] hover:underline font-mono">Direitos Autorais e DMCA</Link> ou envie uma notificação para <a href="mailto:dmca@baixarreels.bond" className="text-[#a7f432] hover:underline font-mono">dmca@baixarreels.bond</a>.
+              Respeitamos integralmente a propriedade intelectual. Se você é titular de direitos autorais e deseja solicitar o bloqueio de determinado link em nossa ferramenta, siga as orientações detalhadas em nossa página de <Link href="/copyright" className="text-lime hover:underline font-mono">Direitos Autorais e DMCA</Link> ou envie uma notificação para <a href="mailto:dmca@baixarreels.bond" className="text-lime hover:underline font-mono">dmca@baixarreels.bond</a>.
             </p>
           </section>
 

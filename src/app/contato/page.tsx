@@ -35,7 +35,7 @@ export default function ContatoPage() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -45,8 +45,8 @@ export default function ContatoPage() {
         {/* Page Header */}
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <Mail className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <Mail className="w-3.5 h-3.5 text-lime" />
             <span>Atendimento &amp; Suporte</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -61,13 +61,13 @@ export default function ContatoPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
           <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-white font-semibold">
-              <Mail className="w-4 h-4 text-[#a7f432]" />
+              <Mail className="w-4 h-4 text-lime" />
               <span>Suporte Geral</span>
             </div>
             <p className="text-[11px] text-zinc-400">Dúvidas sobre o funcionamento do extrator:</p>
             <a
               href="mailto:suporte@baixarreels.bond"
-              className="text-xs font-mono text-[#a7f432] hover:underline block pt-1"
+              className="text-xs font-mono text-lime hover:underline block pt-1"
             >
               suporte@baixarreels.bond
             </a>
@@ -75,13 +75,13 @@ export default function ContatoPage() {
 
           <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-white font-semibold">
-              <ShieldAlert className="w-4 h-4 text-[#a7f432]" />
+              <ShieldAlert className="w-4 h-4 text-lime" />
               <span>DMCA &amp; Direitos</span>
             </div>
             <p className="text-[11px] text-zinc-400">Notificação formal de direitos autorais:</p>
             <a
               href="mailto:dmca@baixarreels.bond"
-              className="text-xs font-mono text-[#a7f432] hover:underline block pt-1"
+              className="text-xs font-mono text-lime hover:underline block pt-1"
             >
               dmca@baixarreels.bond
             </a>

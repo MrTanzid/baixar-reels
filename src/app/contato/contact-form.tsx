@@ -50,7 +50,7 @@ export function ContactForm() {
     <div className="p-6 sm:p-8 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f]">
       {status === "success" ? (
         <div className="text-center py-8 space-y-3">
-          <div className="w-12 h-12 rounded-full bg-[#a7f432]/10 border border-[#a7f432]/30 flex items-center justify-center mx-auto text-[#a7f432]">
+          <div className="w-12 h-12 rounded-full bg-lime/10 border border-lime/30 flex items-center justify-center mx-auto text-lime">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <h2 className="text-lg font-bold font-mono text-white">Mensagem Enviada!</h2>
@@ -77,13 +77,13 @@ export function ContactForm() {
           {/* Type of Request */}
           <div>
             <label htmlFor="contact-type" className="block text-xs font-mono font-semibold text-zinc-300 mb-2">
-              Motivo do Contato <span className="text-[#a7f432]">*</span>
+              Motivo do Contato <span className="text-lime">*</span>
             </label>
             <select
               id="contact-type"
               value={formData.type}
               onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 outline-none transition-all font-mono"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs focus:border-lime focus:ring-2 focus:ring-lime/20 outline-none transition-all font-mono"
             >
               <option value="support">Dúvida ou Suporte Técnico</option>
               <option value="bug">Relatar Erro em Link ou Falha de Download</option>
@@ -103,7 +103,7 @@ export function ContactForm() {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="seu.email@exemplo.com"
-              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 outline-none transition-all font-mono"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-lime focus:ring-2 focus:ring-lime/20 outline-none transition-all font-mono"
             />
           </div>
 
@@ -118,14 +118,14 @@ export function ContactForm() {
               value={formData.url}
               onChange={(e) => setFormData({ ...formData, url: e.target.value })}
               placeholder="https://www.instagram.com/reel/... ou facebook.com/reel/..."
-              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 outline-none transition-all font-mono"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-lime focus:ring-2 focus:ring-lime/20 outline-none transition-all font-mono"
             />
           </div>
 
           {/* Message */}
           <div>
             <label htmlFor="contact-message" className="block text-xs font-mono font-semibold text-zinc-300 mb-2">
-              Mensagem <span className="text-[#a7f432]">*</span>
+              Mensagem <span className="text-lime">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -134,14 +134,14 @@ export function ContactForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Descreva detalhadamente sua solicitação..."
-              className="w-full p-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 outline-none transition-all resize-y font-mono"
+              className="w-full p-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-lime focus:ring-2 focus:ring-lime/20 outline-none transition-all resize-y font-mono"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="px-6 h-11 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs tracking-tight transition-all flex items-center justify-center gap-2 disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
+            className="px-6 h-11 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs tracking-tight transition-all flex items-center justify-center gap-2 disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
           >
             <Send className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>{status === "submitting" ? "Enviando..." : "Enviar Mensagem"}</span>

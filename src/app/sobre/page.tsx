@@ -33,7 +33,7 @@ export default function SobrePage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -43,8 +43,8 @@ export default function SobrePage() {
         {/* Page Header */}
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <Users className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <Users className="w-3.5 h-3.5 text-lime" />
             <span>Transparência &amp; Engenharia</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -59,7 +59,7 @@ export default function SobrePage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
           <div className="p-4 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-white mb-0.5">
-              <Zap className="w-3.5 h-3.5 text-[#a7f432]" />
+              <Zap className="w-3.5 h-3.5 text-lime" />
               <span>Velocidade Pura</span>
             </div>
             <div className="text-zinc-400 leading-relaxed">
@@ -68,7 +68,7 @@ export default function SobrePage() {
           </div>
           <div className="p-4 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-white mb-0.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#a7f432]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-lime" />
               <span>Zero Rastreamento</span>
             </div>
             <div className="text-zinc-400 leading-relaxed">
@@ -77,7 +77,7 @@ export default function SobrePage() {
           </div>
           <div className="p-4 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-semibold font-mono text-white mb-0.5">
-              <Globe2 className="w-3.5 h-3.5 text-[#a7f432]" />
+              <Globe2 className="w-3.5 h-3.5 text-lime" />
               <span>100% Gratuito</span>
             </div>
             <div className="text-zinc-400 leading-relaxed">
@@ -90,7 +90,7 @@ export default function SobrePage() {
         <div className="space-y-8 text-zinc-300 leading-relaxed text-sm">
           <section className="space-y-3">
             <h2 className="text-lg font-bold font-mono text-white flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#a7f432]" />
+              <Award className="w-4 h-4 text-lime" />
               1. Nossa Missão
             </h2>
             <p className="text-zinc-400">
@@ -103,7 +103,7 @@ export default function SobrePage() {
 
           <section className="space-y-3">
             <h2 className="text-lg font-bold font-mono text-white flex items-center gap-2">
-              <Server className="w-4 h-4 text-[#a7f432]" />
+              <Server className="w-4 h-4 text-lime" />
               2. Como Nossa Tecnologia Funciona
             </h2>
             <p className="text-zinc-400">
@@ -124,7 +124,7 @@ export default function SobrePage() {
 
           <section className="space-y-3">
             <h2 className="text-lg font-bold font-mono text-white flex items-center gap-2">
-              <HeartHandshake className="w-4 h-4 text-[#a7f432]" />
+              <HeartHandshake className="w-4 h-4 text-lime" />
               3. Ética e Uso Responsável
             </h2>
             <p className="text-zinc-400">
@@ -137,13 +137,13 @@ export default function SobrePage() {
               <li>Arquivamento de tutoriais educativos e receitas culinárias.</li>
             </ul>
             <p className="text-zinc-400">
-              Não incentivamos e não apoiamos a pirataria, a apropriação indevida de autoria ou a revenda comercial de conteúdos de terceiros. Para saber mais sobre como tratamos solicitações de direitos autorais, consulte nossa página de <Link href="/copyright" className="text-[#a7f432] hover:underline font-mono">Direitos Autorais e DMCA</Link>.
+              Não incentivamos e não apoiamos a pirataria, a apropriação indevida de autoria ou a revenda comercial de conteúdos de terceiros. Para saber mais sobre como tratamos solicitações de direitos autorais, consulte nossa página de <Link href="/copyright" className="text-lime hover:underline font-mono">Direitos Autorais e DMCA</Link>.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="text-lg font-bold font-mono text-white flex items-center gap-2">
-              <Globe2 className="w-4 h-4 text-[#a7f432]" />
+              <Globe2 className="w-4 h-4 text-lime" />
               4. Independência e Transparência
             </h2>
             <p className="text-zinc-400">
@@ -160,14 +160,14 @@ export default function SobrePage() {
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href="/contato"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#a7f432] text-black font-mono font-bold text-xs hover:bg-[#bbf758] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lime text-black font-mono font-bold text-xs hover:bg-[#bbf758] transition-colors"
               >
                 <span>Fale Conosco</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <a
                 href="mailto:suporte@baixarreels.bond"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141414] text-zinc-200 border border-[#27272a] font-mono text-xs hover:border-[#a7f432]/40 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141414] text-zinc-200 border border-[#27272a] font-mono text-xs hover:border-lime/40 transition-colors"
               >
                 <span>suporte@baixarreels.bond</span>
               </a>

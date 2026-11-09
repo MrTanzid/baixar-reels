@@ -17,7 +17,7 @@ export default function CopyrightPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
@@ -26,8 +26,8 @@ export default function CopyrightPage() {
 
         <header className="mb-8 pb-5 border-b border-[#1f1f1f]">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] mb-3 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <ShieldAlert className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <ShieldAlert className="w-3.5 h-3.5 text-lime" />
             <span>Propriedade Intelectual</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
@@ -75,13 +75,13 @@ export default function CopyrightPage() {
                 <div className="font-semibold text-zinc-500 uppercase font-mono tracking-wider text-[10px]">
                   E-mail Oficial DMCA
                 </div>
-                <div className="font-mono text-[#a7f432] text-sm font-semibold">
+                <div className="font-mono text-lime text-sm font-semibold">
                   dmca@baixarreels.bond
                 </div>
               </div>
               <Link
                 href="/contato"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#a7f432] text-black font-bold hover:bg-[#bbf758] transition-all shadow-[0_0_15px_rgba(167,244,50,0.2)]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-lime text-black font-bold hover:bg-[#bbf758] transition-all shadow-[0_0_15px_rgba(167,244,50,0.2)]"
               >
                 <Mail className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Formulário de denúncia</span>
