@@ -25,7 +25,7 @@ export function FontResizer({ targetSelector = "article" }: { targetSelector?: s
         type="button"
         onClick={() => setSizeLevel("normal")}
         className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
-          sizeLevel === "normal" ? "bg-black text-[#a7f432] font-bold" : "text-zinc-400 hover:text-white"
+          sizeLevel === "normal" ? "bg-black text-lime font-bold" : "text-zinc-400 hover:text-white"
         }`}
         title="Tamanho padrão de fonte"
       >
@@ -35,7 +35,7 @@ export function FontResizer({ targetSelector = "article" }: { targetSelector?: s
         type="button"
         onClick={() => setSizeLevel("large")}
         className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-sm font-semibold ${
-          sizeLevel === "large" ? "bg-black text-[#a7f432] font-bold" : "text-zinc-400 hover:text-white"
+          sizeLevel === "large" ? "bg-black text-lime font-bold" : "text-zinc-400 hover:text-white"
         }`}
         title="Fonte maior"
       >
@@ -45,7 +45,7 @@ export function FontResizer({ targetSelector = "article" }: { targetSelector?: s
         type="button"
         onClick={() => setSizeLevel("xlarge")}
         className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-base font-bold ${
-          sizeLevel === "xlarge" ? "bg-black text-[#a7f432] font-bold" : "text-zinc-400 hover:text-white"
+          sizeLevel === "xlarge" ? "bg-black text-lime font-bold" : "text-zinc-400 hover:text-white"
         }`}
         title="Fonte extra grande"
       >

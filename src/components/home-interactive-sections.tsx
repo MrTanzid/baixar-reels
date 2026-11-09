@@ -70,8 +70,8 @@ export function WorkflowPipeline() {
         {/* Header: Specific headline, punchy, benefit-first */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
               <span>Simples e Rápido</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
@@ -82,7 +82,7 @@ export function WorkflowPipeline() {
             </p>
           </div>
           <div className="text-xs font-mono text-zinc-400">
-            Tempo médio: <span className="text-[#a7f432] font-semibold">1.2 segundo</span>
+            Tempo médio: <span className="text-lime font-semibold">1.2 segundo</span>
           </div>
         </div>
 
@@ -97,16 +97,16 @@ export function WorkflowPipeline() {
                   key={step.id}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all relative overflow-hidden flex items-start gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7f432] ${
+                  className={`w-full text-left p-5 rounded-2xl border transition-all relative overflow-hidden flex items-start gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime ${
                     isSelected
-                      ? "bg-[#0c0c0c] border-[#a7f432]/60 shadow-[0_0_30px_rgba(167,244,50,0.08)]"
+                      ? "bg-[#0c0c0c] border-lime/60 shadow-[0_0_30px_rgba(167,244,50,0.08)]"
                       : "bg-[#0c0c0c]/50 border-[#1f1f1f] hover:border-[#27272a] hover:bg-[#0c0c0c]"
                   }`}
                 >
                   {isSelected && (
                     <motion.div
                       layoutId="stepHighlight"
-                      className="absolute left-0 top-0 bottom-0 w-1 bg-[#a7f432]"
+                      className="absolute left-0 top-0 bottom-0 w-1 bg-lime"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -114,7 +114,7 @@ export function WorkflowPipeline() {
                   <div
                     className={`w-11 h-11 rounded-xl font-mono text-sm font-bold flex items-center justify-center shrink-0 border transition-all ${
                       isSelected
-                        ? "bg-[#a7f432] text-black border-[#a7f432]"
+                        ? "bg-lime text-black border-lime"
                         : "bg-[#141414] text-zinc-400 border-[#27272a]"
                     }`}
                   >
@@ -126,7 +126,7 @@ export function WorkflowPipeline() {
                       <div className="text-sm font-semibold text-white flex items-center gap-2">
                         <span>{step.title}</span>
                         {isSelected && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#a7f432]/10 text-[#a7f432] border border-[#a7f432]/30">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-lime/10 text-lime border border-lime/30">
                             ATIVO
                           </span>
                         )}
@@ -154,7 +154,7 @@ export function WorkflowPipeline() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#27272a]" />
               </div>
               <div className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-[#a7f432]" />
+                <Terminal className="w-3.5 h-3.5 text-lime" />
                 <span>teste.verificacao</span>
               </div>
               <div className="w-10" />
@@ -183,7 +183,7 @@ export function WorkflowPipeline() {
                           line.includes("sucesso") ||
                           line.includes("Zero dados") ||
                           line.includes("Sem nenhuma")
-                            ? "text-[#a7f432]"
+                            ? "text-lime"
                             : "text-zinc-300"
                         }
                       >
@@ -197,7 +197,7 @@ export function WorkflowPipeline() {
               {/* Status pill at bottom */}
               <div className="pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-[11px] text-zinc-400">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#a7f432] animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-lime animate-ping" />
                   <span>Pronto para download</span>
                 </div>
                 <span className="text-zinc-500 font-mono">Passo {activeStep + 1} de 3</span>
@@ -218,7 +218,7 @@ export function PlatformShowcase() {
     <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-12 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a] mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a] mb-2">
             Compatibilidade
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
@@ -231,10 +231,10 @@ export function PlatformShowcase() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Instagram Bento Card (7 cols) */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-[#a7f432]/40 transition-all shadow-lg">
+          <div className="lg:col-span-7 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime/40 transition-all shadow-lg">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center">
                   <InstagramIcon className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#141414] text-zinc-300 border border-[#27272a]">
@@ -243,7 +243,7 @@ export function PlatformShowcase() {
               </div>
 
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#a7f432] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors">
                   Reels do Instagram
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
@@ -276,7 +276,7 @@ export function PlatformShowcase() {
               </span>
               <Link
                 href="/instagram"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)]"
               >
                 <span>Baixar Reels do Instagram</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -285,10 +285,10 @@ export function PlatformShowcase() {
           </div>
 
           {/* Facebook Bento Card (5 cols) */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-[#a7f432]/40 transition-all shadow-lg">
+          <div className="lg:col-span-5 rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group hover:border-lime/40 transition-all shadow-lg">
             <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center">
                   <FacebookIcon className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#141414] text-zinc-300 border border-[#27272a]">
@@ -297,7 +297,7 @@ export function PlatformShowcase() {
               </div>
 
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#a7f432] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors">
                   Reels do Facebook
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
@@ -330,7 +330,7 @@ export function PlatformShowcase() {
               </span>
               <Link
                 href="/facebook"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-[#a7f432]/40 text-zinc-200 hover:text-[#a7f432] active:scale-[0.98] text-xs font-mono font-medium transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-lime/40 text-zinc-200 hover:text-lime active:scale-[0.98] text-xs font-mono font-medium transition-all"
               >
                 <span>Baixar Vídeos do Facebook</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -432,7 +432,7 @@ export function DeviceSwitcher() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
             Guia Rápido
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
@@ -452,14 +452,14 @@ export function DeviceSwitcher() {
                   key={key}
                   type="button"
                   onClick={() => setDevice(key)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7f432] ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime ${
                     isSelected ? "text-black font-bold" : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   {isSelected && (
                     <motion.div
                       layoutId="deviceTab"
-                      className="absolute inset-0 bg-[#a7f432] rounded-xl shadow-xs"
+                      className="absolute inset-0 bg-lime rounded-xl shadow-xs"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -477,7 +477,7 @@ export function DeviceSwitcher() {
         <div className="max-w-4xl mx-auto rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#1f1f1f] gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
               <div>
@@ -485,7 +485,7 @@ export function DeviceSwitcher() {
                 <p className="text-xs text-zinc-400">{active.highlight}</p>
               </div>
             </div>
-            <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#141414] text-[#a7f432] border border-[#a7f432]/30 self-start sm:self-auto">
+            <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#141414] text-lime border border-lime/30 self-start sm:self-auto">
               {active.badge}
             </span>
           </div>
@@ -505,7 +505,7 @@ export function DeviceSwitcher() {
                   key={st.num}
                   className="p-5 rounded-2xl bg-[#141414] border border-[#1f1f1f] hover:border-[#27272a] space-y-2 transition-all"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[#0c0c0c] border border-[#27272a] font-mono text-xs font-bold text-[#a7f432] flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-lg bg-[#0c0c0c] border border-[#27272a] font-mono text-xs font-bold text-lime flex items-center justify-center">
                     {st.num}
                   </div>
                   <h4 className="text-sm font-semibold text-white pt-1">{st.title}</h4>
@@ -517,7 +517,7 @@ export function DeviceSwitcher() {
 
           {/* Pro Tip Box */}
           <div className="p-4 rounded-xl bg-[#141414] border border-[#27272a] text-xs text-zinc-300 leading-relaxed flex items-start gap-3">
-            <Sparkles className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+            <Sparkles className="w-4 h-4 text-lime shrink-0 mt-0.5" />
             <div>
               <strong className="text-white font-mono">Orientação:</strong> {active.tip}
             </div>
@@ -569,7 +569,7 @@ export function ComparisonLedger() {
     <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
             Comparativo Direto
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
@@ -584,8 +584,8 @@ export function ComparisonLedger() {
         <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] shadow-xl">
           <div className="grid grid-cols-12 bg-[#141414] border-b border-[#1f1f1f] py-4 px-4 sm:px-6 font-mono text-xs text-zinc-300 font-semibold">
             <div className="col-span-6 sm:col-span-5">O que você precisa</div>
-            <div className="col-span-6 sm:col-span-4 text-[#a7f432] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#a7f432]" />
+            <div className="col-span-6 sm:col-span-4 text-lime flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-lime" />
               <span>BaixarReels</span>
             </div>
             <div className="hidden sm:block sm:col-span-3 text-zinc-500">
@@ -603,8 +603,8 @@ export function ComparisonLedger() {
                   {item.feature}
                 </div>
                 <div className="col-span-6 sm:col-span-4 flex items-center gap-2 text-zinc-200">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0" />
-                  <span className="font-medium text-[#a7f432]">{item.us}</span>
+                  <Check className="w-4 h-4 text-lime shrink-0" />
+                  <span className="font-medium text-lime">{item.us}</span>
                 </div>
                 <div className="hidden sm:flex sm:col-span-3 items-center gap-2 text-zinc-500">
                   <X className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
@@ -695,7 +695,7 @@ export function InteractiveFAQ() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-[#a7f432] border border-[#27272a]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
             Tire Suas Dúvidas
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
@@ -717,14 +717,14 @@ export function InteractiveFAQ() {
                     setActiveCategory(cat.id);
                     setOpenIndex(0);
                   }}
-                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a7f432] ${
-                    isActive ? "text-[#a7f432] font-semibold" : "text-zinc-400 hover:text-zinc-200"
+                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime ${
+                    isActive ? "text-lime font-semibold" : "text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="faqCategory"
-                      className="absolute inset-0 bg-[#141414] border border-[#a7f432]/40 rounded-xl"
+                      className="absolute inset-0 bg-[#141414] border border-lime/40 rounded-xl"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -745,14 +745,14 @@ export function InteractiveFAQ() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className={`w-full text-left flex items-center justify-between gap-4 text-sm font-medium transition-colors focus-visible:outline-none cursor-pointer ${
-                    isOpen ? "text-[#a7f432]" : "text-zinc-200 hover:text-white"
+                    isOpen ? "text-lime" : "text-zinc-200 hover:text-white"
                   }`}
                   aria-expanded={isOpen}
                 >
                   <span className="leading-snug">{faq.question}</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-150 shrink-0 ${
-                      isOpen ? "rotate-180 text-[#a7f432]" : "text-zinc-500"
+                      isOpen ? "rotate-180 text-lime" : "text-zinc-500"
                     }`}
                   />
                 </button>

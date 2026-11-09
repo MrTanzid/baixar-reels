@@ -16,12 +16,12 @@ export function Footer() {
               Downloader independente de Reels públicos do Instagram e Facebook. Baixe vídeos em MP4 Full HD sem marca d&apos;água e com áudio original.
             </p>
             <div className="text-[11px] font-mono text-zinc-500">
-              Disponível em <span className="text-[#a7f432]">Português (Brasil)</span>
+              Disponível em <span className="text-lime">Português (Brasil)</span>
             </div>
             <div className="pt-1">
               <a
                 href="mailto:suporte@baixarreels.bond"
-                className="text-xs font-mono text-zinc-300 hover:text-[#a7f432] hover:underline transition-colors"
+                className="text-xs font-mono text-zinc-300 hover:text-lime hover:underline transition-colors"
               >
                 suporte@baixarreels.bond
               </a>
@@ -35,27 +35,27 @@ export function Footer() {
             </div>
             <ul className="space-y-2 text-[11px]">
               <li>
-                <Link href="/instagram" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/instagram" className="hover:text-lime transition-colors">
                   Baixar Reels do Instagram
                 </Link>
               </li>
               <li>
-                <Link href="/facebook" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/facebook" className="hover:text-lime transition-colors">
                   Baixar Reels do Facebook
                 </Link>
               </li>
               <li>
-                <Link href="/como-baixar-reels-do-instagram" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/como-baixar-reels-do-instagram" className="hover:text-lime transition-colors">
                   Como Baixar Reels no Celular e PC
                 </Link>
               </li>
               <li>
-                <Link href="/como-baixar-reels-do-facebook" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/como-baixar-reels-do-facebook" className="hover:text-lime transition-colors">
                   Como Baixar Reels do Facebook
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/blog" className="hover:text-lime transition-colors">
                   Blog &amp; Guias Técnicos
                 </Link>
               </li>
@@ -69,37 +69,37 @@ export function Footer() {
             </div>
             <ul className="space-y-2 text-[11px]">
               <li>
-                <Link href="/sobre" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/sobre" className="hover:text-lime transition-colors">
                   Sobre Nós (Quem Somos)
                 </Link>
               </li>
               <li>
-                <Link href="/termos" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/termos" className="hover:text-lime transition-colors">
                   Termos de Uso
                 </Link>
               </li>
               <li>
-                <Link href="/privacidade" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/privacidade" className="hover:text-lime transition-colors">
                   Política de Privacidade (LGPD)
                 </Link>
               </li>
               <li>
-                <Link href="/politica-de-cookies" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/politica-de-cookies" className="hover:text-lime transition-colors">
                   Política de Cookies
                 </Link>
               </li>
               <li>
-                <Link href="/aviso-legal" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/aviso-legal" className="hover:text-lime transition-colors">
                   Aviso Legal &amp; Isenção
                 </Link>
               </li>
               <li>
-                <Link href="/copyright" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/copyright" className="hover:text-lime transition-colors">
                   Direitos Autorais e DMCA
                 </Link>
               </li>
               <li>
-                <Link href="/contato" className="hover:text-[#a7f432] transition-colors">
+                <Link href="/contato" className="hover:text-lime transition-colors">
                   Contato &amp; Relatar Abuso
                 </Link>
               </li>
@@ -123,22 +123,22 @@ export function Footer() {
             Pesquisas Frequentes
           </div>
           <div className="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
-            <Link href="/" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               baixar reels grátis
             </Link>
-            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               baixar reels instagram 1080p
             </Link>
-            <Link href="/facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               baixar reels facebook sem marca d&apos;água
             </Link>
-            <Link href="/como-baixar-reels-do-instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/como-baixar-reels-do-instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               como salvar reels no iphone
             </Link>
-            <Link href="/como-baixar-reels-do-facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/como-baixar-reels-do-facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               como baixar video facebook celular
             </Link>
-            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-[#a7f432]/40 hover:text-white transition-colors">
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               download reels instagram mp4
             </Link>
           </div>

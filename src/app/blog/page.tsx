@@ -43,8 +43,8 @@ export default function BlogIndexPage() {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
-            <BookOpen className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            <BookOpen className="w-3.5 h-3.5 text-lime" />
             <span>Artigos &amp; Guias Técnicos</span>
           </div>
 
@@ -63,7 +63,7 @@ export default function BlogIndexPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
           {/* Featured Article Card */}
           {featured && (
-            <div className="group rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-[#a7f432]/40 transition-all overflow-hidden shadow-2xl">
+            <div className="group rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-lime/40 transition-all overflow-hidden shadow-2xl">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 {/* Image Cover */}
                 <div className="lg:col-span-7 relative aspect-video lg:aspect-auto overflow-hidden bg-zinc-950">
@@ -74,7 +74,7 @@ export default function BlogIndexPage() {
                     className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
                     loading="eager"
                   />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[11px] font-mono text-[#a7f432] border border-[#27272a]">
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[11px] font-mono text-lime border border-[#27272a]">
                     DESTAQUE
                   </div>
                 </div>
@@ -83,7 +83,7 @@ export default function BlogIndexPage() {
                 <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
-                      <span className="text-[#a7f432] font-semibold">{featured.category}</span>
+                      <span className="text-lime font-semibold">{featured.category}</span>
                       <span>·</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
@@ -91,7 +91,7 @@ export default function BlogIndexPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#a7f432] transition-colors leading-snug">
+                    <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors leading-snug">
                       <Link href={`/blog/${featured.slug}`}>
                         {featured.title}
                       </Link>
@@ -108,7 +108,7 @@ export default function BlogIndexPage() {
                     </div>
                     <Link
                       href={`/blog/${featured.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#a7f432] group-hover:translate-x-0.5 transition-transform"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-lime group-hover:translate-x-0.5 transition-transform"
                     >
                       <span>Ler artigo completo</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export default function BlogIndexPage() {
                 {regularPosts.map((post) => (
                   <article
                     key={post.slug}
-                    className="group rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-[#a7f432]/40 hover:bg-[#0f140f]/40 transition-all overflow-hidden flex flex-col justify-between shadow-lg"
+                    className="group rounded-2xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-lime/40 hover:bg-[#0f140f]/40 transition-all overflow-hidden flex flex-col justify-between shadow-lg"
                   >
                     <div>
                       {/* Thumbnail */}
@@ -155,7 +155,7 @@ export default function BlogIndexPage() {
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-white group-hover:text-[#a7f432] transition-colors line-clamp-2 leading-snug">
+                        <h3 className="text-base font-bold text-white group-hover:text-lime transition-colors line-clamp-2 leading-snug">
                           <Link href={`/blog/${post.slug}`}>
                             {post.title}
                           </Link>
@@ -170,7 +170,7 @@ export default function BlogIndexPage() {
                     <div className="p-5 pt-0">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#a7f432] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-lime hover:underline"
                       >
                         <span>Acessar guia</span>
                         <ArrowRight className="w-3 h-3" />
@@ -185,7 +185,7 @@ export default function BlogIndexPage() {
           {/* Quick Downloader Banner */}
           <div className="p-6 sm:p-8 rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ferramenta Online</span>
               </div>
@@ -198,7 +198,7 @@ export default function BlogIndexPage() {
             </div>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs font-mono transition-all shrink-0 shadow-[0_0_20px_rgba(167,244,50,0.2)]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs font-mono transition-all shrink-0 shadow-[0_0_20px_rgba(167,244,50,0.2)]"
             >
               <span>Abrir Downloader</span>
               <ArrowRight className="w-4 h-4" />

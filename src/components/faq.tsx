@@ -69,7 +69,7 @@ export function FAQ({
       <FAQStructuredData items={items} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
+          <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">
             FAQ
           </div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -89,14 +89,14 @@ export function FAQ({
                   type="button"
                   onClick={() => toggle(idx)}
                   className={`w-full text-left flex items-center justify-between gap-4 text-sm font-medium transition-colors focus-visible:outline-none ${
-                    isOpen ? "text-[#a7f432]" : "text-zinc-200 hover:text-white"
+                    isOpen ? "text-lime" : "text-zinc-200 hover:text-white"
                   }`}
                   aria-expanded={isOpen}
                 >
                   <span className="leading-snug">{item.question}</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-150 shrink-0 ${
-                      isOpen ? "rotate-180 text-[#a7f432]" : "text-zinc-500"
+                      isOpen ? "rotate-180 text-lime" : "text-zinc-500"
                     }`}
                   />
                 </button>

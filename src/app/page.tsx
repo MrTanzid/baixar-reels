@@ -43,7 +43,7 @@ export default function HomePage() {
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6 my-auto">
           {/* Objections handled upfront */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
             <span>100% Grátis · Sem Marca d&apos;Água · Sem Pedir Senha</span>
           </div>
 
@@ -65,7 +65,7 @@ export default function HomePage() {
           {/* 3 Quick Proof Points right next to the console */}
           <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Check className="w-4 h-4 stroke-[2.5]" />
               </div>
               <div className="text-xs">
@@ -75,7 +75,7 @@ export default function HomePage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Zap className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -85,7 +85,7 @@ export default function HomePage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -99,7 +99,7 @@ export default function HomePage() {
         {/* Scroll Indicator */}
         <div className="pt-4 pb-1 relative z-10 flex flex-col items-center gap-1 text-zinc-500 font-mono text-[11px] animate-pulse">
           <span className="tracking-wider uppercase text-[10px]">Role para ver como funciona</span>
-          <ChevronDown className="w-4 h-4 text-[#a7f432]" />
+          <ChevronDown className="w-4 h-4 text-lime" />
         </div>
       </section>
 

@@ -36,9 +36,9 @@ export function Logo({ className = "", showText = true }: LogoProps) {
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5 leading-none">
             <span className="text-base sm:text-lg font-bold font-mono tracking-tight text-foreground">
-              Baixar<span className="text-[#a7f432]">Reels</span>
+              Baixar<span className="text-lime">Reels</span>
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_8px_#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_8px_#a7f432]" />
           </div>
           <span className="text-[10px] tracking-wider uppercase font-mono font-medium text-muted-foreground hidden sm:inline mt-0.5">
             Online Downloader

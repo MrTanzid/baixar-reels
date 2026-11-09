@@ -41,7 +41,7 @@ export function ReadingProgress() {
       className="fixed top-0 left-0 right-0 h-[2.5px] z-50 pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-[#a7f432] shadow-[0_0_8px_rgba(167,244,50,0.8)] transition-transform duration-75 ease-out"
+        className="h-full bg-lime shadow-[0_0_8px_rgba(167,244,50,0.8)] transition-transform duration-75 ease-out"
         style={{
           transform: `scaleX(${progress})`,
           transformOrigin: "0 50%",

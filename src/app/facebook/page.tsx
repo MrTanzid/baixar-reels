@@ -88,8 +88,8 @@ export default function FacebookPage() {
 
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6 my-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
-            <FacebookIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            <FacebookIcon className="w-3.5 h-3.5 text-lime" />
             <span>Facebook Reels Downloader</span>
           </div>
 
@@ -112,7 +112,7 @@ export default function FacebookPage() {
           {/* Quick Proof Points */}
           <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Check className="w-4 h-4 stroke-[2.5]" />
               </div>
               <div className="text-xs">
@@ -122,7 +122,7 @@ export default function FacebookPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Film className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -132,7 +132,7 @@ export default function FacebookPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -146,7 +146,7 @@ export default function FacebookPage() {
         {/* Scroll Indicator */}
         <div className="pt-4 pb-1 relative z-10 flex flex-col items-center gap-1 text-zinc-500 font-mono text-[11px] animate-pulse">
           <span className="tracking-wider uppercase text-[10px]">Role para instruções</span>
-          <ChevronDown className="w-4 h-4 text-[#a7f432]" />
+          <ChevronDown className="w-4 h-4 text-lime" />
         </div>
       </section>
 
@@ -155,7 +155,7 @@ export default function FacebookPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider">
+              <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider">
                 Instruções Práticas
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -166,7 +166,7 @@ export default function FacebookPage() {
                   1. <strong className="text-zinc-200">Copie o link do Facebook:</strong> No app do Facebook ou navegador web, toque em Compartilhar no vídeo ou Reel público e clique em <em>Copiar link</em>.
                 </p>
                 <p>
-                  2. <strong className="text-zinc-200">Cole no BaixarReels:</strong> Cole a URL (suporta <code>facebook.com/reel/</code>, <code>fb.watch</code> e <code>/share/r/</code>) no campo acima e clique em <strong className="text-[#a7f432]">Baixar</strong>.
+                  2. <strong className="text-zinc-200">Cole no BaixarReels:</strong> Cole a URL (suporta <code>facebook.com/reel/</code>, <code>fb.watch</code> e <code>/share/r/</code>) no campo acima e clique em <strong className="text-lime">Baixar</strong>.
                 </p>
                 <p>
                   3. <strong className="text-zinc-200">Salve o arquivo MP4:</strong> Escolha a qualidade (HD ou SD) e grave o arquivo diretamente no seu celular ou computador.
@@ -176,7 +176,7 @@ export default function FacebookPage() {
               <div className="pt-2">
                 <Link
                   href="/como-baixar-reels-do-facebook"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432] hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime hover:underline transition-colors"
                 >
                   <span>Ver guia completo com passo a passo ilustrado</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -185,24 +185,24 @@ export default function FacebookPage() {
             </div>
 
             <div className="bg-[#0c0c0c] p-6 rounded-2xl border border-[#1f1f1f] space-y-4 shadow-sm">
-              <div className="text-xs font-bold uppercase font-mono tracking-wider text-[#a7f432]">
+              <div className="text-xs font-bold uppercase font-mono tracking-wider text-lime">
                 Compatibilidade Facebook
               </div>
               <ul className="space-y-3 text-xs text-zinc-400">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Suporte a links diretos <code>facebook.com/reel/</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Suporte a links móveis <code>facebook.com/share/r/</code> e <code>fb.watch</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Opções de download em Alta Qualidade (HD) e Qualidade Padrão (SD)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Sem marca d&apos;água e com áudio preservado</span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -219,7 +219,7 @@ export default function FacebookPage() {
       <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
-            <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
+            <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">
               Guia por Dispositivo
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -229,7 +229,7 @@ export default function FacebookPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Smartphone className="w-4 h-4" />
                 <span>iPhone / iPad (iOS)</span>
               </div>
@@ -239,7 +239,7 @@ export default function FacebookPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Smartphone className="w-4 h-4" />
                 <span>Android (Chrome)</span>
               </div>
@@ -249,7 +249,7 @@ export default function FacebookPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Monitor className="w-4 h-4" />
                 <span>Computador Desktop</span>
               </div>
@@ -274,9 +274,9 @@ export default function FacebookPage() {
           </div>
           <Link
             href="/instagram"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-[#a7f432]/40 text-zinc-200 hover:text-[#a7f432] text-xs font-mono font-medium transition-all shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-lime/40 text-zinc-200 hover:text-lime text-xs font-mono font-medium transition-all shadow-2xs"
           >
-            <InstagramIcon className="w-4 h-4 text-[#a7f432]" />
+            <InstagramIcon className="w-4 h-4 text-lime" />
             <span>Baixar Reels do Instagram</span>
           </Link>
         </div>

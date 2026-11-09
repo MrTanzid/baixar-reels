@@ -77,7 +77,7 @@ export function InteractiveTable({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Filtrar dados da tabela..."
-            className="w-full h-9 pl-8 pr-3 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs font-mono text-zinc-200 placeholder:text-zinc-500 focus:border-[#a7f432] focus:ring-1 focus:ring-[#a7f432]/30 outline-none transition-all"
+            className="w-full h-9 pl-8 pr-3 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs font-mono text-zinc-200 placeholder:text-zinc-500 focus:border-lime focus:ring-1 focus:ring-lime/30 outline-none transition-all"
           />
         </div>
 
@@ -101,7 +101,7 @@ export function InteractiveTable({
             onClick={() => setViewMode("cards")}
             className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
               viewMode === "cards"
-                ? "bg-[#141414] text-[#a7f432] border border-[#27272a]"
+                ? "bg-[#141414] text-lime border border-[#27272a]"
                 : "text-zinc-500 hover:text-zinc-300"
             }`}
             title="Visualização em Cards Móveis"
@@ -122,8 +122,8 @@ export function InteractiveTable({
                   <th
                     key={col.key}
                     onClick={() => handleSort(col.key)}
-                    className={`p-3 font-semibold cursor-pointer select-none hover:text-[#a7f432] transition-colors ${
-                      col.highlight ? "text-[#a7f432]" : ""
+                    className={`p-3 font-semibold cursor-pointer select-none hover:text-lime transition-colors ${
+                      col.highlight ? "text-lime" : ""
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
@@ -141,7 +141,7 @@ export function InteractiveTable({
                     {columns.map((col) => (
                       <td
                         key={col.key}
-                        className={`p-3 ${col.highlight ? "font-semibold text-[#a7f432]" : ""}`}
+                        className={`p-3 ${col.highlight ? "font-semibold text-lime" : ""}`}
                       >
                         {row[col.key]}
                       </td>
@@ -177,7 +177,7 @@ export function InteractiveTable({
                     <span className="text-zinc-500">{col.label}</span>
                     <span
                       className={`text-right ${
-                        col.highlight ? "font-bold text-[#a7f432]" : "text-zinc-200"
+                        col.highlight ? "font-bold text-lime" : "text-zinc-200"
                       }`}
                     >
                       {row[col.key]}

@@ -67,11 +67,11 @@ export default function ComoBaixarReelsFacebookPage() {
       <article className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6" aria-label="Navegação estrutural">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
-          <Link href="/facebook" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/facebook" className="hover:text-lime transition-colors">
             Facebook
           </Link>
           <span>/</span>
@@ -81,8 +81,8 @@ export default function ComoBaixarReelsFacebookPage() {
         {/* Header with E-E-A-T trust signals */}
         <header className="mb-8 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <FacebookIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <FacebookIcon className="w-3.5 h-3.5 text-lime" />
             <span>Guia Oficial Atualizado 2026</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
@@ -94,20 +94,20 @@ export default function ComoBaixarReelsFacebookPage() {
 
           <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-zinc-500">
             <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#a7f432]" />
+              <Calendar className="w-3.5 h-3.5 text-lime" />
               Atualizado em Novembro de 2026
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-zinc-400" />
               Tempo de leitura: 2 minutos
             </span>
-            <span className="text-[#a7f432] font-semibold">100% Gratuito</span>
+            <span className="text-lime font-semibold">100% Gratuito</span>
           </div>
         </header>
 
         {/* Quick Answer Block / Featured Snippet Target */}
         <div className="my-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-lime shrink-0 mt-0.5" />
           <div>
             <strong className="text-white">Resumo rápido:</strong> Para baixar um Reel do Facebook, clique em <em>Compartilhar → Copiar link</em> na publicação. Em seguida, cole o link no <strong>BaixarReels</strong> e clique em <em>Baixar</em>. O vídeo será processado instantaneamente e salvo em MP4 HD no seu celular ou PC.
           </div>
@@ -115,7 +115,7 @@ export default function ComoBaixarReelsFacebookPage() {
 
         {/* Embedded Downloader Widget */}
         <div className="my-8 p-5 bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-lg">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#a7f432] mb-3 text-center">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime mb-3 text-center">
             Testar downloader de Facebook agora
           </div>
           <Downloader
@@ -137,7 +137,7 @@ export default function ComoBaixarReelsFacebookPage() {
               <li>Abra o aplicativo oficial do <strong className="text-zinc-200">Facebook</strong> ou o site no navegador.</li>
               <li>Localize o <strong className="text-zinc-200">Reel</strong> ou vídeo público que deseja salvar.</li>
               <li>Toque no botão <strong className="text-zinc-200">Compartilhar</strong> (ícone de seta).</li>
-              <li>Escolha a opção <strong className="text-[#a7f432]">Copiar link</strong>.</li>
+              <li>Escolha a opção <strong className="text-lime">Copiar link</strong>.</li>
             </ol>
             <div className="text-xs text-zinc-400 font-mono p-3 rounded-lg bg-[#141414] border border-[#1f1f1f] space-y-1">
               <div>Tipos de links aceitos:</div>
@@ -156,7 +156,7 @@ export default function ComoBaixarReelsFacebookPage() {
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-zinc-400">
               <li>Abra o <strong className="text-zinc-200">Safari</strong> e entre no <strong className="text-zinc-200">BaixarReels</strong>.</li>
-              <li>Cole a URL copiada do Facebook e toque em <strong className="text-[#a7f432]">Baixar</strong>.</li>
+              <li>Cole a URL copiada do Facebook e toque em <strong className="text-lime">Baixar</strong>.</li>
               <li>Confirme o download do arquivo MP4 quando solicitado.</li>
               <li>Toque no ícone de downloads do Safari, abra o vídeo, toque em Compartilhar e selecione <strong className="text-white">&apos;Salvar Vídeo&apos;</strong> para colocar na biblioteca do app Fotos.</li>
             </ol>
@@ -171,8 +171,8 @@ export default function ComoBaixarReelsFacebookPage() {
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-zinc-400">
               <li>Abra o navegador e cole a URL no BaixarReels.</li>
-              <li>Toque no botão <strong className="text-[#a7f432]">Baixar</strong>.</li>
-              <li>O arquivo de vídeo será transferido de imediato para a pasta <code className="text-[#a7f432]">Downloads</code> do smartphone.</li>
+              <li>Toque no botão <strong className="text-lime">Baixar</strong>.</li>
+              <li>O arquivo de vídeo será transferido de imediato para a pasta <code className="text-lime">Downloads</code> do smartphone.</li>
               <li>O Reel estará pronto para ser assistido offline na sua Galeria ou compartilhado pelo WhatsApp e Telegram.</li>
             </ol>
           </section>
@@ -188,7 +188,7 @@ export default function ComoBaixarReelsFacebookPage() {
 
           <section className="space-y-3">
             <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#27272a] text-xs text-zinc-400 flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-lime shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white font-mono">Privacidade e Termos de Uso:</strong> O BaixarReels processa exclusivamente vídeos e Reels públicos. Vídeos de grupos privados ou perfis fechados não são acessados. Respeite as leis de direitos autorais e use os arquivos baixados apenas para fins legítimos e pessoais.
               </div>
@@ -200,13 +200,13 @@ export default function ComoBaixarReelsFacebookPage() {
         <div className="mt-12 pt-6 border-t border-[#1f1f1f] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-medium">
           <Link
             href="/facebook"
-            className="text-zinc-400 hover:text-[#a7f432] transition-colors"
+            className="text-zinc-400 hover:text-lime transition-colors"
           >
             ← Voltar para Baixador de Facebook
           </Link>
           <Link
             href="/como-baixar-reels-do-instagram"
-            className="inline-flex items-center gap-1.5 text-[#a7f432] hover:underline transition-colors"
+            className="inline-flex items-center gap-1.5 text-lime hover:underline transition-colors"
           >
             <span>Ver Guia para Instagram Reels</span>
             <ArrowRight className="w-3.5 h-3.5" />

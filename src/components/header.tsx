@@ -37,7 +37,7 @@ export function Header() {
                   href={item.href}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-lg transition-all ${
                     isActive
-                      ? "text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30 shadow-2xs"
+                      ? "text-lime bg-lime/10 border border-lime/30 shadow-2xs"
                       : "text-zinc-400 hover:text-zinc-100 hover:bg-[#141414]"
                   }`}
                 >
@@ -76,7 +76,7 @@ export function Header() {
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center gap-2.5 px-3 py-2 text-sm font-mono font-medium rounded-lg transition-colors ${
                   isActive
-                    ? "text-[#a7f432] bg-[#a7f432]/10 border border-[#a7f432]/30"
+                    ? "text-lime bg-lime/10 border border-lime/30"
                     : "text-zinc-400 hover:text-zinc-100 hover:bg-[#141414]"
                 }`}
               >

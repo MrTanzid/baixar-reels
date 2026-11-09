@@ -93,8 +93,8 @@ export default function InstagramPage() {
 
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6 my-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
-            <InstagramIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            <InstagramIcon className="w-3.5 h-3.5 text-lime" />
             <span>Instagram Reels Downloader</span>
           </div>
 
@@ -117,7 +117,7 @@ export default function InstagramPage() {
           {/* Quick Proof Points */}
           <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Check className="w-4 h-4 stroke-[2.5]" />
               </div>
               <div className="text-xs">
@@ -127,7 +127,7 @@ export default function InstagramPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <Smartphone className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -137,7 +137,7 @@ export default function InstagramPage() {
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-[#a7f432] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div className="text-xs">
@@ -151,7 +151,7 @@ export default function InstagramPage() {
         {/* Scroll Indicator */}
         <div className="pt-4 pb-1 relative z-10 flex flex-col items-center gap-1 text-zinc-500 font-mono text-[11px] animate-pulse">
           <span className="tracking-wider uppercase text-[10px]">Role para instruções</span>
-          <ChevronDown className="w-4 h-4 text-[#a7f432]" />
+          <ChevronDown className="w-4 h-4 text-lime" />
         </div>
       </section>
 
@@ -160,7 +160,7 @@ export default function InstagramPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider">
+              <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider">
                 Passo a Passo
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -171,7 +171,7 @@ export default function InstagramPage() {
                   1. <strong className="text-zinc-200">Copie o link do Reel:</strong> No aplicativo do Instagram, abra o vídeo, toque no ícone de compartilhamento (avião de papel ou três pontos) e clique em <em>Copiar link</em>.
                 </p>
                 <p>
-                  2. <strong className="text-zinc-200">Cole na ferramenta:</strong> Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em <strong className="text-[#a7f432]">Baixar</strong>.
+                  2. <strong className="text-zinc-200">Cole na ferramenta:</strong> Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em <strong className="text-lime">Baixar</strong>.
                 </p>
                 <p>
                   3. <strong className="text-zinc-200">Faça o download do MP4:</strong> Selecione a resolução desejada e salve o vídeo limpo diretamente na sua galeria ou pasta de downloads.
@@ -181,7 +181,7 @@ export default function InstagramPage() {
               <div className="pt-2">
                 <Link
                   href="/como-baixar-reels-do-instagram"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432] hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime hover:underline transition-colors"
                 >
                   <span>Ver tutorial detalhado para iPhone e Android</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -190,24 +190,24 @@ export default function InstagramPage() {
             </div>
 
             <div className="bg-[#0c0c0c] p-6 rounded-2xl border border-[#1f1f1f] space-y-4 shadow-sm">
-              <div className="text-xs font-bold uppercase font-mono tracking-wider text-[#a7f432]">
+              <div className="text-xs font-bold uppercase font-mono tracking-wider text-lime">
                 Vantagens Técnicas no Instagram
               </div>
               <ul className="space-y-3 text-xs text-zinc-400">
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Compatível com todos os links <code>instagram.com/reel/</code> e <code>/reels/</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Formato MP4 universal com faixa de áudio sincronizada</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Suporte completo ao Safari no iPhone (salvar em Fotos) e Chrome no Android</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
                   <span>Sem marca d&apos;água nem compressão desnecessária</span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -224,7 +224,7 @@ export default function InstagramPage() {
       <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
-            <div className="text-xs font-mono font-semibold text-[#a7f432] uppercase tracking-wider mb-1">
+            <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">
               Guia por Dispositivo
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -234,7 +234,7 @@ export default function InstagramPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Smartphone className="w-4 h-4" />
                 <span>iPhone (iOS Safari)</span>
               </div>
@@ -244,7 +244,7 @@ export default function InstagramPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Smartphone className="w-4 h-4" />
                 <span>Android (Chrome)</span>
               </div>
@@ -254,7 +254,7 @@ export default function InstagramPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#a7f432]">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Monitor className="w-4 h-4" />
                 <span>PC / Mac / Linux</span>
               </div>
@@ -279,9 +279,9 @@ export default function InstagramPage() {
           </div>
           <Link
             href="/facebook"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-[#a7f432]/40 text-zinc-200 hover:text-[#a7f432] text-xs font-mono font-medium transition-all shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-lime/40 text-zinc-200 hover:text-lime text-xs font-mono font-medium transition-all shadow-2xs"
           >
-            <FacebookIcon className="w-4 h-4 text-[#a7f432]" />
+            <FacebookIcon className="w-4 h-4 text-lime" />
             <span>Baixar Reels do Facebook</span>
           </Link>
         </div>

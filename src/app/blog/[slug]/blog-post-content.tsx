@@ -68,10 +68,10 @@ function GuidePost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Como Baixar Reels do Instagram no Celular ou Computador?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Para baixar um Reel do Instagram, copie o link da publicação tocando no botão de compartilhar (o ícone de avião de papel), abra o{" "}
-            <Link href="/" className="text-[#a7f432] underline hover:text-[#bbf758]">
+            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>{" "}
             no navegador do seu celular ou PC, cole a URL no campo de busca e clique em Baixar Vídeo. O arquivo MP4 Full HD 1080p será salvo em menos de três segundos direto na sua galeria.
@@ -86,7 +86,7 @@ function GuidePost() {
             href="https://www.ttech.bond/tools/video-aspect-ratio-calculator"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#a7f432] underline underline-offset-4 hover:text-[#bbf758]"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
           >
             calculadora de proporção de vídeo
           </a>{" "}
@@ -99,10 +99,10 @@ function GuidePost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Como Baixar Reels do Facebook Sem Perder a Resolução Original?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Para baixar Reels do Facebook em alta resolução, abra o vídeo no aplicativo ou site do Facebook, clique em Compartilhar e selecione Copiar Link. Em seguida, acesse nossa ferramenta para{" "}
-            <Link href="/facebook" className="text-[#a7f432] underline hover:text-[#bbf758]">
+            <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
               baixar Reels do Facebook
             </Link>
             , cole o link na caixa e toque no botão de download. O sistema processa links dos formatos /reel/, /share/r/ e fb.watch instantaneamente.
@@ -118,7 +118,7 @@ function GuidePost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Por Que Evitar Gravar a Tela do Celular para Salvar Reels?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Gravar a tela reduz a qualidade visual do vídeo para 720p ou menos, comprime o áudio em formato mono de baixa fidelidade e grava por cima ícones indesejados como botões de curtir, comentários e o relógio do sistema. Baixar o arquivo MP4 direto pelo navegador mantém a imagem limpa e o áudio estéreo em 48 kHz.
           </p>
@@ -137,7 +137,7 @@ function GuidePost() {
             href="https://www.ttech.bond/tools/video-compressor"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#a7f432] underline underline-offset-4 hover:text-[#bbf758]"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
           >
             compressor de vídeo online
           </a>{" "}
@@ -150,7 +150,7 @@ function GuidePost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Qual a Diferença Entre Extratores Web e Aplicativos Móveis?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Extratores web funcionam direto pelo navegador sem solicitar permissões invasivas de fotos ou contatos e sem ocupar espaço na memória interna. Aplicativos instaláveis de lojas móveis frequentemente contêm adwares agressivos e podem solicitar login da sua conta social, gerando riscos de bloqueio ou roubo de credenciais.
           </p>
@@ -205,7 +205,7 @@ function GuidePost() {
       {/* Section 7: FAQ */}
       <section id="duvidas-frequentes" className="space-y-6 pt-6 border-t border-[#1f1f1f] scroll-mt-24">
         <div className="space-y-1">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#a7f432]">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
             Dúvidas Frequentes
           </div>
           <h2 className="text-2xl font-bold text-white">
@@ -283,10 +283,10 @@ function ToolsComparisonPost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Qual É a Melhor Forma de Baixar Reels Online com Segurança?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             A melhor e mais segura forma de baixar Reels é através de um extrator web direto como o{" "}
-            <Link href="/" className="text-[#a7f432] underline hover:text-[#bbf758]">
+            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>
             . Ele processa links do Instagram e Facebook no navegador sem exigir instalação de aplicativos, sem pedir senha da sua conta e sem exibir anúncios invasivos com falsos botões de download.
@@ -302,7 +302,7 @@ function ToolsComparisonPost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Comparativo Entre os 5 Métodos Mais Usados Para Baixar Reels
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Entre os cinco métodos mais comuns (extratores web, atalhos do iOS, gravação de tela, apps para Android e bots do Telegram), o extrator web vence em velocidade, privacidade e preservação da resolução 1080p nativa com som estéreo.
           </p>
@@ -321,7 +321,7 @@ function ToolsComparisonPost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Por Que Nunca Informar Seu Login em Aplicativos de Download?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-[#a7f432] border border-[#1f1f1f] text-zinc-200">
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Nenhuma ferramenta legítima de download precisa de acesso à sua conta para salvar Reels públicos. Aplicativos que solicitam login capturam tokens de autenticação da sessão, expondo seu perfil a bloqueios por atividade suspeita ou roubo de identidade.
           </p>
@@ -340,12 +340,12 @@ function ToolsComparisonPost() {
         <div className="space-y-4">
           <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#a7f432]" />
+              <span className="w-2 h-2 rounded-full bg-lime" />
               1. Extrator Web no Navegador (A Opção Ideal)
             </h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               Você copia o link público, acessa o{" "}
-              <Link href="/instagram" className="text-[#a7f432] hover:underline">
+              <Link href="/instagram" className="text-lime hover:underline">
                 downloader de Reels do Instagram
               </Link>{" "}
               ou do Facebook e salva o arquivo em segundos. O navegador já gerencia a segurança e você nunca instala arquivos desconhecidos no seu telefone.
@@ -404,7 +404,7 @@ function ToolsComparisonPost() {
         </p>
         <p>
           Experimente agora mesmo: copie o link de qualquer Reel público e acesse a ferramenta no{" "}
-          <Link href="/" className="text-[#a7f432] underline hover:text-[#bbf758]">
+          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
             BaixarReels
           </Link>{" "}
           para baixar o vídeo limpo em MP4.
@@ -414,7 +414,7 @@ function ToolsComparisonPost() {
       {/* Section 6: FAQ */}
       <section id="duvidas-comparativo" className="space-y-6 pt-6 border-t border-[#1f1f1f] scroll-mt-24">
         <div className="space-y-1">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#a7f432]">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
             Dúvidas Frequentes
           </div>
           <h2 className="text-2xl font-bold text-white">

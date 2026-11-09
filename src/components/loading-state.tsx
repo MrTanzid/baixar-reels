@@ -16,7 +16,7 @@ export function LoadingState({
       aria-live="polite"
       className="w-full bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] p-6 shadow-2xs flex flex-col items-center justify-center text-center animate-in fade-in duration-150"
     >
-      <Loader2 className="w-5 h-5 text-[#a7f432] animate-spin mb-3 stroke-[2.2]" />
+      <Loader2 className="w-5 h-5 text-lime animate-spin mb-3 stroke-[2.2]" />
       <div className="text-xs font-mono font-medium text-zinc-100 mb-0.5">
         {statusText}
       </div>

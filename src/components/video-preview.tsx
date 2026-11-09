@@ -76,9 +76,9 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
 
             <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/90 text-zinc-200 text-[10px] font-mono tracking-tight flex items-center gap-1 border border-[#27272a] backdrop-blur-xs">
               {video.platform === "instagram" ? (
-                <InstagramIcon className="w-2.5 h-2.5 text-[#a7f432]" />
+                <InstagramIcon className="w-2.5 h-2.5 text-lime" />
               ) : (
-                <FacebookIcon className="w-2.5 h-2.5 text-[#a7f432]" />
+                <FacebookIcon className="w-2.5 h-2.5 text-lime" />
               )}
               <span>{video.platform}</span>
             </div>
@@ -103,7 +103,7 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
                   {video.outputFormat || "MP4"}
                 </span>
 
-                <span className="text-[#a7f432] text-[11px] flex items-center gap-1 font-medium">
+                <span className="text-lime text-[11px] flex items-center gap-1 font-medium">
                   <Check className="w-3 h-3" />
                   Pronto para download
                 </span>
@@ -121,8 +121,8 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
                     disabled={downloading}
                     className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 cursor-pointer ${
                       i === 0
-                        ? "bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)]"
-                        : "border border-[#27272a] bg-[#141414] hover:bg-[#1a1a1a] hover:border-[#a7f432]/40 text-zinc-200"
+                        ? "bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)]"
+                        : "border border-[#27272a] bg-[#141414] hover:bg-[#1a1a1a] hover:border-lime/40 text-zinc-200"
                     }`}
                   >
                     <Download className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -134,7 +134,7 @@ export function VideoPreview({ video, onReset }: VideoPreviewProps) {
                   type="button"
                   onClick={() => handleDownload()}
                   disabled={downloading}
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-[#a7f432] shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                   {downloading ? "Iniciando..." : "Baixar vídeo"}

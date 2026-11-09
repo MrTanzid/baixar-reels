@@ -158,7 +158,7 @@ export function Downloader({
                   if (state === "error") setErrorMessage(null);
                 }}
                 placeholder={placeholderText}
-                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-500 text-sm focus:border-[#a7f432] focus:ring-2 focus:ring-[#a7f432]/20 transition-all outline-none font-mono"
+                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-500 text-sm focus:border-lime focus:ring-2 focus:ring-lime/20 transition-all outline-none font-mono"
                 autoComplete="off"
                 spellCheck="false"
                 disabled={state === "validating" || state === "processing"}
@@ -181,10 +181,10 @@ export function Downloader({
                     type="button"
                     onClick={handlePaste}
                     title="Colar link"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-[#a7f432] hover:border-[#a7f432]/40 transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-lime hover:border-lime/40 transition-all shadow-2xs"
                   >
                     {copiedNotification ? (
-                      <Check className="w-3.5 h-3.5 text-[#a7f432]" />
+                      <Check className="w-3.5 h-3.5 text-lime" />
                     ) : (
                       <Clipboard className="w-3.5 h-3.5 text-zinc-400" />
                     )}
@@ -199,7 +199,7 @@ export function Downloader({
             <button
               type="submit"
               disabled={state === "validating" || state === "processing"}
-              className="h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[#a7f432] focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
+              className="h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
             >
               <span>Baixar Vídeo MP4</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -211,15 +211,15 @@ export function Downloader({
             <div className="flex items-center gap-2">
               {detectedPlatform === "instagram" ? (
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_6px_#a7f432]" />
-                  <InstagramIcon className="w-3.5 h-3.5 text-[#a7f432]" />
-                  <span className="font-mono text-[11px] text-[#a7f432]">instagram.com detectado</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_6px_#a7f432]" />
+                  <InstagramIcon className="w-3.5 h-3.5 text-lime" />
+                  <span className="font-mono text-[11px] text-lime">instagram.com detectado</span>
                 </span>
               ) : detectedPlatform === "facebook" ? (
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] shadow-[0_0_6px_#a7f432]" />
-                  <FacebookIcon className="w-3.5 h-3.5 text-[#a7f432]" />
-                  <span className="font-mono text-[11px] text-[#a7f432]">facebook.com detectado</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_6px_#a7f432]" />
+                  <FacebookIcon className="w-3.5 h-3.5 text-lime" />
+                  <span className="font-mono text-[11px] text-lime">facebook.com detectado</span>
                 </span>
               ) : (
                 <span className="text-[11px] font-mono text-zinc-500">

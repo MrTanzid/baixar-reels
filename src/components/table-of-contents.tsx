@@ -74,7 +74,7 @@ export function TableOfContents({ items, className = "" }: TableOfContentsProps)
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-[#141414] border border-[#27272a] flex items-center justify-center text-[#a7f432]">
+          <div className="w-6 h-6 rounded-lg bg-[#141414] border border-[#27272a] flex items-center justify-center text-lime">
             <ListOrdered className="w-3.5 h-3.5" />
           </div>
           <div>
@@ -107,7 +107,7 @@ export function TableOfContents({ items, className = "" }: TableOfContentsProps)
                   onClick={() => handleScrollTo(item.id)}
                   className={`w-full text-left flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg text-xs transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#a7f432]/10 text-[#a7f432] font-semibold border-l-2 border-[#a7f432]"
+                      ? "bg-lime/10 text-lime font-semibold border-l-2 border-lime"
                       : "text-zinc-400 hover:text-zinc-200 hover:bg-[#141414]"
                   } ${item.level === 3 ? "pl-6" : ""}`}
                 >

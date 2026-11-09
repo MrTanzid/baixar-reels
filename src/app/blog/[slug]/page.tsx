@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const tocItems = postTocs[post.slug] || [];
 
   return (
-    <article className="min-h-screen bg-black text-white selection:bg-[#a7f432] selection:text-black">
+    <article className="min-h-screen bg-black text-white selection:bg-lime selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -143,16 +143,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0c0c] hover:bg-[#141414] border border-[#1f1f1f] hover:border-[#a7f432]/40 text-zinc-300 hover:text-white transition-all group"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0c0c] hover:bg-[#141414] border border-[#1f1f1f] hover:border-lime/40 text-zinc-300 hover:text-white transition-all group"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#a7f432] group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-3.5 h-3.5 text-lime group-hover:-translate-x-1 transition-transform" />
               <span>Todos os Artigos</span>
             </Link>
 
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141414] text-zinc-300 border border-[#27272a] shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432] animate-pulse" />
-                <span className="text-[#a7f432] font-semibold">{post.category}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                <span className="text-lime font-semibold">{post.category}</span>
               </span>
               <FontResizer targetSelector="article" />
             </div>
@@ -173,13 +173,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="pt-6 border-t border-[#1f1f1f] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               {/* Avatar Icon */}
-              <div className="w-10 h-10 rounded-full bg-[#141414] border border-[#27272a] flex items-center justify-center text-[#a7f432] font-mono font-bold text-sm shadow-inner shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#141414] border border-[#27272a] flex items-center justify-center text-lime font-mono font-bold text-sm shadow-inner shrink-0">
                 BR
               </div>
               <div className="space-y-0.5 text-xs">
                 <div className="flex items-center gap-1.5 font-semibold text-white">
                   <span>{post.author.name}</span>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#a7f432]" aria-label="Autor verificado" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-lime" aria-label="Autor verificado" />
                 </div>
                 <div className="text-[11px] font-mono text-zinc-400 flex items-center gap-2">
                   <span>{post.author.role}</span>
@@ -189,7 +189,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     {post.publishedAt}
                   </span>
                   <span>·</span>
-                  <span className="flex items-center gap-1 text-[#a7f432]">
+                  <span className="flex items-center gap-1 text-lime">
                     <Clock className="w-3 h-3" />
                     {post.readingTime}
                   </span>
@@ -217,7 +217,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 className="w-full h-full object-cover"
                 loading="eager"
               />
-              <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-semibold text-[#a7f432] border border-[#27272a] shadow-lg">
+              <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-semibold text-lime border border-[#27272a] shadow-lg">
                 GUIA OFICIAL · FULL HD 1080P
               </div>
             </div>
@@ -261,19 +261,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {/* Author Bio Card (Google E-E-A-T Quality Signal) */}
               <div className="p-6 sm:p-7 rounded-3xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row gap-5 items-start shadow-xl">
-                <div className="w-14 h-14 rounded-2xl bg-[#141414] border border-[#27272a] flex items-center justify-center text-[#a7f432] font-mono font-bold text-lg shrink-0 shadow-inner">
+                <div className="w-14 h-14 rounded-2xl bg-[#141414] border border-[#27272a] flex items-center justify-center text-lime font-mono font-bold text-lg shrink-0 shadow-inner">
                   BR
                 </div>
                 <div className="space-y-2 text-xs leading-relaxed">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-white font-mono">{post.author.name}</span>
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#141414] border border-[#27272a] text-[#a7f432] font-mono">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#141414] border border-[#27272a] text-lime font-mono">
                       {post.author.role}
                     </span>
                   </div>
                   <p className="text-zinc-400">
                     Nossa equipe é formada por engenheiros de software e especialistas em mídia social focados em construir utilitários web leves, seguros e em estrita conformidade com a privacidade digital. Saiba mais na nossa página de{" "}
-                    <Link href="/sobre" className="text-[#a7f432] hover:underline font-mono">
+                    <Link href="/sobre" className="text-lime hover:underline font-mono">
                       Quem Somos
                     </Link>.
                   </p>
@@ -282,9 +282,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {/* Bottom Downloader Call-To-Action Console */}
               <div className="p-7 sm:p-9 rounded-3xl border border-[#1f1f1f] bg-gradient-to-b from-[#0c0c0c] to-[#080808] space-y-6 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[#a7f432]/5 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-64 h-64 bg-lime/5 rounded-full blur-3xl pointer-events-none" />
                 <div className="space-y-2 text-center sm:text-left relative z-10">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#a7f432]">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Experimente agora mesmo</span>
                   </div>
@@ -315,10 +315,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3.5 shadow-xl">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-mono font-bold text-white flex items-center gap-2 uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5 text-[#a7f432]" />
+                    <Sparkles className="w-3.5 h-3.5 text-lime" />
                     <span>Ferramenta Rápida</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#a7f432] bg-[#a7f432]/10 px-2 py-0.5 rounded-full border border-[#a7f432]/20">
+                  <span className="text-[10px] font-mono text-lime bg-lime/10 px-2 py-0.5 rounded-full border border-lime/20">
                     GRÁTIS
                   </span>
                 </div>
@@ -327,7 +327,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </p>
                 <Link
                   href="/"
-                  className="w-full h-10 rounded-xl bg-[#a7f432] hover:bg-[#bbf758] text-black font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)] active:scale-98"
+                  className="w-full h-10 rounded-xl bg-lime hover:bg-[#bbf758] text-black font-bold text-xs font-mono flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)] active:scale-98"
                 >
                   <span>Abrir Baixador</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -337,24 +337,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {/* 3. Safety & Trust Highlights Card */}
               <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3 shadow-xl text-xs font-mono">
                 <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#a7f432]" />
+                  <ShieldCheck className="w-4 h-4 text-lime" />
                   <span>Segurança Garantida</span>
                 </div>
                 <ul className="space-y-2 text-zinc-400 text-[11px]">
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime" />
                     <span>Sem pedidos de senha ou login</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime" />
                     <span>Sem marcas d&apos;água adicionadas</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime" />
                     <span>Stream oficial da CDN Meta</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime" />
                     <span>Privacidade em conformidade LGPD</span>
                   </li>
                 </ul>
@@ -364,7 +364,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {relatedPosts.length > 0 && (
                 <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3 shadow-xl">
                   <div className="text-xs font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                    <Bookmark className="w-3.5 h-3.5 text-[#a7f432]" />
+                    <Bookmark className="w-3.5 h-3.5 text-lime" />
                     <span>Mais Publicações</span>
                   </div>
                   <div className="space-y-3">
@@ -372,9 +372,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       <Link
                         key={rel.slug}
                         href={`/blog/${rel.slug}`}
-                        className="block p-3 rounded-xl bg-[#141414] hover:bg-[#1a1a1a] border border-[#27272a] hover:border-[#a7f432]/40 transition-all space-y-1 group"
+                        className="block p-3 rounded-xl bg-[#141414] hover:bg-[#1a1a1a] border border-[#27272a] hover:border-lime/40 transition-all space-y-1 group"
                       >
-                        <div className="text-[10px] font-mono text-[#a7f432]">
+                        <div className="text-[10px] font-mono text-lime">
                           {rel.category} · {rel.readingTime}
                         </div>
                         <div className="text-xs font-semibold text-zinc-200 group-hover:text-white line-clamp-2 leading-snug">
@@ -393,7 +393,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="mt-20 pt-12 border-t border-[#1f1f1f] space-y-8">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#a7f432]">
+                  <div className="text-xs font-mono uppercase tracking-wider text-lime">
                     Continue Lendo
                   </div>
                   <h3 className="text-2xl font-bold text-white">
@@ -402,7 +402,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
                 <Link
                   href="/blog"
-                  className="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-[#a7f432] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-lime transition-colors"
                 >
                   <span>Ver todos os artigos</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -414,7 +414,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <Link
                     key={item.slug}
                     href={`/blog/${item.slug}`}
-                    className="group rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-[#a7f432]/40 transition-all overflow-hidden p-5 flex flex-col justify-between space-y-4 shadow-xl"
+                    className="group rounded-3xl border border-[#1f1f1f] bg-[#0c0c0c] hover:border-lime/40 transition-all overflow-hidden p-5 flex flex-col justify-between space-y-4 shadow-xl"
                   >
                     <div className="space-y-3">
                       <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-950 border border-[#1f1f1f]">
@@ -424,7 +424,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                           alt={item.title}
                           className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                         />
-                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-[#a7f432] border border-[#27272a]">
+                        <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-lime border border-[#27272a]">
                           {item.category}
                         </div>
                       </div>
@@ -435,7 +435,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         <span>{item.readingTime}</span>
                       </div>
 
-                      <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-[#a7f432] transition-colors line-clamp-2 leading-snug">
+                      <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-lime transition-colors line-clamp-2 leading-snug">
                         {item.title}
                       </h4>
 
@@ -444,7 +444,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[#1f1f1f] flex items-center justify-between text-xs font-mono font-semibold text-[#a7f432]">
+                    <div className="pt-3 border-t border-[#1f1f1f] flex items-center justify-between text-xs font-mono font-semibold text-lime">
                       <span>Ler publicação</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>

@@ -67,11 +67,11 @@ export default function ComoBaixarReelsInstagramPage() {
       <article className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6" aria-label="Navegação estrutural">
-          <Link href="/" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>
-          <Link href="/instagram" className="hover:text-[#a7f432] transition-colors">
+          <Link href="/instagram" className="hover:text-lime transition-colors">
             Instagram
           </Link>
           <span>/</span>
@@ -81,8 +81,8 @@ export default function ComoBaixarReelsInstagramPage() {
         {/* Header with E-E-A-T trust signals */}
         <header className="mb-8 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#a7f432]" />
-            <InstagramIcon className="w-3.5 h-3.5 text-[#a7f432]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+            <InstagramIcon className="w-3.5 h-3.5 text-lime" />
             <span>Guia Oficial Atualizado 2026</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
@@ -94,20 +94,20 @@ export default function ComoBaixarReelsInstagramPage() {
 
           <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-zinc-500">
             <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-[#a7f432]" />
+              <Calendar className="w-3.5 h-3.5 text-lime" />
               Atualizado em Novembro de 2026
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-zinc-400" />
               Tempo de leitura: 2 minutos
             </span>
-            <span className="text-[#a7f432] font-semibold">100% Gratuito</span>
+            <span className="text-lime font-semibold">100% Gratuito</span>
           </div>
         </header>
 
         {/* Quick Answer Block / Featured Snippet Target */}
         <div className="my-6 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs sm:text-sm text-zinc-300 leading-relaxed flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-[#a7f432] shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-lime shrink-0 mt-0.5" />
           <div>
             <strong className="text-white">Resumo rápido:</strong> Para baixar um Reel do Instagram, copie o link do vídeo através do botão <em>Compartilhar → Copiar link</em>. Cole a URL na barra de busca do <strong>BaixarReels</strong> e clique em <em>Baixar</em>. O arquivo MP4 será salvo com áudio sincronizado e sem marca d&apos;água.
           </div>
@@ -115,7 +115,7 @@ export default function ComoBaixarReelsInstagramPage() {
 
         {/* Embedded Downloader Widget */}
         <div className="my-8 p-5 bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-lg">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#a7f432] mb-3 text-center">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime mb-3 text-center">
             Testar downloader de Instagram agora
           </div>
           <Downloader
@@ -137,7 +137,7 @@ export default function ComoBaixarReelsInstagramPage() {
               <li>Abra o aplicativo oficial do <strong className="text-zinc-200">Instagram</strong> no celular ou acesse pelo computador.</li>
               <li>Acesse o <strong className="text-zinc-200">Reel</strong> que deseja baixar.</li>
               <li>Toque no ícone de <strong className="text-zinc-200">Compartilhar</strong> (ícone de aviãozinho de papel ou os três pontos verticais).</li>
-              <li>Toque na opção <strong className="text-[#a7f432]">Copiar link</strong>.</li>
+              <li>Toque na opção <strong className="text-lime">Copiar link</strong>.</li>
             </ol>
             <div className="text-xs text-zinc-400 font-mono p-3 rounded-lg bg-[#141414] border border-[#1f1f1f]">
               Exemplo de link válido: <span className="text-zinc-200">https://www.instagram.com/reel/C2xxxxxxx/</span>
@@ -153,9 +153,9 @@ export default function ComoBaixarReelsInstagramPage() {
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-zinc-400">
               <li>Abra o navegador <strong className="text-zinc-200">Safari</strong> e acesse o <strong className="text-zinc-200">BaixarReels</strong>.</li>
-              <li>Cole a URL copiada no campo de pesquisa e toque em <strong className="text-[#a7f432]">Baixar</strong>.</li>
+              <li>Cole a URL copiada no campo de pesquisa e toque em <strong className="text-lime">Baixar</strong>.</li>
               <li>Quando o Safari perguntar se deseja baixar o arquivo MP4, toque em <strong className="text-white">Baixar</strong>.</li>
-              <li>Abra a lista de downloads do Safari (ícone de seta azul no canto do navegador), toque no vídeo, selecione o ícone de <strong className="text-white">Compartilhar</strong> e clique em <strong className="text-[#a7f432]">&apos;Salvar Vídeo&apos;</strong>. O vídeo irá direto para seu aplicativo Fotos!</li>
+              <li>Abra a lista de downloads do Safari (ícone de seta azul no canto do navegador), toque no vídeo, selecione o ícone de <strong className="text-white">Compartilhar</strong> e clique em <strong className="text-lime">&apos;Salvar Vídeo&apos;</strong>. O vídeo irá direto para seu aplicativo Fotos!</li>
             </ol>
           </section>
 
@@ -168,8 +168,8 @@ export default function ComoBaixarReelsInstagramPage() {
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-zinc-400">
               <li>Abra o navegador <strong className="text-zinc-200">Google Chrome</strong> e acesse o BaixarReels.</li>
-              <li>Cole a URL e clique em <strong className="text-[#a7f432]">Baixar</strong>.</li>
-              <li>O arquivo de vídeo MP4 será salvo automaticamente na pasta <code className="text-[#a7f432]">Downloads</code> do seu aparelho.</li>
+              <li>Cole a URL e clique em <strong className="text-lime">Baixar</strong>.</li>
+              <li>O arquivo de vídeo MP4 será salvo automaticamente na pasta <code className="text-lime">Downloads</code> do seu aparelho.</li>
               <li>O vídeo já estará visível de imediato no app <strong className="text-zinc-200">Google Fotos</strong> ou na Galeria padrão do seu celular para assistir sem gastar dados.</li>
             </ol>
           </section>
@@ -183,14 +183,14 @@ export default function ComoBaixarReelsInstagramPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2 text-zinc-400">
               <li>Acesse o Instagram no navegador, copie o link na barra de endereços.</li>
-              <li>Abra o BaixarReels, cole o endereço e clique em <strong className="text-[#a7f432]">Baixar</strong>.</li>
+              <li>Abra o BaixarReels, cole o endereço e clique em <strong className="text-lime">Baixar</strong>.</li>
               <li>O arquivo MP4 em alta definição será transferido diretamente para a sua pasta de downloads com áudio original.</li>
             </ul>
           </section>
 
           <section className="space-y-3">
             <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#27272a] text-xs text-zinc-400 flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-[#a7f432] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-lime shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white font-mono">Atenção à Privacidade e Direitos Autorais:</strong> Apenas Reels de perfis públicos podem ser processados. O BaixarReels respeita rigorosamente as diretrizes da plataforma e não acessa perfis privados. Respeite os direitos dos criadores ao utilizar o material para referências de estudos ou uso pessoal.
               </div>
@@ -202,13 +202,13 @@ export default function ComoBaixarReelsInstagramPage() {
         <div className="mt-12 pt-6 border-t border-[#1f1f1f] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-medium">
           <Link
             href="/instagram"
-            className="text-zinc-400 hover:text-[#a7f432] transition-colors"
+            className="text-zinc-400 hover:text-lime transition-colors"
           >
             ← Voltar para Baixador de Instagram
           </Link>
           <Link
             href="/como-baixar-reels-do-facebook"
-            className="inline-flex items-center gap-1.5 text-[#a7f432] hover:underline transition-colors"
+            className="inline-flex items-center gap-1.5 text-lime hover:underline transition-colors"
           >
             <span>Ver Guia para Facebook Reels</span>
             <ArrowRight className="w-3.5 h-3.5" />

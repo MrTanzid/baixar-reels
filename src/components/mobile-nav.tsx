@@ -46,7 +46,7 @@ export function MobileBottomNav() {
           href="/"
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
             pathname === "/"
-              ? "text-[#a7f432] font-semibold"
+              ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -59,7 +59,7 @@ export function MobileBottomNav() {
           href="/instagram"
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
             pathname === "/instagram"
-              ? "text-[#a7f432] font-semibold"
+              ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -71,7 +71,7 @@ export function MobileBottomNav() {
         <button
           type="button"
           onClick={handleQuickPaste}
-          className="flex flex-col items-center justify-center -mt-5 w-11 h-11 rounded-full bg-[#a7f432] text-black shadow-[0_0_20px_rgba(167,244,50,0.4)] active:scale-95 transition-transform cursor-pointer"
+          className="flex flex-col items-center justify-center -mt-5 w-11 h-11 rounded-full bg-lime text-black shadow-[0_0_20px_rgba(167,244,50,0.4)] active:scale-95 transition-transform cursor-pointer"
           aria-label="Colar link de Reel"
           title="Colar Link Direto"
         >
@@ -83,7 +83,7 @@ export function MobileBottomNav() {
           href="/facebook"
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
             pathname === "/facebook"
-              ? "text-[#a7f432] font-semibold"
+              ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -96,7 +96,7 @@ export function MobileBottomNav() {
           href="/blog"
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
             pathname.startsWith("/blog")
-              ? "text-[#a7f432] font-semibold"
+              ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
