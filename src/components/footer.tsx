@@ -106,14 +106,41 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Diretrizes */}
-          <div className="space-y-2.5 text-[11px] text-zinc-500">
-            <div className="text-white font-mono font-semibold text-xs tracking-wide">
-              Uso Responsável
+          {/* Diretrizes & Rede TTech */}
+          <div className="space-y-4 text-[11px] text-zinc-500">
+            <div className="space-y-2">
+              <div className="text-white font-mono font-semibold text-xs tracking-wide">
+                Uso Responsável
+              </div>
+              <p className="leading-relaxed">
+                O BaixarReels não armazena arquivos em servidores nem possui catálogo de mídias. O download destina-se a fins pessoais com a autorização dos respectivos autores.
+              </p>
             </div>
-            <p className="leading-relaxed">
-              O BaixarReels não armazena arquivos em servidores nem possui catálogo de mídias. O download destina-se a fins pessoais com a autorização dos respectivos autores.
-            </p>
+
+            {/* TTech Network Card */}
+            <div>
+              <a
+                href="https://www.ttech.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between p-3 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/60 transition-all shadow-2xs"
+              >
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                    <span className="text-xs font-semibold text-zinc-200 group-hover:text-lime transition-colors">
+                      Rede TTech
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-zinc-500">
+                    430+ calculadoras, conversores e utilitários online gratuitos.
+                  </p>
+                </div>
+                <span className="text-[11px] text-zinc-500 group-hover:text-white font-mono ml-2 shrink-0">
+                  ttech.bond ↗
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -141,6 +168,15 @@ export function Footer() {
             <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               download reels instagram mp4
             </Link>
+            <a
+              href="https://www.ttech.bond"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors flex items-center gap-1 text-lime"
+            >
+              <span>ttech ferramentas</span>
+              <span className="text-[9px]">↗</span>
+            </a>
           </div>
         </div>
 
@@ -150,7 +186,15 @@ export function Footer() {
             O BaixarReels não é afiliado ou endossado pela Meta Platforms, Instagram ou Facebook.
           </p>
           <p className="font-mono">
-            &copy; {currentYear} BaixarReels. Built for Brazil &amp; global web.
+            &copy; {currentYear} BaixarReels &bull; Uma ferramenta da rede{" "}
+            <a
+              href="https://www.ttech.bond"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-lime transition-colors underline underline-offset-2"
+            >
+              TTech
+            </a>
           </p>
         </div>
       </div>

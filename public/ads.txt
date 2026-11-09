@@ -1,5 +1,4 @@
 # Google AdSense Publisher Verification File
 # BaixarReels - https://www.baixarreels.bond
-# Replace pub-XXXXXXXXXXXXXXXX with your approved AdSense Publisher ID
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-
+# Network: TTech - https://www.ttech.bond
+google.com, pub-5610631594838389, DIRECT, f08c47fec0942fa0

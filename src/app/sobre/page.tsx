@@ -144,11 +144,34 @@ export default function SobrePage() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold font-mono text-white flex items-center gap-2">
               <Globe2 className="w-4 h-4 text-lime" />
-              4. Independência e Transparência
+              4. Ecossistema TTech e Independência
             </h2>
             <p className="text-zinc-400">
-              O BaixarReels é um projeto tecnológico independente. Não possuímos qualquer vínculo societário, afiliação, patrocínio ou endosso da <strong className="text-zinc-200">Meta Platforms, Inc.</strong>, do <strong className="text-zinc-200">Instagram</strong> ou do <strong className="text-zinc-200">Facebook</strong>. Todas as marcas nominativas e logotipos exibidos pertencem aos seus respectivos proprietários e são utilizados aqui exclusivamente com finalidade descritiva e informativa.
+              O BaixarReels faz parte do ecossistema tecnológico <a href="https://www.ttech.bond" target="_blank" rel="noopener noreferrer" className="text-lime hover:underline font-mono font-semibold">TTech (ttech.bond)</a>, uma plataforma global que desenvolve ferramentas digitais gratuitas focadas em produtividade, cálculos e processamento moderno com total respeito à privacidade do usuário.
             </p>
+            <p className="text-zinc-400">
+              Somos um utilitário técnico independente. Não possuímos qualquer vínculo societário, afiliação, patrocínio ou endosso da <strong className="text-zinc-200">Meta Platforms, Inc.</strong>, do <strong className="text-zinc-200">Instagram</strong> ou do <strong className="text-zinc-200">Facebook</strong>. Todas as marcas nominativas e logotipos exibidos pertencem aos seus respectivos proprietários e são utilizados aqui exclusivamente com finalidade descritiva e informativa.
+            </p>
+
+            <div className="pt-2">
+              <a
+                href="https://www.ttech.bond"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/60 transition-all text-xs w-full sm:w-auto"
+              >
+                <div className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+                <div>
+                  <div className="font-mono font-semibold text-white group-hover:text-lime transition-colors">
+                    Conheça a TTech (ttech.bond)
+                  </div>
+                  <div className="text-zinc-500 text-[11px]">
+                    Mais de 430 ferramentas online gratuitas para criadores, estudantes e desenvolvedores.
+                  </div>
+                </div>
+                <span className="text-zinc-400 group-hover:text-white font-mono ml-auto">↗</span>
+              </a>
+            </div>
           </section>
 
           {/* Contact Box */}

@@ -78,7 +78,17 @@ export function WebAppStructuredData() {
           height: 512,
           caption: "BaixarReels Logo",
         },
-        sameAs: ["https://www.baixarreels.bond"],
+        parentOrganization: {
+          "@type": "Organization",
+          "@id": "https://www.ttech.bond/#organization",
+          name: "TTech",
+          url: "https://www.ttech.bond",
+          logo: "https://www.ttech.bond/icon.svg",
+        },
+        sameAs: [
+          "https://www.baixarreels.bond",
+          "https://www.ttech.bond",
+        ],
       },
     ],
   };

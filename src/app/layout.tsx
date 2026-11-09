@@ -55,9 +55,12 @@ export const metadata: Metadata = {
     "baixar reels hd 1080p",
     "baixar videos online",
   ],
-  authors: [{ name: "BaixarReels", url: "https://www.baixarreels.bond" }],
-  creator: "BaixarReels",
-  publisher: "BaixarReels",
+  authors: [
+    { name: "BaixarReels", url: "https://www.baixarreels.bond" },
+    { name: "TTech", url: "https://www.ttech.bond" },
+  ],
+  creator: "TTech",
+  publisher: "TTech",
   applicationName: "BaixarReels",
   alternates: {
     canonical: "https://www.baixarreels.bond",
