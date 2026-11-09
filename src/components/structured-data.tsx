@@ -11,9 +11,13 @@ export function WebAppStructuredData() {
         alternateName: [
           "Baixar Reels",
           "BaixarReels Online",
-          "Download Reels Instagram",
-          "Download Reels Facebook",
-          "Baixar Vídeos Instagram",
+          "Instagram Reel Downloader",
+          "Facebook Reel Downloader",
+          "Download Instagram Reels",
+          "Download Facebook Reels",
+          "Reels Downloader Online",
+          "Save Reels MP4",
+          "Download Reels Without Watermark",
         ],
         url: "https://www.baixarreels.bond",
         applicationCategory: "MultimediaApplication",
@@ -22,8 +26,8 @@ export function WebAppStructuredData() {
         browserRequirements: "Requires JavaScript. Requires HTML5.",
         softwareVersion: "2.1.0",
         description:
-          "Ferramenta online gratuita para baixar Reels do Instagram e Facebook em formato MP4 de alta definição (1080p Full HD) sem marca d'água.",
-        inLanguage: "pt-BR",
+          "Ferramenta online gratuita para baixar Reels do Instagram e Facebook em formato MP4 1080p Full HD sem marca d'água. Free online Instagram and Facebook Reels downloader.",
+        inLanguage: ["pt-BR", "en"],
         isAccessibleForFree: true,
         offers: {
           "@type": "Offer",
@@ -42,10 +46,12 @@ export function WebAppStructuredData() {
         featureList: [
           "Download de Reels do Instagram em MP4 Full HD",
           "Download de Reels e Vídeos do Facebook",
-          "Sem marca d'água",
+          "Sem marca d'água / No Watermark",
           "Qualidade original com áudio sincronizado",
-          "100% gratuito e sem necessidade de cadastro",
+          "100% gratuito e sem necessidade de cadastro / No Login Required",
           "Compatível com celulares (iPhone, Android) e computadores",
+          "Free online Instagram Reel Downloader 1080p",
+          "Fast Facebook video & reels extractor",
         ],
       },
       {

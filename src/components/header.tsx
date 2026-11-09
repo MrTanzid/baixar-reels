@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { Menu, X, HelpCircle, BookOpen, Home } from "lucide-react";
-import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +39,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Navegação Principal">
+          <nav className="hidden md:flex items-center gap-1.5" aria-label="Navegação Principal">
             {navLinks.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
@@ -61,21 +60,17 @@ export function Header() {
             })}
           </nav>
 
-          {/* Language Switcher & Mobile Menu Button */}
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-
-            <div className="flex md:hidden">
-              <button
-                type="button"
-                onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-[#141414] border border-transparent hover:border-[#27272a] transition-colors"
-                aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={isOpen}
-              >
-                {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
+          {/* Mobile Menu Button */}
+          <div className="flex md:hidden">
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-[#141414] border border-transparent hover:border-[#27272a] transition-colors"
+              aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </div>

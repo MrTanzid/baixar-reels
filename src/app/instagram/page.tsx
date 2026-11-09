@@ -7,27 +7,36 @@ import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",
+  title: "Baixar Reels do Instagram | Instagram Reel Downloader 1080p Full HD MP4",
   description:
-    "Baixe Reels do Instagram grátis online em MP4 alta definição 1080p sem marca d'água. Compatível com celulares (Android, iPhone) e PC. Salve com áudio original em 1 clique.",
+    "Baixe Reels do Instagram em MP4 1080p Full HD sem marca d'água. Free online Instagram Reel Downloader: save high definition videos with original stereo audio on iPhone, Android, and PC.",
   keywords: [
     "baixar reels instagram",
+    "instagram reel downloader",
+    "download instagram reels",
+    "save instagram reels",
     "baixar reels do instagram",
     "download reels instagram",
-    "baixar video instagram",
+    "instagram video download 1080p",
+    "download reels without watermark",
+    "instagram reels to mp4",
     "salvar reels instagram",
-    "baixar reels instagram online gratis",
-    "baixar reels instagram mp4",
+    "save reels to camera roll",
     "baixar reels instagram 1080p",
-    "baixar audio reels instagram",
   ],
   alternates: {
     canonical: "https://www.baixarreels.bond/instagram",
+    languages: {
+      "pt-BR": "https://www.baixarreels.bond/instagram",
+      "pt": "https://www.baixarreels.bond/instagram",
+      "en": "https://www.baixarreels.bond/en/instagram",
+      "x-default": "https://www.baixarreels.bond/instagram",
+    },
   },
   openGraph: {
-    title: "Baixar Reels do Instagram Grátis em MP4 1080p Full HD | BaixarReels",
+    title: "Baixar Reels do Instagram | Instagram Reel Downloader 1080p Full HD MP4",
     description:
-      "Baixe vídeos do Instagram Reels online em alta resolução MP4 sem marca d'água. 100% grátis e rápido.",
+      "Baixe vídeos do Instagram Reels online em alta resolução MP4 sem marca d'água. Free Instagram Reel Downloader 1080p HD.",
     url: "https://www.baixarreels.bond/instagram",
     locale: "pt_BR",
     type: "website",

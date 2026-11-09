@@ -7,27 +7,36 @@ import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels do Facebook Grátis em MP4 Alta Resolução | BaixarReels",
+  title: "Baixar Reels do Facebook | Facebook Reel Downloader HD MP4 Online",
   description:
-    "Baixe Reels e vídeos do Facebook grátis online em MP4 alta definição sem marca d'água. Compatível com Android, iPhone e PC. Suporta links /reel/, /share/r/ e fb.watch.",
+    "Baixe Reels e vídeos do Facebook em alta resolução MP4 sem marca d'água. Free online Facebook Reel Downloader: save public clips and fb.watch links in original HD quality.",
   keywords: [
     "baixar reels facebook",
+    "facebook reel downloader",
+    "download facebook reels",
+    "save facebook reels",
     "baixar reels do facebook",
     "download reels facebook",
-    "baixar vídeo facebook",
+    "fb.watch video downloader",
+    "download facebook reels without watermark",
+    "facebook reels to mp4",
     "salvar reels facebook",
-    "baixar reels facebook online gratis",
-    "baixar reels facebook mp4",
     "baixar reels facebook hd",
-    "baixar video facebook fb.watch",
+    "facebook video download 1080p",
   ],
   alternates: {
     canonical: "https://www.baixarreels.bond/facebook",
+    languages: {
+      "pt-BR": "https://www.baixarreels.bond/facebook",
+      "pt": "https://www.baixarreels.bond/facebook",
+      "en": "https://www.baixarreels.bond/en/facebook",
+      "x-default": "https://www.baixarreels.bond/facebook",
+    },
   },
   openGraph: {
-    title: "Baixar Reels do Facebook Grátis em MP4 Alta Resolução | BaixarReels",
+    title: "Baixar Reels do Facebook | Facebook Reel Downloader HD MP4 Online",
     description:
-      "Baixe vídeos e Reels do Facebook online em MP4 sem marca d'água de forma rápida, segura e gratuita.",
+      "Baixe vídeos e Reels do Facebook online em MP4 sem marca d'água. Free Facebook Reel Downloader HD.",
     url: "https://www.baixarreels.bond/facebook",
     locale: "pt_BR",
     type: "website",

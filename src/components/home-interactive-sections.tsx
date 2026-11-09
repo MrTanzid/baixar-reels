@@ -244,10 +244,10 @@ export function PlatformShowcase() {
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors">
-                  Reels do Instagram
+                  Reels do Instagram &bull; Instagram Reel Downloader
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
-                  Baixe qualquer Reel público em MP4 com áudio original sincronizado. O arquivo é entregue exatamente como gravado pelo criador, sem barras pretas nem logotipos colocados por cima.
+                  Baixe qualquer Reel público em MP4 com áudio original sincronizado. Save Instagram Reels in 1080p Full HD without watermarks, direct from official CDNs.
                 </p>
               </div>
 
@@ -298,10 +298,10 @@ export function PlatformShowcase() {
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors">
-                  Reels do Facebook
+                  Reels do Facebook &bull; Facebook Reel Downloader
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
-                  Baixe Reels e vídeos compartilhados do Facebook. Funciona com links do aplicativo de celular e links oficiais fb.watch.
+                  Baixe Reels e vídeos compartilhados do Facebook. Download Facebook Reels and fb.watch clips online in high definition MP4 with original sound.
                 </p>
               </div>
 
@@ -644,28 +644,28 @@ export function InteractiveFAQ() {
         answer: "Não. A ferramenta funciona direto no navegador (Safari, Chrome, Firefox, Edge) sem precisar instalar aplicativos nem extensões.",
       },
       {
-        question: "O vídeo vem com marca d'água?",
-        answer: "Não. O arquivo MP4 entregue é limpo, exatamente como o vídeo original publicado pelo criador.",
+        question: "O vídeo vem com marca d'água? (Does it have a watermark?)",
+        answer: "Não. O arquivo MP4 entregue é 100% limpo, sem marcas d'água ou carimbos. Our downloader delivers clean 1080p Full HD video without watermarks or logos.",
       },
     ],
     instagram: [
       {
-        question: "Como copiar o link do Reel no Instagram?",
-        answer: "No aplicativo do Instagram, abra o Reel desejado, clique no botão Compartilhar (seta ou aviãozinho) e toque em 'Copiar link'.",
+        question: "Como copiar o link do Reel no Instagram? (How to copy link?)",
+        answer: "No aplicativo do Instagram, abra o Reel desejado, clique no botão Compartilhar (seta ou aviãozinho) e toque em 'Copiar link'. On Instagram, tap Share and choose Copy Link.",
       },
       {
         question: "O áudio do Reel vem junto com o vídeo?",
-        answer: "Sim. O arquivo MP4 preserva a faixa sonora estéreo original com som sincronizado.",
+        answer: "Sim. O arquivo MP4 preserva a faixa sonora estéreo original com som sincronizado (original synchronized stereo audio).",
       },
       {
         question: "Como salvar Reels do Instagram no rolo da câmera do iPhone?",
-        answer: "Abra o Safari, cole o link no BaixarReels e faça o download. Abra o vídeo nos downloads do Safari, toque em Compartilhar e selecione 'Salvar Vídeo'.",
+        answer: "Abra o Safari, cole o link no BaixarReels e faça o download. Abra o vídeo nos downloads do Safari, toque em Compartilhar e selecione 'Salvar Vídeo' (Save Video).",
       },
     ],
     facebook: [
       {
-        question: "Quais links do Facebook são aceitos?",
-        answer: "Suportamos links facebook.com/reel/, links do aplicativo móvel facebook.com/share/r/ e links curtos oficiais fb.watch.",
+        question: "Quais links do Facebook são aceitos? (Supported FB URLs)",
+        answer: "Suportamos links facebook.com/reel/, links do aplicativo móvel facebook.com/share/r/ e links curtos oficiais fb.watch. All public Facebook video formats are supported.",
       },
       {
         question: "Posso escolher entre qualidade HD e SD no Facebook?",

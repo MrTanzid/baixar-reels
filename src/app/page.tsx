@@ -11,16 +11,36 @@ import {
 import { Check, ChevronDown, ShieldCheck, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD",
+  title: "Baixar Reels | Download Instagram & Facebook Reels 1080p HD - Free Online",
   description:
-    "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água. Rápido, seguro e sem cadastro. Compatível com Android, iPhone e PC.",
+    "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p HD sem marca d'água. Free online Instagram & Facebook Reels Downloader with original audio and fast CDN speed.",
+  keywords: [
+    "baixar reels",
+    "baixar reels instagram",
+    "baixar reels facebook",
+    "download instagram reels",
+    "instagram reel downloader",
+    "facebook reel downloader",
+    "download facebook reels",
+    "reels downloader online",
+    "download reels without watermark",
+    "salvar reels",
+    "reels to mp4",
+    "save instagram reels 1080p",
+  ],
   alternates: {
     canonical: "https://www.baixarreels.bond",
+    languages: {
+      "pt-BR": "https://www.baixarreels.bond",
+      "pt": "https://www.baixarreels.bond",
+      "en": "https://www.baixarreels.bond/en",
+      "x-default": "https://www.baixarreels.bond",
+    },
   },
   openGraph: {
-    title: "Baixar Reels Grátis | Download de Reels Instagram e Facebook HD",
+    title: "Baixar Reels | Download Instagram & Facebook Reels 1080p HD - Free Online",
     description:
-      "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água. 100% grátis e rápido.",
+      "Baixe Reels do Instagram e Facebook grátis online em MP4 1080p Full HD sem marca d'água. Fast free online Reels downloader.",
     url: "https://www.baixarreels.bond",
     locale: "pt_BR",
     type: "website",
@@ -44,7 +64,7 @@ export default function HomePage() {
           {/* Objections handled upfront */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            <span>100% Grátis · Sem Marca d&apos;Água · Sem Pedir Senha</span>
+            <span>100% Grátis · Free Online Downloader · No Watermark · Sem Senha</span>
           </div>
 
           {/* Specific, punchy headline */}
@@ -54,12 +74,15 @@ export default function HomePage() {
 
           {/* Benefit-first subtitle written for lazy people */}
           <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
-            Cole o link do Instagram ou Facebook. Receba o vídeo limpo em 1080p Full HD com áudio sincronizado em menos de 2 segundos.
+            Cole o link do Instagram ou Facebook. Save high-resolution 1080p Full HD video with clean stereo audio in under 2 seconds.
           </p>
 
           {/* Main Downloader Console */}
           <div className="w-full max-w-5xl mx-auto pt-2">
-            <Downloader className="w-full max-w-5xl mx-auto" />
+            <Downloader
+              className="w-full max-w-5xl mx-auto"
+              placeholderText="Cole o link do Reel / Paste Instagram or Facebook Reel URL..."
+            />
           </div>
 
           {/* 3 Quick Proof Points right next to the console */}

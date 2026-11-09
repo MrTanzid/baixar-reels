@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Footer() {
   const currentYear = 2026;
@@ -16,9 +15,8 @@ export function Footer() {
             <p className="text-zinc-500 leading-relaxed text-[11px] pt-1">
               Downloader independente de Reels públicos do Instagram e Facebook. Baixe vídeos em MP4 Full HD sem marca d&apos;água e com áudio original.
             </p>
-            <div className="pt-1 flex items-center gap-2">
-              <span className="text-[11px] font-mono text-zinc-500">Idioma:</span>
-              <LanguageSwitcher />
+            <div className="text-[11px] font-mono text-zinc-500">
+              Online Reels Downloader &bull; 1080p Full HD
             </div>
             <div className="pt-1">
               <a
@@ -149,7 +147,7 @@ export function Footer() {
         {/* Popular Search Keywords / Topics Pill Cloud for Internal Relevance */}
         <div className="mt-10 pt-6 border-t border-[#1f1f1f]">
           <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
-            Pesquisas Frequentes
+            Pesquisas Frequentes &bull; Popular Searches
           </div>
           <div className="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
             <Link href="/" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
@@ -161,6 +159,15 @@ export function Footer() {
             <Link href="/facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               baixar reels facebook sem marca d&apos;água
             </Link>
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
+              instagram reel downloader
+            </Link>
+            <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
+              download instagram reels
+            </Link>
+            <Link href="/facebook" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
+              facebook reel downloader
+            </Link>
             <Link href="/como-baixar-reels-do-instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
               como salvar reels no iphone
             </Link>
@@ -168,7 +175,10 @@ export function Footer() {
               como baixar video facebook celular
             </Link>
             <Link href="/instagram" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
-              download reels instagram mp4
+              save instagram reels 1080p
+            </Link>
+            <Link href="/" className="px-2.5 py-1 rounded-md bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/40 hover:text-white transition-colors">
+              reels to mp4 converter
             </Link>
             <a
               href="https://www.ttech.bond"
