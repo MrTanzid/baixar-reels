@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export function Footer() {
   const currentYear = 2026;
@@ -15,8 +16,9 @@ export function Footer() {
             <p className="text-zinc-500 leading-relaxed text-[11px] pt-1">
               Downloader independente de Reels públicos do Instagram e Facebook. Baixe vídeos em MP4 Full HD sem marca d&apos;água e com áudio original.
             </p>
-            <div className="text-[11px] font-mono text-zinc-500">
-              Disponível em <span className="text-lime">Português (Brasil)</span>
+            <div className="pt-1 flex items-center gap-2">
+              <span className="text-[11px] font-mono text-zinc-500">Idioma:</span>
+              <LanguageSwitcher />
             </div>
             <div className="pt-1">
               <a

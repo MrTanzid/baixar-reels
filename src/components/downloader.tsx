@@ -11,12 +11,18 @@ type PlatformType = "instagram" | "facebook" | "unknown";
 interface DownloaderProps {
   initialPlatform?: "instagram" | "facebook" | "all";
   placeholderText?: string;
+  buttonText?: string;
+  pasteText?: string;
   className?: string;
+  lang?: "pt" | "en";
 }
 
 export function Downloader({
   placeholderText = "Cole o link do Instagram Reel ou Facebook Reel...",
+  buttonText = "Baixar Vídeo MP4",
+  pasteText = "Colar",
   className = "w-full max-w-5xl mx-auto",
+  lang = "pt",
 }: DownloaderProps) {
   const inputId = useId();
   const [url, setUrl] = useState("");
@@ -180,7 +186,7 @@ export function Downloader({
                   <button
                     type="button"
                     onClick={handlePaste}
-                    title="Colar link"
+                    title={lang === "en" ? "Paste link" : "Colar link"}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-lime hover:border-lime/40 transition-all shadow-2xs"
                   >
                     {copiedNotification ? (
@@ -188,20 +194,20 @@ export function Downloader({
                     ) : (
                       <Clipboard className="w-3.5 h-3.5 text-zinc-400" />
                     )}
-                    <span className="hidden sm:inline">Colar</span>
+                    <span className="hidden sm:inline">{pasteText}</span>
                     <span className="hidden md:inline kbd ml-0.5">{isMac ? "⌘V" : "Ctrl+V"}</span>
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Primary Action Button - Electric Lime Accent (Clear Verb + Outcome) */}
+            {/* Primary Action Button */}
             <button
               type="submit"
               disabled={state === "validating" || state === "processing"}
               className="h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
             >
-              <span>Baixar Vídeo MP4</span>
+              <span>{buttonText}</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
@@ -213,13 +219,17 @@ export function Downloader({
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_6px_#a7f432]" />
                   <InstagramIcon className="w-3.5 h-3.5 text-lime" />
-                  <span className="font-mono text-[11px] text-lime">instagram.com detectado</span>
+                  <span className="font-mono text-[11px] text-lime">
+                    {lang === "en" ? "instagram.com detected" : "instagram.com detectado"}
+                  </span>
                 </span>
               ) : detectedPlatform === "facebook" ? (
                 <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime shadow-[0_0_6px_#a7f432]" />
                   <FacebookIcon className="w-3.5 h-3.5 text-lime" />
-                  <span className="font-mono text-[11px] text-lime">facebook.com detectado</span>
+                  <span className="font-mono text-[11px] text-lime">
+                    {lang === "en" ? "facebook.com detected" : "facebook.com detectado"}
+                  </span>
                 </span>
               ) : (
                 <span className="text-[11px] font-mono text-zinc-500">

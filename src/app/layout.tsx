@@ -66,6 +66,8 @@ export const metadata: Metadata = {
     canonical: "https://www.baixarreels.bond",
     languages: {
       "pt-BR": "https://www.baixarreels.bond",
+      "pt": "https://www.baixarreels.bond",
+      "en": "https://www.baixarreels.bond/en",
       "x-default": "https://www.baixarreels.bond",
     },
   },
