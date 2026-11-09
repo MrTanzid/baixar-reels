@@ -7,7 +7,18 @@ import { Home, BookOpen, Clipboard } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 export function MobileBottomNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const isEn = pathname.startsWith("/en");
+
+  const homeHref = isEn ? "/en" : "/";
+  const igHref = isEn ? "/en/instagram" : "/instagram";
+  const fbHref = isEn ? "/en/facebook" : "/facebook";
+  const blogHref = isEn ? "/en/blog" : "/blog";
+
+  const isHomeActive = isEn ? pathname === "/en" : pathname === "/";
+  const isIgActive = pathname === igHref;
+  const isFbActive = pathname === fbHref;
+  const isBlogActive = pathname.startsWith(blogHref);
 
   const handleQuickPaste = async () => {
     try {
@@ -43,22 +54,22 @@ export function MobileBottomNav() {
       <div className="flex items-center justify-around max-w-md mx-auto">
         {/* Home */}
         <Link
-          href="/"
+          href={homeHref}
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
-            pathname === "/"
+            isHomeActive
               ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
           <Home className="w-4 h-4" />
-          <span>Início</span>
+          <span>{isEn ? "Home" : "Início"}</span>
         </Link>
 
         {/* Instagram */}
         <Link
-          href="/instagram"
+          href={igHref}
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
-            pathname === "/instagram"
+            isIgActive
               ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
@@ -72,17 +83,17 @@ export function MobileBottomNav() {
           type="button"
           onClick={handleQuickPaste}
           className="flex flex-col items-center justify-center -mt-5 w-11 h-11 rounded-full bg-lime text-black shadow-[0_0_20px_rgba(167,244,50,0.4)] active:scale-95 transition-transform cursor-pointer"
-          aria-label="Colar link de Reel"
-          title="Colar Link Direto"
+          aria-label={isEn ? "Paste Reel link" : "Colar link de Reel"}
+          title={isEn ? "Quick Paste Link" : "Colar Link Direto"}
         >
           <Clipboard className="w-5 h-5 stroke-[2.5]" />
         </button>
 
         {/* Facebook */}
         <Link
-          href="/facebook"
+          href={fbHref}
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
-            pathname === "/facebook"
+            isFbActive
               ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
@@ -93,9 +104,9 @@ export function MobileBottomNav() {
 
         {/* Blog */}
         <Link
-          href="/blog"
+          href={blogHref}
           className={`flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-[10px] font-mono transition-colors ${
-            pathname.startsWith("/blog")
+            isBlogActive
               ? "text-lime font-semibold"
               : "text-zinc-400 hover:text-zinc-200"
           }`}

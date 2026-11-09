@@ -29,6 +29,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -158,7 +159,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-lime selection:text-black pb-16 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-lime selection:text-black pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
         <ReadingProgress />
         <OfflineIndicator />
         <GoogleAnalytics />

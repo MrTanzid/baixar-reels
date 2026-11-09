@@ -55,6 +55,9 @@ export function Downloader({
 
   const handlePaste = async () => {
     try {
+      if (typeof window !== "undefined" && "vibrate" in navigator) {
+        navigator.vibrate(20);
+      }
       if (navigator.clipboard && navigator.clipboard.readText) {
         const text = await navigator.clipboard.readText();
         if (text) {
@@ -164,8 +167,12 @@ export function Downloader({
                   if (state === "error") setErrorMessage(null);
                 }}
                 placeholder={placeholderText}
-                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-500 text-sm focus:border-lime focus:ring-2 focus:ring-lime/20 transition-all outline-none font-mono"
+                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-500 text-base sm:text-sm focus:border-lime focus:ring-2 focus:ring-lime/20 transition-all outline-none font-mono"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
+                enterKeyHint="go"
+                inputMode="url"
                 spellCheck="false"
                 disabled={state === "validating" || state === "processing"}
               />
@@ -187,14 +194,15 @@ export function Downloader({
                     type="button"
                     onClick={handlePaste}
                     title={lang === "en" ? "Paste link" : "Colar link"}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-lime hover:border-lime/40 transition-all shadow-2xs"
+                    aria-label={lang === "en" ? "Paste link from clipboard" : "Colar link copiado"}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141414] border border-[#27272a] text-xs font-mono font-medium text-zinc-300 hover:text-lime hover:border-lime/40 active:scale-95 transition-all shadow-2xs"
                   >
                     {copiedNotification ? (
                       <Check className="w-3.5 h-3.5 text-lime" />
                     ) : (
-                      <Clipboard className="w-3.5 h-3.5 text-zinc-400" />
+                      <Clipboard className="w-3.5 h-3.5 text-lime" />
                     )}
-                    <span className="hidden sm:inline">{pasteText}</span>
+                    <span>{pasteText}</span>
                     <span className="hidden md:inline kbd ml-0.5">{isMac ? "⌘V" : "Ctrl+V"}</span>
                   </button>
                 )}
@@ -205,7 +213,7 @@ export function Downloader({
             <button
               type="submit"
               disabled={state === "validating" || state === "processing"}
-              className="h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
+              className="w-full sm:w-auto h-12 sm:h-13 px-6 sm:px-7 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-sm tracking-tight transition-all flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-black shadow-[0_0_24px_rgba(167,244,50,0.22)] hover:shadow-[0_0_32px_rgba(167,244,50,0.35)] cursor-pointer"
             >
               <span>{buttonText}</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />

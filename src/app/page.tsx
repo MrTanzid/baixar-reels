@@ -51,7 +51,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* 1. HERO SECTION (Above The Fold Sells Immediately · Lazy-Friendly · Punchy) */}
-      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center py-6 sm:py-10 border-b border-[#1f1f1f]">
+      <section className="relative overflow-hidden min-h-[100svh] sm:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center py-6 sm:py-10 border-b border-[#1f1f1f]">
         {/* Subtle dot grid pattern */}
         <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_85%_70%_at_50%_35%,#000_65%,transparent_100%)]" />
         {/* Ambient volt lime glow */}
@@ -86,34 +86,34 @@ export default function HomePage() {
           </div>
 
           {/* 3 Quick Proof Points right next to the console */}
-          <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
-                <Check className="w-4 h-4 stroke-[2.5]" />
+          <div className="w-full max-w-5xl mx-auto pt-2 grid grid-cols-3 gap-2 sm:gap-3 text-center sm:text-left">
+            <div className="p-2 sm:p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
+                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
               </div>
               <div className="text-xs">
-                <div className="text-white font-semibold">Sem marca d&apos;água</div>
-                <div className="text-zinc-400">Vídeo 100% limpo original</div>
+                <div className="text-white font-semibold text-[11px] sm:text-xs">Sem marca d&apos;água</div>
+                <div className="text-zinc-500 sm:text-zinc-400 text-[10px] sm:text-xs hidden sm:block">Vídeo 100% limpo original</div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
-                <Zap className="w-4 h-4" />
+            <div className="p-2 sm:p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
+                <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="text-xs">
-                <div className="text-white font-semibold">Áudio integrado</div>
-                <div className="text-zinc-400">Trilha sonora estéreo sincronizada</div>
+                <div className="text-white font-semibold text-[11px] sm:text-xs">Áudio estéreo</div>
+                <div className="text-zinc-500 sm:text-zinc-400 text-[10px] sm:text-xs hidden sm:block">Trilha sonora sincronizada</div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4" />
+            <div className="p-2 sm:p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="text-xs">
-                <div className="text-white font-semibold">Sem cadastro</div>
-                <div className="text-zinc-400">Não pede e-mail nem login</div>
+                <div className="text-white font-semibold text-[11px] sm:text-xs">100% Grátis</div>
+                <div className="text-zinc-500 sm:text-zinc-400 text-[10px] sm:text-xs hidden sm:block">Não pede e-mail nem login</div>
               </div>
             </div>
           </div>

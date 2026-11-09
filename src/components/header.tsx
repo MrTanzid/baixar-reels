@@ -63,7 +63,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-[#141414] border border-transparent hover:border-[#27272a] transition-colors"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-[#141414] border border-transparent hover:border-[#27272a] transition-colors cursor-pointer"
               aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isOpen}
             >

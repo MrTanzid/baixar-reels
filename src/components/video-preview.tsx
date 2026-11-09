@@ -66,7 +66,7 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
       <div className="p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row gap-4 items-start">
           {/* Thumbnail Module */}
-          <div className="relative w-full sm:w-36 aspect-[9/16] sm:aspect-square rounded-xl bg-black border border-[#27272a] overflow-hidden shrink-0 flex items-center justify-center">
+          <div className="relative w-full sm:w-36 aspect-video sm:aspect-square max-h-52 sm:max-h-none rounded-xl bg-black border border-[#27272a] overflow-hidden shrink-0 flex items-center justify-center">
             {video.thumbnail ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -95,7 +95,7 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
           {/* Details & Download Action */}
           <div className="flex-1 flex flex-col justify-between w-full h-full min-h-[140px]">
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-zinc-100 line-clamp-2 leading-snug">
+              <h3 className="text-sm sm:text-base font-semibold text-zinc-100 line-clamp-2 leading-snug">
                 {video.title || (isEn ? "Verified Public Reel" : "Reel público verificado")}
               </h3>
 
@@ -118,8 +118,8 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="pt-4 mt-2 border-t border-[#1f1f1f] flex flex-wrap items-center gap-2">
+            {/* Action Buttons: Full Width Touch Targets on Mobile */}
+            <div className="pt-4 mt-2 border-t border-[#1f1f1f] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
               {video.options && video.options.length > 1 ? (
                 video.options.map((opt, i) => (
                   <button
@@ -127,13 +127,13 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
                     type="button"
                     onClick={() => handleDownload(opt.url, "mp4")}
                     disabled={downloading}
-                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 cursor-pointer ${
+                    className={`w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm transition-all disabled:opacity-75 focus-visible:ring-2 cursor-pointer ${
                       i === 0
                         ? "bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)]"
                         : "border border-[#27272a] bg-[#141414] hover:bg-[#1a1a1a] hover:border-lime/40 text-zinc-200"
                     }`}
                   >
-                    <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <Download className="w-4 h-4 stroke-[2.5]" />
                     {downloading && downloadType === "video"
                       ? isEn
                         ? "Starting..."
@@ -148,9 +148,9 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
                   type="button"
                   onClick={() => handleDownload(undefined, "mp4")}
                   disabled={downloading}
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
+                  className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-sm transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <Download className="w-4 h-4 stroke-[2.5]" />
                   {downloading && downloadType === "video"
                     ? isEn
                       ? "Starting..."
@@ -166,10 +166,10 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
                 type="button"
                 onClick={() => handleDownload(undefined, "mp3")}
                 disabled={downloading}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-lime/30 bg-[#121c08] hover:bg-[#1a2c0c] hover:border-lime/60 text-lime font-bold text-xs transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
+                className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-lime/30 bg-[#121c08] hover:bg-[#1a2c0c] hover:border-lime/60 text-lime font-bold text-sm transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
                 title={isEn ? "Extract and download audio in MP3" : "Extrair e baixar áudio em MP3"}
               >
-                <Music className="w-3.5 h-3.5 text-lime" />
+                <Music className="w-4 h-4 text-lime" />
                 {downloading && downloadType === "audio"
                   ? isEn
                     ? "Extracting..."
@@ -182,9 +182,9 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
               <button
                 type="button"
                 onClick={onReset}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#27272a] bg-[#141414] text-zinc-300 font-medium text-xs hover:bg-[#1a1a1a] hover:text-white transition-colors"
+                className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#27272a] bg-[#141414] text-zinc-300 font-medium text-xs hover:bg-[#1a1a1a] hover:text-white transition-colors cursor-pointer"
               >
-                <RefreshCw className="w-3 h-3 text-zinc-400" />
+                <RefreshCw className="w-3.5 h-3.5 text-zinc-400" />
                 {isEn ? "New link" : "Outro link"}
               </button>
             </div>
