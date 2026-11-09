@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Megaphone } from "lucide-react";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade | BaixarReels",
@@ -12,11 +13,18 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacidadePage() {
+  const breadcrumbItems = [
+    { name: "Início", url: "https://www.baixarreels.bond" },
+    { name: "Política de Privacidade", url: "https://www.baixarreels.bond/privacidade" },
+  ];
+
   return (
     <div className="py-12 bg-black min-h-screen">
+      <BreadcrumbStructuredData items={breadcrumbItems} />
+
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
           <Link href="/" className="hover:text-[#a7f432] transition-colors">
             Início
           </Link>
@@ -93,6 +101,55 @@ export default function PrivacidadePage() {
               </Link>
               .
             </p>
+          </section>
+
+          {/* Section 5: Mandatory Google AdSense & Third-Party Advertising Policy */}
+          <section className="space-y-3 pt-4 border-t border-[#1f1f1f]">
+            <h2 className="text-base font-bold font-mono text-white flex items-center gap-2">
+              <Megaphone className="w-4 h-4 text-[#a7f432]" />
+              <span>5. Publicidade, Parceiros Terceiros e Cookies do Google</span>
+            </h2>
+            <div className="space-y-2 text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              <p>
+                Para manter nossos servidores ativos e o serviço 100% gratuito ao público, veiculamos anúncios fornecidos por redes parceiras terceirizadas, incluindo o <strong className="text-white">Google AdSense</strong>.
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs text-zinc-400">
+                <li>
+                  Fornecedores terceiros, incluindo o Google, utilizam cookies para veicular anúncios com base em visitas anteriores dos usuários a este ou a outros sites na internet.
+                </li>
+                <li>
+                  O uso de cookies de publicidade pelo Google permite que ele e seus parceiros veiculem anúncios para os usuários com base nas visitas a seus sites e/ou a outros sites na Internet.
+                </li>
+                <li>
+                  Os usuários podem desativar a publicidade personalizada acessando as{" "}
+                  <a
+                    href="https://myadcenter.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#a7f432] underline font-medium"
+                  >
+                    Configurações de Anúncios do Google (Minha Central de Anúncios)
+                  </a>
+                  . Alternativamente, você pode desativar o uso de cookies de terceiros para publicidade personalizada acessando{" "}
+                  <a
+                    href="http://www.aboutads.info/choices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#a7f432] underline font-medium"
+                  >
+                    www.aboutads.info
+                  </a>
+                  .
+                </li>
+              </ul>
+              <p className="pt-1">
+                Para detalhes adicionais sobre as categorias de cookies utilizadas, consulte nossa{" "}
+                <Link href="/politica-de-cookies" className="text-[#a7f432] underline font-medium">
+                  Política de Cookies
+                </Link>
+                .
+              </p>
+            </div>
           </section>
         </div>
       </div>

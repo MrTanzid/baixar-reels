@@ -102,6 +102,16 @@ export default function PoliticaCookiesPage() {
                   Utilizamos serviços de medição de audiência (como o Google Analytics com anonimização ativa) para compreender quais páginas são mais acessadas, quais erros técnicos ocorrem e como aprimorar a velocidade do serviço. Esses dados são agregados e puramente estatísticos.
                 </p>
               </div>
+
+              <div className="p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f]">
+                <h3 className="text-xs font-mono font-bold text-white mb-1">C. Cookies de Publicidade e Redes Parceiras (Google AdSense)</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed mb-2">
+                  Para custear a infraestrutura de servidores e manter o serviço 100% gratuito e ilimitado para todos os usuários, veiculamos anúncios via redes parceiras certificadas, como o Google AdSense.
+                </p>
+                <p className="text-xs text-zinc-400 leading-relaxed">
+                  O Google e seus parceiros utilizam cookies para exibir anúncios com base em visitas anteriores a este e outros sites. Você pode desativar anúncios personalizados visitando as <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] underline">Configurações de Anúncios do Google</a> ou no portal <a href="http://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#a7f432] underline">AboutAds Choices</a>.
+                </p>
+              </div>
             </div>
           </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WebAppStructuredData } from "@/components/structured-data";
@@ -8,6 +9,7 @@ import { ReadingProgress } from "@/components/reading-progress";
 import { BackToTop } from "@/components/back-to-top";
 import { MobileBottomNav } from "@/components/mobile-nav";
 import { OfflineIndicator } from "@/components/offline-indicator";
+import { CookieConsent } from "@/components/cookie-consent";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -108,10 +110,15 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "google-site-verification-pending",
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
     yandex: "yandex-verification",
     other: {
       "msvalidate.01": "bing-verification",
+      ...(process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID
+        ? { "google-adsense-account": process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID }
+        : {}),
     },
   },
 };
@@ -121,8 +128,20 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+
   return (
     <html lang="pt-BR" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }}>
+      <head>
+        {adsenseId && (
+          <Script
+            id="google-adsense"
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
+          />
+        )}
+      </head>
       <body className="min-h-screen flex flex-col bg-black text-foreground antialiased selection:bg-[#a7f432] selection:text-black pb-16 md:pb-0">
         <ReadingProgress />
         <OfflineIndicator />
@@ -133,6 +152,7 @@ export default function RootLayout({
         <Footer />
         <BackToTop />
         <MobileBottomNav />
+        <CookieConsent />
       </body>
     </html>
   );
