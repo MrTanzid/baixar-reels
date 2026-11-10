@@ -21,9 +21,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "como-organizar-e-arquivar-reels-baixados",
     title: "Como Organizar e Arquivar Seus Reels Baixados para Facilitar o Uso",
-    metaTitle: "Como Organizar e Arquivar Reels Baixados: Guia Prático 2026",
+    metaTitle: "Como Organizar e Arquivar Seus Reels Baixados: Guia",
     metaDescription:
-      "Aprenda como organizar e arquivar seus Reels baixados no celular e PC. Estruture pastas na nuvem, use nomes com padrão ISO 8601 e monte seu Swipe File no Notion.",
+      "Aprenda como organizar e arquivar seus Reels baixados no celular e PC. Crie pastas na nuvem, use o padrão ISO 8601 e monte seu Swipe File no Notion.",
     description:
       "Manual completo de organização e arquivamento de vídeos curtos. Descubra a fórmula ISO 8601 de nomenclatura, taxonomia por gatilhos criativos, gestão no Notion e backup 3-2-1.",
     publishedAt: "2026-11-10",
