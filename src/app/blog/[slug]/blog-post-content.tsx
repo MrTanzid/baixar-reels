@@ -1030,8 +1030,7 @@ function OrganizeReelsPost() {
           </div>
           <InteractiveTable
             columns={namingColumns}
-            data={namingRows}
-            searchable={false}
+            rows={namingRows}
           />
         </div>
 
@@ -1135,8 +1134,7 @@ function OrganizeReelsPost() {
           </div>
           <InteractiveTable
             columns={notionColumns}
-            data={notionRows}
-            searchable={false}
+            rows={notionRows}
           />
         </div>
         <p>
