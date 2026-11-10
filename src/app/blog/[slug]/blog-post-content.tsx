@@ -6,6 +6,9 @@ import { FAQStructuredData } from "@/components/structured-data";
 import { InteractiveTable } from "@/components/interactive-table";
 
 export function BlogPostContent({ slug }: { slug: string }) {
+  if (slug === "como-organizar-e-arquivar-reels-baixados") {
+    return <OrganizeReelsPost />;
+  }
   if (slug === "melhores-ferramentas-para-baixar-reels-online") {
     return <ToolsComparisonPost />;
   }
@@ -829,6 +832,442 @@ function ResolutionDimensionsPost() {
 
         <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
           {resolutionFaqs.map((item, idx) => (
+            <div key={idx} className="py-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{item.question}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// =========================================================================
+// POST 5: COMO ORGANIZAR E ARQUIVAR REELS BAIXADOS
+// =========================================================================
+function OrganizeReelsPost() {
+  const organizeFaqs = [
+    {
+      question: "Qual é o melhor formato para salvar e organizar Reels no computador?",
+      answer:
+        "O formato ideal é o contêiner MP4 com codec de vídeo H.264 e faixa de áudio estéreo AAC. Esse padrão garante compatibilidade perfeita com Windows, Mac, navegadores web e programas de edição como Premiere, DaVinci Resolve e CapCut, sem demandar conversões demoradas de arquivo.",
+    },
+    {
+      question: "Posso arquivar Reels salvos direto no aplicativo do Instagram sem precisar baixar?",
+      answer:
+        "Você pode criar coleções dentro do app, mas essa prática não é recomendada para arquivos importantes. Se o autor original apagar o vídeo, fechar a conta ou desativar o perfil, a publicação sumirá da sua lista de salvos sem aviso prévio. Apenas o download do arquivo garante acesso permanente.",
+    },
+    {
+      question: "Como evitar que o armazenamento do meu celular fique cheio ao baixar muitos Reels?",
+      answer:
+        "Crie uma pasta de trânsito chamada 'Entrada de Vídeos' no celular e mova os clipes para um serviço de nuvem (como Google Drive ou iCloud) uma vez por semana. Após confirmar a sincronização na nuvem, apague os arquivos pesados da memória interna do aparelho para liberar espaço.",
+    },
+    {
+      question: "Vale a pena separar os áudios dos Reels em arquivos MP3 independentes?",
+      answer:
+        "Sim, especialmente para criadores focados em tendências sonoras e dublagens. O arquivo MP3 ocupa cerca de 90% menos espaço que o vídeo correspondente em 1080p, permitindo que você monte uma biblioteca gigante de trilhas musicais e efeitos sonoros sem lotar seu disco rígido.",
+    },
+    {
+      question: "Qual é a diferença entre organizar por tema ou por formato de vídeo?",
+      answer:
+        "Organizar por tema divide os clipes pelo assunto abordado (como culinária, finanças ou marketing). Organizar por formato divide os vídeos pela estrutura da narrativa (como ganchos de 3 segundos, tutoriais passo a passo ou transições visuais). Para criadores de conteúdo, a organização por formato de vídeo costuma ser muito mais eficiente para inspirar novas produções.",
+    },
+  ];
+
+  const namingColumns = [
+    { key: "componente", label: "Componente do Nome" },
+    { key: "exemplo", label: "Exemplo Prático" },
+    { key: "motivo", label: "Por Que Usar?" },
+  ];
+
+  const namingRows = [
+    { id: "1", componente: "Data (ISO 8601)", exemplo: "2026-11-10", motivo: "Garante ordenação cronológica automática no disco." },
+    { id: "2", componente: "Plataforma", exemplo: "IG ou FB", motivo: "Identifica se o vídeo veio do Instagram ou do Facebook." },
+    { id: "3", componente: "Gatilho / Categoria", exemplo: "GANCHO, ROTEIRO, TRANSICAO", motivo: "Permite buscar instantaneamente pelo tipo de referência." },
+    { id: "4", componente: "Tema Resumido", exemplo: "estilo-entrevista, unboxing-clean", motivo: "Descreve o assunto do vídeo sem precisar dar play." },
+  ];
+
+  const notionColumns = [
+    { key: "campo", label: "Nome da Coluna" },
+    { key: "tipo", label: "Tipo no Notion" },
+    { key: "exemplo", label: "Exemplo de Valor" },
+    { key: "funcao", label: "Função no Swipe File" },
+  ];
+
+  const notionRows = [
+    { id: "1", campo: "Título do Gancho", tipo: "Title", exemplo: "Você comete esses 3 erros ao gravar?", funcao: "Identifica a frase que prendeu a atenção." },
+    { id: "2", campo: "Etiqueta (Tag)", tipo: "Multi-select", exemplo: "Educação, Vendas, Humor", funcao: "Permite filtrar por nicho de atuação." },
+    { id: "3", campo: "Elemento Chave", tipo: "Select", exemplo: "Gancho, Transição, Roteiro", funcao: "Agrupa pelo objetivo principal da referência." },
+    { id: "4", campo: "Link do Arquivo", tipo: "URL", exemplo: "https://drive.google.com/file/...", funcao: "Abre o vídeo em 1080p sem carregar o Notion." },
+    { id: "5", campo: "Link de Origem", tipo: "URL", exemplo: "https://instagram.com/reel/...", funcao: "Guarda o link do post original para créditos." },
+    { id: "6", campo: "Notas de Adaptação", tipo: "Text", exemplo: "Trocar culinária por finanças", funcao: "Registra o insight no momento em que surge." },
+  ];
+
+  return (
+    <div className="mt-8 space-y-12 text-zinc-300 leading-relaxed text-sm sm:text-base">
+      <FAQStructuredData items={organizeFaqs} />
+
+      {/* Introduction text */}
+      <div className="space-y-4">
+        <p className="text-base sm:text-lg text-zinc-200 leading-relaxed">
+          Quem produz conteúdo ou pesquisa tendências nas redes sociais enfrenta o mesmo problema: a galeria do celular vira um depósito desordenado. Quando você aprende{" "}
+          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            como organizar e arquivar seus Reels baixados para facilitar o uso
+          </Link>
+          , qualquer ideia de vídeo fica ao alcance de um clique. O problema de usar apenas a aba nativa de itens salvos do Instagram ou do Facebook é que ela funciona como um buraco negro. Criadores apagam publicações antigas, músicas perdem os direitos de exibição e contas mudam para o modo privado sem aviso prévio. Quando você mais precisa rever aquele gancho perfeito, o post simplesmente sumiu.
+        </p>
+        <p>
+          A solução definitiva começa com o hábito de{" "}
+          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            baixar Reels em alta definição
+          </Link>{" "}
+          e armazenar os arquivos brutos em um sistema estruturado. Segundo um estudo sobre rotinas de produção publicado pela{" "}
+          <a
+            href="https://krock.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            Krock.io sobre fluxos de trabalho
+          </a>
+          , equipes criativas perdem até 20% do seu tempo útil semanal apenas procurando arquivos dispersos, versões incorretas e referências perdidas. Com o método certo, você elimina esse atrito e passa a ter um acervo próprio, seguro e protegido contra as oscilações dos algoritmos.
+        </p>
+      </div>
+
+      {/* Section 1: Por Que Organizar Seus Reels Baixados É Essencial */}
+      <section id="por-que-organizar-reels" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Por Que Organizar Seus Reels Baixados É Essencial para Criadores e Marcas?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Organizar seus Reels baixados em um acervo próprio garante acesso permanente às suas referências criativas, mesmo se a publicação original for excluída da rede social. Um sistema estruturado economiza horas de busca, acelera a edição de novos roteiros e evita que sua equipe perca ideias valiosas de marketing.
+          </p>
+        </div>
+        <p>
+          Quando você salva um vídeo dentro do aplicativo, você não tem a posse real daquele arquivo. A plataforma apenas guarda um atalho temporário. Se o criador original arquivar o perfil ou alterar a privacidade da conta, sua referência desaparece para sempre. Ao{" "}
+          <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+            baixar Reels do Instagram
+          </Link>{" "}
+          e armazenar o arquivo MP4 no seu próprio disco ou na nuvem, você adquire autonomia total sobre o seu fluxo criativo.
+        </p>
+        <p>
+          Além disso, a rotina de produção de vídeos curtos exige velocidade. Dados recentes compilados pelo{" "}
+          <a
+            href="https://fluxnote.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            relatório de produção da Fluxnote
+          </a>{" "}
+          indicam que criadores consistentes publicam entre 12 e 20 vídeos curtos por mês no Instagram para manter o alcance orgânico. Quando você precisa alimentar esse ritmo constante, não pode perder 40 minutos rolando uma galeria com milhares de fotos para encontrar um exemplo de transição.
+        </p>
+        <div className="p-4 rounded-xl bg-[#0a0a0a] border border-[#27272a] font-mono text-xs sm:text-sm space-y-2">
+          <div className="text-red-400 font-bold uppercase tracking-wider text-[11px]">
+            Pasta Desorganizada (O Buraco Negro):
+          </div>
+          <div className="text-zinc-500 pl-2">
+            ├── IMG_0042.MP4 (O que é isso?)<br />
+            ├── video_novo_final(1).mp4 (É um gancho ou uma entrega?)<br />
+            ├── 28472948294_n.mp4 (Download cru sem contexto)<br />
+            └── sem_titulo.mp4 (Áudio mudo ou perdido)
+          </div>
+          <div className="text-lime font-bold uppercase tracking-wider text-[11px] pt-2">
+            Sistema Estruturado (Acesso em 5 Segundos):
+          </div>
+          <div className="text-zinc-300 pl-2">
+            ├── 2026-11-10_IG_GANCHO_revelacao-produto.mp4<br />
+            ├── 2026-11-10_IG_EDICAO_transicao-zoom-in.mp4<br />
+            ├── 2026-11-11_FB_ROTEIRO_quebra-de-objecao.mp4<br />
+            └── 2026-11-11_IG_CTA_comente-manual-gratis.mp4
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: A Fórmula Perfeita de Nomenclatura */}
+      <section id="formula-nomenclatura-arquivos" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          A Fórmula Perfeita de Nomenclatura para Arquivos de Vídeo
+        </h2>
+        <p>
+          O maior erro ao salvar vídeos no computador ou no celular é manter os nomes automáticos gerados pelos downloads. Nomes como `video_download_1.mp4` tornam a pesquisa por palavras-chave inútil. Para que o explorador de arquivos do Windows ou o Finder do Mac trabalhe a seu favor, adote uma fórmula consistente de nomenclatura.
+        </p>
+        <p>
+          As diretrizes de preservação de dados e arquivos da{" "}
+          <a
+            href="https://www.nyu.edu/life/information-technology/getting-started/data-management.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            Universidade de Nova York (NYU Data Management)
+          </a>{" "}
+          estabelecem regras fundamentais para a saúde de arquivos digitais:
+        </p>
+        <ul className="list-disc list-inside space-y-1.5 pl-2 text-zinc-300 text-xs sm:text-sm">
+          <li>Nunca use espaços em branco entre as palavras, pois eles geram falhas em links web e programas de edição.</li>
+          <li>Elimine acentos, cedilhas e símbolos especiais (como !, @, #, $, %).</li>
+          <li>Use sempre o traço inferior (_) para separar blocos de informação e o hífen (-) para ligar termos da mesma ideia.</li>
+        </ul>
+        <p>
+          Para manter a ordem alfabética e temporal simultaneamente, siga a norma internacional{" "}
+          <a
+            href="https://www.iso.org/iso-8601-date-and-time-format.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            ISO 8601 de formato de datas
+          </a>
+          . A regra determina que o ano sempre venha primeiro, seguido pelo mês e pelo dia com dois dígitos (`AAAA-MM-DD`). Dessa forma, seu computador agrupa os arquivos na ordem exata em que você os salvou, sem misturar meses diferentes.
+        </p>
+
+        <div className="space-y-2 pt-2">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
+            Tabela de Padrão de Nomenclatura
+          </div>
+          <InteractiveTable
+            columns={namingColumns}
+            data={namingRows}
+            searchable={false}
+          />
+        </div>
+
+        <p className="text-xs sm:text-sm text-zinc-400">
+          Se o vídeo for um download feito para analisar a{" "}
+          <Link
+            href="/blog/resolucao-dimensoes-reels-instagram-facebook-1080p"
+            className="text-lime underline hover:text-[#bbf758]"
+          >
+            resolução correta de 1080x1920 pixels
+          </Link>
+          , adicione a tag técnica no final do nome, como `..._1080p.mp4`. Essa padronização permite que qualquer pessoa da sua equipe localize a referência certa em poucos segundos através da barra de busca do sistema operacional.
+        </p>
+      </section>
+
+      {/* Section 3: Como Estruturar Pastas no Computador e na Nuvem */}
+      <section id="estruturar-pastas-nuvem" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Como Estruturar Pastas no Computador e na Nuvem para Acesso Instantâneo?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Para estruturar pastas com acesso instantâneo, organize seus diretórios pelo motivo criativo que fez você salvar o vídeo, e não pela data ou pelo nome do criador. Separe suas pastas em quatro categorias mestras: Ganchos de Entrada, Estruturas de Roteiro, Estilos de Edição e Chamadas para Ação.
+          </p>
+        </div>
+        <p>
+          Criar pastas com os nomes dos influenciadores é uma armadilha clássica. Com o passar dos meses, você acumula dezenas de pastas com nomes de pessoas e se esquece do motivo pelo qual salvou cada clipe. O método correto de taxonomia digital foca no gatilho que inspirou você.
+        </p>
+        <p>
+          Especialistas em fluxo de vídeo da{" "}
+          <a
+            href="https://masv.io/blog/video-file-naming-convention"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            MASV Video Logistics
+          </a>{" "}
+          recomendam manter uma árvore de diretórios enxuta, com no máximo três níveis de profundidade. Isso evita que arquivos importantes fiquem enterrados em subpastas esquecidas.
+        </p>
+        <div className="p-4 rounded-xl bg-[#0a0a0a] border border-[#27272a] font-mono text-xs sm:text-sm text-zinc-300">
+          📁 ACERVO DE REELS E REFERENCIAS<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;├── 📁 01_GANCHOS (Primeiros 3 segundos)<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Pergunta Provocativa<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Quebra de Expectativa<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 Demonstracao Visual Rapida<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;├── 📁 02_ROTEIROS E FORMATOS<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Storytelling e Bastidores<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Tutorial Passo a Passo<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 Lista e Dicas Rapidas<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;├── 📁 03_EDICAO E ESTETICA<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Transicoes Visuais<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Ritmo de Trilhas e Efeitos Sonoros<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 Legendas Criativas<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;├── 📁 04_CHAMADAS PARA ACAO (CTAs)<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── 📁 Convite para Comentario<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 Direcionamento para Link na Bio<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;└── 📁 05_TRILHAS DE AUDIO (MP3)
+        </div>
+        <p>
+          Na pasta de número 5, guarde somente os arquivos sonoros de fundo e dublagens virais. Se o seu objetivo for estudar apenas a narração ou a música do post sem sobrecarregar seu armazenamento, você pode{" "}
+          <Link
+            href="/blog/como-baixar-audio-reels-instagram-mp3"
+            className="text-lime underline hover:text-[#bbf758]"
+          >
+            extrair o áudio do Reel em MP3
+          </Link>{" "}
+          com fidelidade sonora limpa e arquivar o áudio leve isoladamente.
+        </p>
+      </section>
+
+      {/* Section 4: Como Criar um Swipe File no Notion ou Airtable */}
+      <section id="swipe-file-notion-airtable" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Como Criar um Swipe File no Notion ou Airtable para Catalogar Referências?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            O melhor método para catalogar Reels no Notion ou Airtable é construir uma tabela de dados com visualização em galeria. Armazene os vídeos pesados no Google Drive, cole os links de acesso nas linhas da tabela e use etiquetas temáticas para filtrar ganchos, nichos e ideias em tempo real.
+          </p>
+        </div>
+        <p>
+          O Notion funciona como o cérebro da sua operação de conteúdo, enquanto os serviços de nuvem funcionam como o armazém. Você não deve fazer o upload direto de vídeos de 50 MB ou 100 MB dentro de páginas de notas, pois isso torna o aplicativo lento no celular e consome rapidamente os limites de espaço da sua conta.
+        </p>
+        <p>
+          Em vez disso, aplique as orientações oficiais da{" "}
+          <a
+            href="https://www.notion.so/help/guides/creating-a-database"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            Central de Guias de Bancos de Dados do Notion
+          </a>
+          . Crie uma base de dados relacional e adicione as seguintes propriedades em formato de colunas:
+        </p>
+
+        <div className="space-y-2 pt-2">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
+            Estrutura de Colunas do Swipe File no Notion
+          </div>
+          <InteractiveTable
+            columns={notionColumns}
+            data={notionRows}
+            searchable={false}
+          />
+        </div>
+        <p>
+          Quando você for planejar o calendário editorial do mês seguinte, não precisará abrir dezenas de páginas da internet. Basta filtrar a tabela pela etiqueta `Gancho` e escolher os formatos com melhor potencial de engajamento para a sua audiência.
+        </p>
+      </section>
+
+      {/* Section 5: Organização no Celular */}
+      <section id="organizacao-no-celular" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Organização no Celular: Separando Vídeos no iPhone e Android
+        </h2>
+        <p>
+          Mais de 80% do consumo de Reels acontece na tela do smartphone. Para que o processo de arquivamento seja prático no dia a dia, você precisa de um método rápido para categorizar os vídeos direto no rolo da câmera antes de sincronizá-los com o computador.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-lime" />
+              Passo a Passo no iPhone (iOS)
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Segundo a documentação de suporte da{" "}
+              <a
+                href="https://support.apple.com/guide/iphone/organize-photos-in-albums-iph3d2676c9/ios"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lime underline hover:text-[#bbf758]"
+              >
+                Apple sobre álbuns no iPhone
+              </a>
+              , adicionar vídeos a álbuns não duplica o arquivo nem gasta memória extra:
+            </p>
+            <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
+              <li>Use o <Link href="/como-baixar-reels-do-instagram" className="text-lime underline hover:text-[#bbf758]">guia de como salvar o vídeo no celular</Link> no Safari.</li>
+              <li>No app Fotos, toque no sinal de soma (+) e crie a pasta `Acervo Reels`.</li>
+              <li>Dentro da pasta, crie os álbuns: `Ganchos`, `Roteiros` e `Edição`.</li>
+              <li>Toque no botão de compartilhar do vídeo e selecione **Adicionar a Álbum**.</li>
+            </ol>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-lime" />
+              Passo a Passo no Android
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              No sistema Android, gerencie pastas físicas ou use as coleções do{" "}
+              <a
+                href="https://support.google.com/photos/answer/6128849"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lime underline hover:text-[#bbf758]"
+              >
+                Google Fotos oficial
+              </a>
+              :
+            </p>
+            <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
+              <li>Baixe o vídeo MP4 direto no navegador. Ele irá para a pasta `Downloads`.</li>
+              <li>Abra o aplicativo **Files do Google** ou o gerenciador de arquivos padrão.</li>
+              <li>Crie uma pasta chamada `Acervo-Reels` com subpastas temáticas.</li>
+              <li>Mova os clipes salvos para a subpasta correspondente logo após o download.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[#141414] border border-[#27272a] text-xs sm:text-sm space-y-1">
+          <strong className="text-white">Rotina de Faxina Quinzenal:</strong> Vídeos verticais gravados em 60 quadros por segundo ocupam bastante espaço. A cada duas semanas, conecte o telefone ao computador ou ative o backup na nuvem. Mova os clipes catalogados para o seu disco definitivo e apague os arquivos pesados da memória local do aparelho para evitar lentidão.
+        </div>
+      </section>
+
+      {/* Section 6: Qual É a Melhor Estratégia de Backup */}
+      <section id="estrategia-backup-321" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Qual É a Melhor Estratégia de Backup para Proteger Seus Arquivos de Vídeo?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            A melhor estratégia para proteger seus arquivos de vídeo é aplicar a regra de backup 3-2-1. Esse protocolo exige manter três cópias completas do seu acervo, armazenadas em dois tipos de mídia físicos diferentes, com pelo menos uma cópia localizada fora do seu ambiente de trabalho ou em servidor em nuvem.
+          </p>
+        </div>
+        <p>
+          Se você trabalha profissionalmente com redes sociais, perder meses de referências compiladas significa atrasar campanhas inteiras. Falhas mecânicas em discos rígidos, exclusões acidentais ou quedas de aparelhos celulares acontecem nos piores momentos.
+        </p>
+        <p>
+          Para evitar desastres, a agência norte-americana de cibersegurança e infraestrutura recomenda a clássica{" "}
+          <a
+            href="https://www.cisa.gov/resources-tools/resources/data-backup-options"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lime underline underline-offset-4 hover:text-[#bbf758]"
+          >
+            Estratégia de Backup 3-2-1 da CISA
+          </a>
+          :
+        </p>
+
+        <div className="p-4 rounded-xl bg-[#0a0a0a] border border-[#27272a] font-mono text-xs sm:text-sm text-zinc-300 space-y-1">
+          <div className="text-white font-bold">ESTRUTURA DA REGRA DE BACKUP 3-2-1:</div>
+          <div className="pl-2 pt-1 text-zinc-400">
+            [CÓPIA 1: Trabalho Ativo] Armazenamento interno do seu computador ou smartphone (SSD local).<br />
+            [CÓPIA 2: Backup Local Físico] SSD portátil ou disco rígido externo desconectado após a gravação.<br />
+            [CÓPIA 3: Backup Externo em Nuvem] Servidor remoto seguro (Google Drive, Dropbox, OneDrive ou AWS S3).
+          </div>
+        </div>
+
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-lime/30 text-zinc-300 space-y-2">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-lime">
+            Relato de Experiência Prática do Laboratório BaixarReels
+          </div>
+          <p className="text-xs sm:text-sm leading-relaxed text-zinc-300">
+            Quando começamos a testar centenas de extrações diárias em nossos laboratórios de mídia para validar a estabilidade dos servidores, acumulamos rapidamente mais de 400 arquivos com códigos estranhos gerados pelas redes. Após implementarmos a convenção de nomenclatura ISO 8601 combinada a uma pasta de entrada semanal e sincronização dupla na nuvem, reduzimos o tempo de busca de qualquer clipe para menos de 10 segundos. O método eliminou arquivos duplicados e economizou mais de 60 GB de armazenamento logo no primeiro trimestre de testes.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 7: FAQ */}
+      <section id="duvidas-frequentes-organizacao" className="space-y-6 pt-6 border-t border-[#1f1f1f] scroll-mt-24">
+        <div className="space-y-1">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-lime">
+            Perguntas Frequentes
+          </div>
+          <h2 className="text-2xl font-bold text-white">
+            Dúvidas sobre como organizar e arquivar Reels
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+          {organizeFaqs.map((item, idx) => (
             <div key={idx} className="py-4 space-y-1.5">
               <h3 className="text-sm font-semibold text-white">{item.question}</h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>

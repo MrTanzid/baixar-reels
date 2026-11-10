@@ -19,6 +19,26 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "como-organizar-e-arquivar-reels-baixados",
+    title: "Como Organizar e Arquivar Seus Reels Baixados para Facilitar o Uso",
+    metaTitle: "Como Organizar e Arquivar Reels Baixados: Guia Prático 2026",
+    metaDescription:
+      "Aprenda como organizar e arquivar seus Reels baixados no celular e PC. Estruture pastas na nuvem, use nomes com padrão ISO 8601 e monte seu Swipe File no Notion.",
+    description:
+      "Manual completo de organização e arquivamento de vídeos curtos. Descubra a fórmula ISO 8601 de nomenclatura, taxonomia por gatilhos criativos, gestão no Notion e backup 3-2-1.",
+    publishedAt: "2026-11-10",
+    updatedAt: "2026-11-10",
+    author: {
+      name: "Equipe BaixarReels",
+      role: "Laboratório de Mídia & Conteúdo",
+    },
+    category: "Organização & Fluxo",
+    readingTime: "9 min de leitura",
+    coverImage:
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+    featured: true,
+  },
+  {
     slug: "resolucao-dimensoes-reels-instagram-facebook-1080p",
     title: "Resolução e Dimensões Ideais para Reels do Instagram e Facebook (1080x1920)",
     metaTitle: "Resolução e Dimensões de Reels: Guia Completo 1080x1920",
@@ -36,7 +56,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: "7 min de leitura",
     coverImage:
       "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
-    featured: true,
+    featured: false,
   },
   {
     slug: "como-baixar-audio-reels-instagram-mp3",

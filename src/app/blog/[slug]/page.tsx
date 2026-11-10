@@ -59,6 +59,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 const postTocs: Record<string, TOCItem[]> = {
+  "como-organizar-e-arquivar-reels-baixados": [
+    { id: "por-que-organizar-reels", title: "Por Que Organizar Seus Reels Baixados É Essencial" },
+    { id: "formula-nomenclatura-arquivos", title: "A Fórmula Perfeita de Nomenclatura para Vídeos" },
+    { id: "estruturar-pastas-nuvem", title: "Como Estruturar Pastas no Computador e na Nuvem" },
+    { id: "swipe-file-notion-airtable", title: "Como Criar um Swipe File no Notion ou Airtable" },
+    { id: "organizacao-no-celular", title: "Organização no Celular: Separando no iPhone e Android" },
+    { id: "estrategia-backup-321", title: "Estratégia de Backup 3-2-1 para Proteger Seus Arquivos" },
+    { id: "duvidas-frequentes-organizacao", title: "Perguntas Frequentes (FAQ)" },
+  ],
   "como-baixar-reels-do-instagram-e-facebook": [
     { id: "como-baixar-reels-instagram", title: "Como Baixar Reels do Instagram no Celular ou PC" },
     { id: "como-baixar-reels-facebook", title: "Como Baixar Reels do Facebook em Alta Definição" },
