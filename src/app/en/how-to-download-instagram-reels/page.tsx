@@ -67,6 +67,7 @@ export default function HowToDownloadInstagramReelsPage() {
         description="A complete guide to downloading Instagram Reels on iPhone, Android, and PC in original high definition with synchronized stereo audio."
         steps={guideSteps}
         totalTime="PT1M"
+        inLanguage="en"
       />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6">

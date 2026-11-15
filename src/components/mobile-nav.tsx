@@ -13,7 +13,7 @@ export function MobileBottomNav() {
   const homeHref = isEn ? "/en" : "/";
   const igHref = isEn ? "/en/instagram" : "/instagram";
   const fbHref = isEn ? "/en/facebook" : "/facebook";
-  const blogHref = isEn ? "/en/blog" : "/blog";
+  const blogHref = "/blog";
 
   const isHomeActive = isEn ? pathname === "/en" : pathname === "/";
   const isIgActive = pathname === igHref;

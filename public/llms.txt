@@ -18,7 +18,10 @@
 4. O usuário clica em "Baixar Vídeo" para salvar o arquivo MP4 diretamente no armazenamento local do dispositivo.
 
 ## Documentação e Páginas Principais
+- [Documentação Completa para LLMs](https://www.baixarreels.bond/llms-full.txt): Base de conhecimento técnica detalhada para modelos de IA.
+- [Catálogo de Recursos de IA](https://www.baixarreels.bond/.well-known/ai-catalog.json): Descoberta estruturada ARD 1.0 para agentes autônomos.
 - [Página Inicial](https://www.baixarreels.bond): Ferramenta universal de download de Reels.
+- [English Downloader](https://www.baixarreels.bond/en): English landing page for international users.
 - [Downloader Instagram](https://www.baixarreels.bond/instagram): Extrator dedicado a publicações do Instagram Reels.
 - [Downloader Facebook](https://www.baixarreels.bond/facebook): Extrator dedicado a Reels e vídeos do Facebook.
 - [Guia Passo a Passo Instagram](https://www.baixarreels.bond/como-baixar-reels-do-instagram): Tutorial ilustrado para salvar Reels no celular e computador.

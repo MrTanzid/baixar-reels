@@ -96,6 +96,37 @@ export default function EnglishInstagramPage() {
         },
       },
       {
+        "@type": "HowTo",
+        "@id": "https://www.baixarreels.bond/en/instagram/#howto",
+        name: "How to Download Instagram Reels in 1080p MP4",
+        description: "Step-by-step instructions to save Instagram Reels with audio and no watermark.",
+        totalTime: "PT1M",
+        inLanguage: "en",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Copy the Reel Link",
+            text: "Open the Instagram app or website, find the Reel, tap the Share icon, and select 'Copy Link'.",
+            url: "https://www.baixarreels.bond/en/instagram",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Paste URL into BaixarReels",
+            text: "Paste the copied URL into the Instagram downloader search bar above and click Download.",
+            url: "https://www.baixarreels.bond/en/instagram",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Save Clean MP4 File",
+            text: "Download the uncompressed 1080p Full HD MP4 file directly to your camera roll or downloads folder.",
+            url: "https://www.baixarreels.bond/en/instagram",
+          },
+        ],
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://www.baixarreels.bond/en/instagram/#faq",
         mainEntity: faqs.map((faq) => ({
@@ -187,7 +218,7 @@ export default function EnglishInstagramPage() {
         </div>
 
         {/* How to Guide Tabs */}
-        <section className="mb-16 p-6 sm:p-8 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-6">
+        <section className="mb-16 p-6 sm:p-8 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-6 heavy-section-deferred">
           <div className="space-y-1">
             <div className="text-xs font-mono text-lime uppercase font-semibold">Step-by-Step Tutorial</div>
             <h2 className="text-xl sm:text-2xl font-bold font-mono text-white">
@@ -225,7 +256,7 @@ export default function EnglishInstagramPage() {
         </section>
 
         {/* FAQs */}
-        <section className="mb-14 space-y-4">
+        <section className="mb-14 space-y-4 heavy-section-deferred">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-lime" />
             <h2 className="text-lg font-bold font-mono text-white">Frequently Asked Questions</h2>

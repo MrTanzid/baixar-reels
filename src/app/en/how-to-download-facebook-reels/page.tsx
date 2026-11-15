@@ -67,6 +67,7 @@ export default function HowToDownloadFacebookReelsPage() {
         description="A complete guide to downloading Facebook Reels on mobile and PC in high definition with original audio."
         steps={guideSteps}
         totalTime="PT1M"
+        inLanguage="en"
       />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6">

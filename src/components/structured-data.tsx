@@ -135,11 +135,13 @@ export function HowToStructuredData({
   title,
   description,
   totalTime = "PT1M",
+  inLanguage = "pt-BR",
   steps,
 }: {
   title: string;
   description: string;
   totalTime?: string;
+  inLanguage?: string;
   steps: { name: string; text: string; url?: string }[];
 }) {
   const schema = {
@@ -148,7 +150,7 @@ export function HowToStructuredData({
     name: title,
     description: description,
     totalTime: totalTime,
-    inLanguage: "pt-BR",
+    inLanguage: inLanguage,
     step: steps.map((step, index) => ({
       "@type": "HowToStep",
       position: index + 1,
@@ -168,12 +170,15 @@ export function HowToStructuredData({
 
 export function FAQStructuredData({
   items,
+  inLanguage = "pt-BR",
 }: {
   items: { question: string; answer: string }[];
+  inLanguage?: string;
 }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: inLanguage,
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
-import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { BreadcrumbStructuredData, HowToStructuredData } from "@/components/structured-data";
 import { FacebookIcon, InstagramIcon } from "@/components/icons";
 import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
 
@@ -86,6 +86,28 @@ export default function FacebookPage() {
           { name: "Facebook Reels", url: "https://www.baixarreels.bond/facebook" },
         ]}
       />
+      <HowToStructuredData
+        title="Como Baixar Vídeos e Reels do Facebook"
+        description="Aprenda o passo a passo para salvar vídeos e Reels do Facebook em formato MP4 de alta definição sem marca d'água."
+        totalTime="PT1M"
+        steps={[
+          {
+            name: "Copie o link do Facebook",
+            text: "No aplicativo oficial do Facebook ou navegador web, toque em Compartilhar no vídeo ou Reel público e clique em 'Copiar link'.",
+            url: "https://www.baixarreels.bond/facebook",
+          },
+          {
+            name: "Cole no BaixarReels",
+            text: "Cole a URL (suporta facebook.com/reel/, fb.watch e /share/r/) no campo de busca e clique em Baixar.",
+            url: "https://www.baixarreels.bond/facebook",
+          },
+          {
+            name: "Salve o arquivo MP4",
+            text: "Escolha a resolução desejada (HD ou SD) e grave o arquivo diretamente no seu celular ou computador.",
+            url: "https://www.baixarreels.bond/facebook",
+          },
+        ]}
+      />
 
       {/* Hero & Downloader with TTech Ambient Grid & Glow (Full Viewport First View + Wide Elements) */}
       <section className="relative overflow-hidden min-h-[100svh] sm:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center py-6 sm:py-10 border-b border-[#1f1f1f]">
@@ -160,7 +182,7 @@ export default function FacebookPage() {
       </section>
 
       {/* Guide & Platform Specifics */}
-      <section className="py-16 bg-black border-b border-[#1f1f1f]">
+      <section className="py-16 bg-black border-b border-[#1f1f1f] heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
@@ -225,7 +247,7 @@ export default function FacebookPage() {
       </section>
 
       {/* Device Instructions for Facebook */}
-      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f] heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
             <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">

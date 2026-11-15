@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
-import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { BreadcrumbStructuredData, HowToStructuredData } from "@/components/structured-data";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, ChevronDown } from "lucide-react";
 
@@ -91,6 +91,28 @@ export default function InstagramPage() {
           { name: "Instagram Reels", url: "https://www.baixarreels.bond/instagram" },
         ]}
       />
+      <HowToStructuredData
+        title="Como Baixar Reels do Instagram em 3 Passos"
+        description="Passo a passo rápido para salvar vídeos do Instagram Reels em alta definição MP4 sem marca d'água."
+        totalTime="PT1M"
+        steps={[
+          {
+            name: "Copie o link do Reel",
+            text: "No aplicativo oficial do Instagram ou navegador web, abra o Reel desejado, toque no ícone de compartilhamento e clique em 'Copiar link'.",
+            url: "https://www.baixarreels.bond/instagram",
+          },
+          {
+            name: "Cole na ferramenta",
+            text: "Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em Baixar.",
+            url: "https://www.baixarreels.bond/instagram",
+          },
+          {
+            name: "Faça o download do MP4",
+            text: "Selecione a resolução desejada e salve o vídeo limpo em 1080p Full HD diretamente na sua galeria ou pasta de downloads.",
+            url: "https://www.baixarreels.bond/instagram",
+          },
+        ]}
+      />
 
       {/* Hero & Downloader with TTech Ambient Grid & Glow (Full Viewport First View + Wide Elements) */}
       <section className="relative overflow-hidden min-h-[100svh] sm:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center py-6 sm:py-10 border-b border-[#1f1f1f]">
@@ -165,7 +187,7 @@ export default function InstagramPage() {
       </section>
 
       {/* Guide & Platform Specifics */}
-      <section className="py-16 bg-black border-b border-[#1f1f1f]">
+      <section className="py-16 bg-black border-b border-[#1f1f1f] heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
@@ -230,7 +252,7 @@ export default function InstagramPage() {
       </section>
 
       {/* Device Instructions for Instagram */}
-      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+      <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f] heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
             <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">

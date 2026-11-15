@@ -25,6 +25,7 @@ export function Downloader({
   lang = "pt",
 }: DownloaderProps) {
   const inputId = useId();
+  const errorId = useId();
   const [url, setUrl] = useState("");
   const [state, setState] = useState<"idle" | "validating" | "processing" | "completed" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -174,6 +175,9 @@ export function Downloader({
                 enterKeyHint="go"
                 inputMode="url"
                 spellCheck="false"
+                aria-invalid={state === "error" ? "true" : undefined}
+                aria-describedby={state === "error" && errorMessage ? errorId : undefined}
+                aria-busy={state === "validating" || state === "processing" ? "true" : undefined}
                 disabled={state === "validating" || state === "processing"}
               />
 
@@ -273,7 +277,9 @@ export function Downloader({
       {/* State: Error */}
       {state === "error" && errorMessage && (
         <div
+          id={errorId}
           role="alert"
+          aria-live="polite"
           className="mt-4 p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-start gap-3 text-zinc-100 animate-in fade-in duration-150"
         >
           <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />

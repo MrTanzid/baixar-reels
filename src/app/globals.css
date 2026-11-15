@@ -105,6 +105,31 @@ button:active:not(:disabled), [role="button"]:active:not(:disabled) {
   transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Modern Web Guidance: Dialog & Popover Top-Layer Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: Defer rendering off-screen sections (content-visibility: auto) */
+.heavy-section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 500px;
+}
+
+/* Web Interface Guidelines: Animation Safety & Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Accessible focus styling */
 :focus-visible {
   outline: 2px solid var(--primary);

@@ -14,7 +14,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { FAQStructuredData } from "@/components/structured-data";
+import { FAQStructuredData, HowToStructuredData } from "@/components/structured-data";
 
 // =========================================================================
 // 1. WORKFLOW PIPELINE (Benefit-First 3-Step Stream + Live Telemetry)
@@ -65,7 +65,29 @@ export function WorkflowPipeline() {
   ];
 
   return (
-    <section className="py-20 bg-black border-b border-[#1f1f1f]">
+    <section className="py-20 bg-black border-b border-[#1f1f1f] heavy-section-deferred">
+      <HowToStructuredData
+        title="Como Baixar Reels do Instagram e Facebook Online"
+        description="Guia passo a passo de como salvar vídeos Reels em MP4 1080p sem marca d'água no celular ou PC."
+        totalTime="PT1M"
+        steps={[
+          {
+            name: "Copie o link do Reel",
+            text: "Abra o Instagram ou Facebook, toque em Compartilhar e clique em Copiar Link.",
+            url: "https://www.baixarreels.bond",
+          },
+          {
+            name: "Cole na caixa de busca",
+            text: "Acesse o BaixarReels e cole a URL do Reel no campo de pesquisa para detecção automática e localização do stream em alta resolução.",
+            url: "https://www.baixarreels.bond",
+          },
+          {
+            name: "Baixe o vídeo em MP4",
+            text: "Clique no botão de download para salvar o arquivo original 1080p Full HD com áudio sincronizado direto na memória do seu aparelho.",
+            url: "https://www.baixarreels.bond",
+          },
+        ]}
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header: Specific headline, punchy, benefit-first */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -215,7 +237,7 @@ export function WorkflowPipeline() {
 // =========================================================================
 export function PlatformShowcase() {
   return (
-    <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+    <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f] heavy-section-deferred">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-12 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a] mb-2">
@@ -428,7 +450,7 @@ export function DeviceSwitcher() {
   const Icon = active.icon;
 
   return (
-    <section className="py-20 bg-black border-b border-[#1f1f1f]">
+    <section className="py-20 bg-black border-b border-[#1f1f1f] heavy-section-deferred">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
@@ -566,7 +588,7 @@ export function ComparisonLedger() {
   ];
 
   return (
-    <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f]">
+    <section className="py-20 bg-[#0c0c0c]/40 border-b border-[#1f1f1f] heavy-section-deferred">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
@@ -687,7 +709,7 @@ export function InteractiveFAQ() {
   const currentFaqs = faqsByCategory[activeCategory];
 
   return (
-    <section id="faq" className="py-20 bg-black border-t border-[#1f1f1f]">
+    <section id="faq" className="py-20 bg-black border-t border-[#1f1f1f] heavy-section-deferred">
       {/* Schema.org FAQ structured data */}
       <FAQStructuredData
         items={Object.values(faqsByCategory).flat()}

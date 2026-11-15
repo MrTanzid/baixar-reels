@@ -102,6 +102,37 @@ export default function EnglishHomePage() {
         },
       },
       {
+        "@type": "HowTo",
+        "@id": "https://www.baixarreels.bond/en/#howto",
+        name: "How to Download Instagram & Facebook Reels in MP4",
+        description: "Step-by-step instructions to save high definition 1080p Reels without watermarks on mobile or desktop.",
+        totalTime: "PT1M",
+        inLanguage: "en",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Copy the Link",
+            text: "Open Instagram or Facebook, find the public Reel, tap the Share icon, and select 'Copy Link'.",
+            url: "https://www.baixarreels.bond/en",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Paste & Fetch",
+            text: "Paste the URL into the BaixarReels downloader console. Our system resolves the raw CDN video stream.",
+            url: "https://www.baixarreels.bond/en",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Download MP4",
+            text: "Click the Download button to save the clean 1080p Full HD MP4 file with stereo audio directly to your device.",
+            url: "https://www.baixarreels.bond/en",
+          },
+        ],
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://www.baixarreels.bond/en/#faq",
         mainEntity: faqs.map((faq) => ({
@@ -200,7 +231,7 @@ export default function EnglishHomePage() {
       </section>
 
       {/* 3 Steps Pipeline */}
-      <section className="py-20 border-b border-[#1f1f1f] bg-black">
+      <section className="py-20 border-b border-[#1f1f1f] bg-black heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">
@@ -258,7 +289,7 @@ export default function EnglishHomePage() {
       </section>
 
       {/* Feature Comparison Ledger */}
-      <section className="py-20 border-b border-[#1f1f1f] bg-[#0c0c0c]">
+      <section className="py-20 border-b border-[#1f1f1f] bg-[#0c0c0c] heavy-section-deferred">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white">
@@ -302,7 +333,7 @@ export default function EnglishHomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 border-b border-[#1f1f1f] bg-black">
+      <section id="faq" className="py-20 border-b border-[#1f1f1f] bg-black heavy-section-deferred">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-lime border border-[#27272a]">

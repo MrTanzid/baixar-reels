@@ -96,6 +96,37 @@ export default function EnglishFacebookPage() {
         },
       },
       {
+        "@type": "HowTo",
+        "@id": "https://www.baixarreels.bond/en/facebook/#howto",
+        name: "How to Download Facebook Reels and Videos in HD",
+        description: "Step-by-step instructions to save Facebook Reels and Watch videos without watermarks.",
+        totalTime: "PT1M",
+        inLanguage: "en",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Copy the Facebook Video Link",
+            text: "In the Facebook app or web browser, open the Reel or video, click Share, and choose 'Copy Link'.",
+            url: "https://www.baixarreels.bond/en/facebook",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Paste URL into BaixarReels",
+            text: "Paste the URL into the Facebook downloader input box and click Download.",
+            url: "https://www.baixarreels.bond/en/facebook",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Save Clean MP4 File",
+            text: "Select HD or SD quality and save the MP4 video directly to your smartphone or computer.",
+            url: "https://www.baixarreels.bond/en/facebook",
+          },
+        ],
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://www.baixarreels.bond/en/facebook/#faq",
         mainEntity: faqs.map((faq) => ({
@@ -187,7 +218,7 @@ export default function EnglishFacebookPage() {
         </div>
 
         {/* How to Guide */}
-        <section className="mb-16 p-6 sm:p-8 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-6">
+        <section className="mb-16 p-6 sm:p-8 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-6 heavy-section-deferred">
           <div className="space-y-1">
             <div className="text-xs font-mono text-lime uppercase font-semibold">User Guide</div>
             <h2 className="text-xl sm:text-2xl font-bold font-mono text-white">
@@ -225,7 +256,7 @@ export default function EnglishFacebookPage() {
         </section>
 
         {/* FAQs */}
-        <section className="mb-14 space-y-4">
+        <section className="mb-14 space-y-4 heavy-section-deferred">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-4 h-4 text-lime" />
             <h2 className="text-lg font-bold font-mono text-white">Frequently Asked Questions</h2>

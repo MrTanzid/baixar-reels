@@ -68,7 +68,12 @@ export function ContactForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           {status === "error" && feedbackMsg && (
-            <div className="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30 text-xs text-red-200 flex items-start gap-2.5">
+            <div
+              id="contact-form-error"
+              role="alert"
+              aria-live="polite"
+              className="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30 text-xs text-red-200 flex items-start gap-2.5"
+            >
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
               <span>{feedbackMsg}</span>
             </div>
@@ -100,6 +105,11 @@ export function ContactForm() {
             <input
               id="contact-email"
               type="email"
+              inputMode="email"
+              autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck="false"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="seu.email@exemplo.com"
@@ -115,6 +125,11 @@ export function ContactForm() {
             <input
               id="contact-url"
               type="url"
+              inputMode="url"
+              autoComplete="url"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck="false"
               value={formData.url}
               onChange={(e) => setFormData({ ...formData, url: e.target.value })}
               placeholder="https://www.instagram.com/reel/... ou facebook.com/reel/..."
@@ -134,6 +149,8 @@ export function ContactForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Descreva detalhadamente sua solicitação..."
+              aria-invalid={status === "error" ? "true" : undefined}
+              aria-describedby={status === "error" && feedbackMsg ? "contact-form-error" : undefined}
               className="w-full p-3.5 rounded-xl border border-[#27272a] bg-black text-zinc-100 text-xs placeholder:text-zinc-500 focus:border-lime focus:ring-2 focus:ring-lime/20 outline-none transition-all resize-y font-mono"
             />
           </div>

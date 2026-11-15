@@ -1,0 +1,32 @@
+{
+  "specVersion": "1.0",
+  "name": "BaixarReels Agent Catalog",
+  "description": "Agentic discovery catalog for BaixarReels online Instagram & Facebook Reels downloader",
+  "publisher": {
+    "name": "BaixarReels",
+    "url": "https://www.baixarreels.bond"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:baixarreels.bond:llmstxt",
+      "name": "BaixarReels LLM Documentation",
+      "description": "Full structured markdown documentation of BaixarReels capabilities, media formats, endpoints, and usage instructions for LLMs, AI agents, and search engines",
+      "mediaType": "text/markdown",
+      "url": "https://www.baixarreels.bond/llms.txt"
+    },
+    {
+      "identifier": "urn:air:baixarreels.bond:llms-full",
+      "name": "BaixarReels Complete Knowledge Base",
+      "description": "Comprehensive knowledge base, step-by-step guides, legal compliance, and technical media architecture",
+      "mediaType": "text/markdown",
+      "url": "https://www.baixarreels.bond/llms-full.txt"
+    },
+    {
+      "identifier": "urn:air:baixarreels.bond:web-app",
+      "name": "BaixarReels Web Application",
+      "description": "Free web interface to download public Instagram & Facebook Reels in original 1080p Full HD MP4 without watermarks",
+      "mediaType": "text/html",
+      "url": "https://www.baixarreels.bond"
+    }
+  ]
+}

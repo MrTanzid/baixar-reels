@@ -59,6 +59,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 const postTocs: Record<string, TOCItem[]> = {
+  "download-reels-instagram-guide": [
+    { id: "how-to-download-reels-1080p", title: "How Do You Download Reels from Instagram in 1080p Full HD?" },
+    { id: "why-instagram-mutes-audio", title: "Why Does Instagram Mute Audio on Downloaded Reels and How Do You Fix It?" },
+    { id: "technical-specs-bitrates-codecs", title: "Technical Video Specs: Bitrates, Codecs, and Resolution" },
+    { id: "is-it-safe-to-use-downloaders", title: "Is It Safe to Use Instagram Reel Downloaders?" },
+    { id: "legal-rules-copyright-fair-use", title: "What Are the Legal Rules for Downloading and Reposting Instagram Reels?" },
+    { id: "iphone-android-file-management", title: "Step-by-Step Guide for iPhone and Android File Management" },
+    { id: "frequently-asked-questions", title: "Frequently Asked Questions (FAQ)" },
+  ],
   "como-organizar-e-arquivar-reels-baixados": [
     { id: "por-que-organizar-reels", title: "Por Que Organizar Seus Reels Baixados É Essencial" },
     { id: "formula-nomenclatura-arquivos", title: "A Fórmula Perfeita de Nomenclatura para Vídeos" },

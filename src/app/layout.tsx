@@ -150,6 +150,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`dark ${geistSans.variable} ${geistMono.variable}`} style={{ colorScheme: "dark" }}>
       <head>
+        <link rel="help" type="text/plain" href="/llms.txt" title="LLM Documentation" />
+        <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full Markdown Documentation" />
+        <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" title="Agentic Resource Discovery" />
         {adsenseId && (
           <Script
             id="google-adsense"

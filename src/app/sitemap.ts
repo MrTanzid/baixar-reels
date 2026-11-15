@@ -4,7 +4,7 @@ import { blogPosts } from "@/data/blog-posts";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.baixarreels.bond";
   // Stable release date for static pages prevents unnecessary crawler churn
-  const releaseDate = new Date("2026-11-06T18:00:00.000Z");
+  const releaseDate = new Date("2026-11-15T20:00:00.000Z");
 
   // Core service and informational landing pages (Portuguese + English)
   const staticRoutes: MetadataRoute.Sitemap = [

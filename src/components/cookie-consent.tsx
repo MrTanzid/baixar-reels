@@ -58,6 +58,7 @@ export function CookieConsent() {
               </span>
             </h2>
             <button
+              type="button"
               onClick={handleAcceptEssential}
               aria-label="Fechar aviso de cookies"
               className="text-zinc-500 hover:text-white p-1 transition-colors"
@@ -86,6 +87,7 @@ export function CookieConsent() {
 
           <div className="pt-2 flex items-center gap-2">
             <button
+              type="button"
               onClick={handleAcceptAll}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime text-black font-semibold text-xs hover:bg-[#bbf758] transition-all shadow-xs cursor-pointer active:scale-95"
             >
@@ -93,6 +95,7 @@ export function CookieConsent() {
               <span>Aceitar Todos</span>
             </button>
             <button
+              type="button"
               onClick={handleAcceptEssential}
               className="px-3 py-1.5 rounded-xl bg-[#18181b] border border-[#27272a] text-zinc-300 hover:text-white hover:border-zinc-500 text-xs font-mono transition-all cursor-pointer active:scale-95"
             >
