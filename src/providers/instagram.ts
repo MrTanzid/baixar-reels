@@ -1,4 +1,5 @@
 import { VideoProvider, VideoMetadata, DownloadOption } from "./provider-interface";
+import { extractMediaDetails } from "@/lib/media-helper";
 
 interface CachedResult {
   metadata: VideoMetadata;
@@ -26,33 +27,54 @@ export class InstagramProvider implements VideoProvider {
 
     let detectedTitle: string | null = null;
     let detectedThumbnail: string | null = null;
-    const options: DownloadOption[] = [];
+    const videoOptions: DownloadOption[] = [];
+    const imageOptions: DownloadOption[] = [];
 
+    // TIER 1: SnapVideo Engine
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const SnapVideo = require("cakkatrok-instagram-downloader");
+      const snapRes = await SnapVideo.media(url);
+      if (snapRes && Array.isArray(snapRes.media)) {
+        for (const m of snapRes.media) {
+          if (!m.url) continue;
+          const details = extractMediaDetails(m.url, m.filename);
+          if (m.type === "video" || details.isVideo) {
+            videoOptions.push({
+              url: m.url,
+              format: "MP4",
+              quality: "1080p Full HD (MP4)",
+            });
+          } else if (m.type === "photo" || details.isImage) {
+            if (!detectedThumbnail) detectedThumbnail = details.directUrl || m.url;
+            imageOptions.push({
+              url: m.url,
+              format: "JPG",
+              quality: "Foto em Alta Resolução (JPG)",
+            });
+          }
+        }
+      }
+    } catch {
+      // Proceed to next tier
+    }
+
+    // TIER 2: RapidAPI Endpoints
     const apiKey = process.env.INSTAGRAM_PROVIDER_API_KEY || process.env.RAPIDAPI_KEY;
 
-    if (apiKey) {
+    if (videoOptions.length === 0 && apiKey) {
       const endpoints = [
         `https://instagram-downloader-api5.p.rapidapi.com/api/v1/download?url=${encodeURIComponent(url)}`,
-        `https://instagram-downloader-api5.p.rapidapi.com/downloadMedia?url=${encodeURIComponent(url)}`,
-        `https://instagram-downloader-api5.p.rapidapi.com/index?url=${encodeURIComponent(url)}`,
-        `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/get-info-rapidapi`,
       ];
 
       for (const ep of endpoints) {
         try {
-          const host = ep.includes("instagram-downloader-api5")
-            ? "instagram-downloader-api5.p.rapidapi.com"
-            : "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com";
-
-          const isPost = ep.includes("get-info-rapidapi");
           const res = await fetch(ep, {
-            method: isPost ? "POST" : "GET",
+            method: "GET",
             headers: {
-              ...(isPost ? { "Content-Type": "application/json" } : {}),
               "x-rapidapi-key": apiKey,
-              "x-rapidapi-host": host,
+              "x-rapidapi-host": "instagram-downloader-api5.p.rapidapi.com",
             },
-            ...(isPost ? { body: JSON.stringify({ url }) } : {}),
             signal: AbortSignal.timeout(10000),
           });
 
@@ -62,77 +84,99 @@ export class InstagramProvider implements VideoProvider {
             // 1. Check title
             if (data?.title) detectedTitle = data.title;
 
-            // 2. Process data.result array (from instagram-downloader-api5)
+            // 2. Process data.result array
             if (Array.isArray(data?.result)) {
               for (const item of data.result) {
-                const filename = (item?.filename || "").toLowerCase();
                 const itemUrl = item?.url || "";
-                const isJpg = filename.endsWith(".jpg") || filename.endsWith(".jpeg") || filename.endsWith(".webp");
+                if (!itemUrl) continue;
+
+                const details = extractMediaDetails(itemUrl, item?.filename);
 
                 // Thumbnail detection
                 if (item?.thumb && !detectedThumbnail) {
                   detectedThumbnail = item.thumb;
-                } else if (isJpg && !detectedThumbnail && itemUrl) {
-                  detectedThumbnail = itemUrl;
+                } else if (details.isImage && !detectedThumbnail) {
+                  detectedThumbnail = details.directUrl || itemUrl;
                 }
 
-                // Video stream detection: must be mp4 or non-image stream
-                if (itemUrl && (!isJpg || filename.endsWith(".mp4") || itemUrl.includes(".mp4"))) {
-                  options.push({
+                // Strict video vs image separation
+                if (details.isVideo) {
+                  videoOptions.push({
                     url: itemUrl,
                     format: "MP4",
-                    quality: item?.quality || "1080p Full HD",
+                    quality: item?.quality || "1080p Full HD (MP4)",
                   });
-                }
-              }
-
-              // Fallback if all items were marked jpg but video exists in last item
-              if (options.length === 0 && data.result.length > 0) {
-                const lastItem = data.result[data.result.length - 1];
-                if (lastItem?.url) {
-                  options.push({
-                    url: lastItem.url,
-                    format: "MP4",
-                    quality: "1080p Full HD",
+                } else if (details.isImage) {
+                  imageOptions.push({
+                    url: itemUrl,
+                    format: "JPG",
+                    quality: item?.quality || "Foto em Alta Resolução (JPG)",
                   });
                 }
               }
             }
 
             // 3. Process data.media array
-            if (options.length === 0 && Array.isArray(data?.media)) {
+            if (videoOptions.length === 0 && Array.isArray(data?.media)) {
               for (const m of data.media) {
                 const mediaUrl = m?.url || m?.download_url;
-                if (mediaUrl) {
-                  options.push({
-                    url: mediaUrl,
-                    format: "MP4",
-                    quality: m?.quality || "1080p Full HD",
-                  });
-                }
+                if (!mediaUrl) continue;
+
+                const details = extractMediaDetails(mediaUrl, m?.filename);
+
                 if (m?.thumbnail && !detectedThumbnail) {
                   detectedThumbnail = m.thumbnail;
+                } else if (details.isImage && !detectedThumbnail) {
+                  detectedThumbnail = details.directUrl || mediaUrl;
+                }
+
+                if (details.isVideo) {
+                  videoOptions.push({
+                    url: mediaUrl,
+                    format: "MP4",
+                    quality: m?.quality || "1080p Full HD (MP4)",
+                  });
+                } else if (details.isImage) {
+                  imageOptions.push({
+                    url: mediaUrl,
+                    format: "JPG",
+                    quality: m?.quality || "Foto em Alta Resolução (JPG)",
+                  });
                 }
               }
             }
 
-            // 4. Process direct download_url or data[0]
-            if (options.length === 0) {
-              const directUrl = data?.download_url || data?.url || (Array.isArray(data?.data) ? data.data[0]?.url : null);
+            // 4. Process direct download_url
+            if (videoOptions.length === 0) {
+              const directUrl =
+                data?.download_url ||
+                data?.url ||
+                (Array.isArray(data?.data) ? data.data[0]?.url : null);
+
               if (directUrl) {
-                options.push({
-                  url: directUrl,
-                  format: "MP4",
-                  quality: data?.quality || "1080p Full HD",
-                });
+                const details = extractMediaDetails(directUrl);
+                if (details.isVideo) {
+                  videoOptions.push({
+                    url: directUrl,
+                    format: "MP4",
+                    quality: data?.quality || "1080p Full HD (MP4)",
+                  });
+                } else if (details.isImage) {
+                  if (!detectedThumbnail) detectedThumbnail = data?.thumbnail || details.directUrl || directUrl;
+                  imageOptions.push({
+                    url: directUrl,
+                    format: "JPG",
+                    quality: data?.quality || "Foto em Alta Resolução (JPG)",
+                  });
+                }
               }
+
               if (data?.thumbnail && !detectedThumbnail) {
                 detectedThumbnail = data.thumbnail;
               }
             }
 
-            // If we successfully found download options, stop iterating endpoints
-            if (options.length > 0) {
+            if (videoOptions.length > 0) {
               break;
             }
           }
@@ -161,14 +205,22 @@ export class InstagramProvider implements VideoProvider {
       }
     }
 
+    // FINAL OPTION SELECTION:
+    // If video options exist, ONLY provide video options (never contaminate with thumbnails).
+    // If only image options exist (i.e. user supplied a photo post), provide the image option.
+    const finalOptions: DownloadOption[] =
+      videoOptions.length > 0 ? videoOptions : imageOptions;
+
+    const isOnlyImage = videoOptions.length === 0 && imageOptions.length > 0;
+
     const result: CachedResult = {
       metadata: {
-        title: detectedTitle || "Instagram Reel",
+        title: detectedTitle || (isOnlyImage ? "Instagram Post (Foto)" : "Instagram Reel"),
         thumbnail: detectedThumbnail,
         duration: null,
         platform: "instagram",
       },
-      options,
+      options: finalOptions,
       timestamp: Date.now(),
     };
 

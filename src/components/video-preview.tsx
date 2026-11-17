@@ -22,8 +22,11 @@ interface VideoPreviewProps {
   lang?: "pt" | "en";
 }
 
-function getDownloadFilename(platform: string, format: "mp4" | "mp3" = "mp4") {
-  return `baixarreels-${platform}-${format === "mp3" ? "audio.mp3" : "video.mp4"}`;
+type DownloadFormat = "mp4" | "mp3" | "jpg";
+
+function getDownloadFilename(platform: string, format: DownloadFormat = "mp4") {
+  const ext = format === "mp3" ? "audio.mp3" : format === "jpg" ? "photo.jpg" : "video.mp4";
+  return `baixarreels-${platform}-${ext}`;
 }
 
 export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps) {
@@ -39,27 +42,50 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const handleDownload = (customUrl?: string, format: "mp4" | "mp3" = "mp4") => {
+  const handleDownload = (customUrl?: string, format: DownloadFormat = "mp4") => {
     setDownloading(true);
     setDownloadType(format === "mp3" ? "audio" : "video");
-    const targetUrl = customUrl || video.downloadUrl;
-    if (targetUrl) {
+
+    const isImageFormat =
+      (video.outputFormat || "").toLowerCase().includes("jpg") ||
+      (video.outputFormat || "").toLowerCase().includes("image");
+
+    const effectiveFormat: DownloadFormat = isImageFormat ? "jpg" : format;
+
+    // Use same-origin proxy download endpoint whenever jobId is present.
+    // This delivers Content-Disposition: attachment, forcing the browser
+    // to save the actual MP4 video file rather than displaying an image or opening a tab.
+    if (video.jobId) {
+      const endpoint = `/api/v1/jobs/${video.jobId}/download?format=${effectiveFormat}${
+        customUrl ? `&url=${encodeURIComponent(customUrl)}` : ""
+      }`;
       const anchor = document.createElement("a");
-      anchor.href = targetUrl;
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.setAttribute("download", getDownloadFilename(video.platform, format));
+      anchor.href = endpoint;
+      anchor.setAttribute("download", getDownloadFilename(video.platform, effectiveFormat));
       document.body.appendChild(anchor);
       anchor.click();
       document.body.removeChild(anchor);
-    } else if (video.jobId) {
-      window.open(`/api/v1/jobs/${video.jobId}/download?format=${format}`, "_blank");
+    } else {
+      const targetUrl = customUrl || video.downloadUrl;
+      if (targetUrl) {
+        const anchor = document.createElement("a");
+        anchor.href = targetUrl;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.setAttribute("download", getDownloadFilename(video.platform, effectiveFormat));
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+      }
     }
+
     setTimeout(() => {
       setDownloading(false);
       setDownloadType(null);
-    }, 2000);
+    }, 2500);
   };
+
+  const isImageOnly = (video.outputFormat || "").toLowerCase().includes("jpg");
 
   return (
     <div className="w-full bg-[#0c0c0c] rounded-2xl border border-[#1f1f1f] shadow-xl overflow-hidden animate-in fade-in duration-200">
@@ -146,7 +172,7 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
               ) : (
                 <button
                   type="button"
-                  onClick={() => handleDownload(undefined, "mp4")}
+                  onClick={() => handleDownload(undefined, isImageOnly ? "jpg" : "mp4")}
                   disabled={downloading}
                   className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-sm transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime shadow-[0_0_20px_rgba(167,244,50,0.2)] cursor-pointer"
                 >
@@ -155,29 +181,35 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
                     ? isEn
                       ? "Starting..."
                       : "Iniciando..."
+                    : isImageOnly
+                    ? isEn
+                      ? "Download Photo (JPG)"
+                      : "Baixar Foto (JPG)"
                     : isEn
                     ? "Download Video (MP4)"
                     : "Baixar Vídeo (MP4)"}
                 </button>
               )}
 
-              {/* Direct Audio/MP3 Option */}
-              <button
-                type="button"
-                onClick={() => handleDownload(undefined, "mp3")}
-                disabled={downloading}
-                className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-lime/30 bg-[#121c08] hover:bg-[#1a2c0c] hover:border-lime/60 text-lime font-bold text-sm transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
-                title={isEn ? "Extract and download audio in MP3" : "Extrair e baixar áudio em MP3"}
-              >
-                <Music className="w-4 h-4 text-lime" />
-                {downloading && downloadType === "audio"
-                  ? isEn
-                    ? "Extracting..."
-                    : "Extraindo..."
-                  : isEn
-                  ? "Download Audio (MP3)"
-                  : "Baixar Áudio (MP3)"}
-              </button>
+              {/* Direct Audio/MP3 Option - only when media has an audio track */}
+              {!isImageOnly && (
+                <button
+                  type="button"
+                  onClick={() => handleDownload(undefined, "mp3")}
+                  disabled={downloading}
+                  className="w-full sm:w-auto h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-lime/30 bg-[#121c08] hover:bg-[#1a2c0c] hover:border-lime/60 text-lime font-bold text-sm transition-all disabled:opacity-75 focus-visible:ring-2 focus-visible:ring-lime cursor-pointer"
+                  title={isEn ? "Extract and download audio in MP3" : "Extrair e baixar áudio em MP3"}
+                >
+                  <Music className="w-4 h-4 text-lime" />
+                  {downloading && downloadType === "audio"
+                    ? isEn
+                      ? "Extracting..."
+                      : "Extraindo..."
+                    : isEn
+                    ? "Download Audio (MP3)"
+                    : "Baixar Áudio (MP3)"}
+                </button>
+              )}
 
               <button
                 type="button"

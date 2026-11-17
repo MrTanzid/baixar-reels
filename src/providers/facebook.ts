@@ -1,4 +1,5 @@
 import { VideoProvider, VideoMetadata, DownloadOption } from "./provider-interface";
+import { extractMediaDetails } from "@/lib/media-helper";
 
 interface CachedResult {
   metadata: VideoMetadata;
@@ -56,19 +57,27 @@ export class FacebookProvider implements VideoProvider {
           }
 
           if (data?.links?.["Download High Quality"]) {
-            options.push({
-              url: data.links["Download High Quality"],
-              format: "MP4",
-              quality: "HD (1080p/720p)",
-            });
+            const link = data.links["Download High Quality"];
+            const details = extractMediaDetails(link);
+            if (!details.isImage) {
+              options.push({
+                url: link,
+                format: "MP4",
+                quality: "HD (1080p/720p)",
+              });
+            }
           }
 
           if (data?.links?.["Download Low Quality"]) {
-            options.push({
-              url: data.links["Download Low Quality"],
-              format: "MP4",
-              quality: "SD (480p)",
-            });
+            const link = data.links["Download Low Quality"];
+            const details = extractMediaDetails(link);
+            if (!details.isImage) {
+              options.push({
+                url: link,
+                format: "MP4",
+                quality: "SD (480p)",
+              });
+            }
           }
 
           if (options.length === 0 && data?.media?.[0]?.hd_url) {

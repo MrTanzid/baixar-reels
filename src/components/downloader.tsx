@@ -139,6 +139,7 @@ export function Downloader({
         outputFormat: data.video?.outputFormat || "MP4",
         downloadAvailable: true,
         downloadUrl: data.video?.downloadUrl || undefined,
+        options: data.video?.options || undefined,
         jobId: data.jobId,
       });
       setState("completed");

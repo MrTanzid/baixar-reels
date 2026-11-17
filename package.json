@@ -14,6 +14,7 @@
     "@neon/config": "^1.11.3",
     "@neon/env": "^1.6.15",
     "@prisma/client": "^6.4.1",
+    "cakkatrok-instagram-downloader": "^2.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.70.0",
@@ -21,6 +22,7 @@
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "snapsave-media-downloader": "^2.5.1",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
