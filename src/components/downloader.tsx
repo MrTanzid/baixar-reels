@@ -98,12 +98,6 @@ export function Downloader({
   const [result, setResult] = useState<VideoMetadataResult | null>(null);
   const [copiedNotification, setCopiedNotification] = useState(false);
 
-  const isMac = React.useSyncExternalStore(
-    () => () => {},
-    () => typeof navigator !== "undefined" && navigator.userAgent.includes("Mac"),
-    () => false
-  );
-
   const saveRecentLink = (cleanUrl: string, platform: "instagram" | "facebook", title: string) => {
     try {
       const current = getRecentSnapshot();
@@ -281,7 +275,7 @@ export function Downloader({
                   if (state === "error") setErrorMessage(null);
                 }}
                 placeholder={placeholderText}
-                className="w-full h-12 sm:h-13 pl-4 pr-28 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-400 text-base sm:text-sm focus:border-lime focus:ring-2 focus:ring-lime/25 transition-colors outline-none font-mono"
+                className="w-full h-12 sm:h-13 pl-4 pr-24 rounded-xl bg-black border border-[#27272a] text-zinc-100 placeholder:text-zinc-400 text-base sm:text-sm focus:border-lime focus:ring-2 focus:ring-lime/25 transition-colors outline-none font-mono"
                 autoComplete="off"
                 autoCapitalize="none"
                 autoCorrect="off"
@@ -320,7 +314,6 @@ export function Downloader({
                       <Clipboard className="w-3.5 h-3.5 text-zinc-300" />
                     )}
                     <span>{pasteText}</span>
-                    <span className="hidden md:inline kbd ml-0.5">{isMac ? "⌘V" : "Ctrl+V"}</span>
                   </button>
                 )}
               </div>

@@ -141,19 +141,3 @@ dialog::backdrop {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
-
-/* Mechanical keycap styling for keyboard shortcuts */
-.kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #a1a1aa;
-  background-color: #141417;
-  border: 1px solid #27272a;
-  border-radius: 4px;
-  padding: 2px 5px;
-}
