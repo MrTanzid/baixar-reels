@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "BaixarReels - Baixar Reels do Instagram e Facebook Grátis",
+    name: "BaixarReels - Free Instagram & Facebook Reels Downloader",
     short_name: "BaixarReels",
     description:
-      "Baixe Reels do Instagram e Facebook gratuitamente em MP4 1080p Full HD sem marca d'água.",
+      "Download Instagram and Facebook Reels free in 1080p Full HD MP4 without watermarks.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

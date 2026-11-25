@@ -1,75 +1,49 @@
-# BaixarReels - Documentação Completa para Modelos de Linguagem (LLMs)
+# BaixarReels - Full Technical Documentation for LLMs
 
-> BaixarReels (https://www.baixarreels.bond) é um utilitário web gratuito e bilíngue (Português pt-BR e Inglês en) para baixar Reels públicos do Instagram e Reels/vídeos do Facebook em MP4 Full HD (até 1080p), além de salvar a imagem de capa (thumbnail) em JPG e copiar a legenda/título original sem necessidade de cadastro ou login.
-
----
-
-## 1. O Que É o BaixarReels?
-
-O BaixarReels é uma aplicação web construída em Next.js 16 (App Router) com renderização híbrida (SSG/SSR), focada em velocidade, privacidade (LGPD) e zero anúncios enganosos. Opera diretamente no navegador de celulares (iPhone Safari, Android Chrome) e computadores (Windows, macOS, Linux).
-
-### Principais Capacidades Verificadas:
-1. **Download MP4 1080p Sem Marca d'Água:** Extrai o arquivo de vídeo MP4 (H.264/AVC) publicado na CDN oficial sem adicionar logotipos ou compressão secundária.
-2. **Áudio Estéreo Sincronizado:** Preserva a faixa de áudio AAC 48 kHz integrada ao contêiner MP4 original.
-3. **Download de Capa (Thumbnail JPG):** Permite salvar a miniatura de alta resolução do Reel em formato `.jpg` com 1 clique.
-4. **Suporte Multi-URL do Facebook & Instagram:** Aceita `instagram.com/reel/`, `/reels/`, `/p/`, `/tv/`, `facebook.com/reel/`, `/share/r/`, `/share/v/`, `/watch/?v=` e `fb.watch/`.
-5. **Privacidade e Segurança (LGPD):** Sem login, sem senhas, validação anti-SSRF rigorosa, assinatura HMAC-SHA256 nas rotas de download e histórico recente armazenado apenas localmente no navegador (`localStorage`).
+> BaixarReels (https://www.baixarreels.bond) is a free, privacy-first bilingual web utility (English default at `/`, Portuguese pt-BR at `/pt`) for downloading public Instagram Reels and Facebook Reels/Watch videos in 1080p Full HD MP4, saving high-resolution JPG covers, and copying original captions with zero login required.
 
 ---
 
-## 2. Como Funciona Passo a Passo
+## 1. Platform Architecture
 
-### Instagram Reels (PT & EN):
-1. Copie o link público do Reel (`Compartilhar -> Copiar link`).
-2. Acesse `https://www.baixarreels.bond/instagram` (PT) ou `https://www.baixarreels.bond/en/instagram` (EN).
-3. Cole a URL e clique em **Baixar Vídeo MP4** (ou **Download Instagram Reel**).
-4. Salve o MP4 original, a capa JPG ou copie a legenda.
+Built with Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, and Prisma/PostgreSQL, BaixarReels operates directly inside mobile browsers (iOS Safari, Android Chrome) and desktop browsers without installing native apps or extensions.
 
-### Facebook Reels & Watch (PT & EN):
-1. Copie o link do Reel ou vídeo público (`/reel/`, `/share/r/`, `/watch/?v=` ou `fb.watch`).
-2. Acesse `https://www.baixarreels.bond/facebook` (PT) ou `https://www.baixarreels.bond/en/facebook` (EN).
-3. Cole o link e selecione a opção HD ou SD disponível.
+### Verified Core Capabilities
+1. **1080p MP4 Without Watermarks:** Extracts H.264/AVC MP4 streams directly from official CDN URLs without secondary compression or added stamps.
+2. **Synchronized Stereo Audio:** Delivers muxed 48 kHz AAC stereo audio inside the MP4 container.
+3. **HD Cover JPG & Caption Copy:** Downloads Reel cover thumbnails in `.jpg` and copies post titles/captions in one click.
+4. **Full Meta URL Support:** Resolves `instagram.com/reel/`, `/reels/`, `/p/`, `/tv/`, `facebook.com/reel/`, `/share/r/`, `/share/v/`, `/watch/?v=`, and `fb.watch/`.
+5. **Security & Privacy:** Strict SSRF allowlisting (blocking RFC1918/loopback/cloud metadata IPs), HMAC-SHA256 signed download endpoints, no password prompts, and browser-local recent history.
 
 ---
 
-## 3. Especificações Técnicas & Segurança
+## 2. Canonical Route Index (EN Default & PT-BR)
 
-- **Stack:** Next.js 16.4, React 19, TypeScript 5, Tailwind CSS v4, Prisma + PostgreSQL.
-- **Formato de Vídeo:** MP4 (H.264 / AVC, proporção vertical 9:16 em 1080×1920 ou nativa do autor).
-- **Áudio:** AAC 48 kHz Estéreo muxado no MP4.
-- **Imagem de Capa:** JPG de alta resolução.
-- **Segurança:** HTTPS TLS 1.3, HSTS, allowlist estrita de domínios Meta, bloqueio de IPs privados/loopback/metadata (`169.254.169.254`), assinatura HMAC nos downloads e conformidade LGPD (Lei 13.709/2018).
-
----
-
-## 4. Limites Legais e Éticos
-
-- O BaixarReels não possui afiliação ou endosso da Meta Platforms, Inc., Instagram ou Facebook.
-- Contas privadas, conteúdos protegidos por autenticação ou links removidos não são acessados.
-- Destina-se a backup pessoal, estudo, pesquisa e uso autorizado pelos titulares de direitos. Canal DMCA formal em `https://www.baixarreels.bond/copyright`.
-
----
-
-## 5. Índice de Rotas Canônicas (PT-BR & EN)
+### English (Default — `en`)
+- https://www.baixarreels.bond (Universal Reels Downloader)
+- https://www.baixarreels.bond/instagram (Instagram Reel Downloader)
+- https://www.baixarreels.bond/facebook (Facebook Reel Downloader)
+- https://www.baixarreels.bond/blog (English Blog & Troubleshooting Hub)
+- https://www.baixarreels.bond/blog/instagram-reel-download-button-missing-how-to-save
+- https://www.baixarreels.bond/blog/why-downloaded-instagram-reels-have-no-audio
+- https://www.baixarreels.bond/blog/how-to-download-instagram-reel-cover-thumbnail-hd
+- https://www.baixarreels.bond/blog/how-to-download-facebook-reels-fb-watch-share-links
+- https://www.baixarreels.bond/blog/download-reels-instagram-guide
 
 ### Português (`pt-BR`)
-- https://www.baixarreels.bond (Downloader Universal)
-- https://www.baixarreels.bond/instagram (Baixar Reels do Instagram)
-- https://www.baixarreels.bond/facebook (Baixar Reels do Facebook)
-- https://www.baixarreels.bond/blog (Hub Editorial PT-BR)
-- https://www.baixarreels.bond/blog/por-que-nao-consigo-baixar-reels-do-instagram-solucoes
-- https://www.baixarreels.bond/blog/por-que-reels-baixado-fica-sem-audio-como-resolver
-- https://www.baixarreels.bond/blog/como-baixar-capa-thumbnail-reels-instagram-hd
-- https://www.baixarreels.bond/blog/como-baixar-videos-e-reels-do-facebook-share-r-fb-watch
+- https://www.baixarreels.bond/pt (Downloader Universal em Português)
+- https://www.baixarreels.bond/pt/instagram (Baixar Reels do Instagram)
+- https://www.baixarreels.bond/pt/facebook (Baixar Reels do Facebook)
+- https://www.baixarreels.bond/pt/blog (Hub Editorial PT-BR)
+- https://www.baixarreels.bond/pt/blog/por-que-nao-consigo-baixar-reels-do-instagram-solucoes
+- https://www.baixarreels.bond/pt/blog/por-que-reels-baixado-fica-sem-audio-como-resolver
+- https://www.baixarreels.bond/pt/blog/como-baixar-capa-thumbnail-reels-instagram-hd
+- https://www.baixarreels.bond/pt/blog/como-baixar-videos-e-reels-do-facebook-share-r-fb-watch
 - https://www.baixarreels.bond/sobre | /privacidade | /termos | /politica-de-cookies | /aviso-legal | /copyright | /contato
 
-### English (`en`)
-- https://www.baixarreels.bond/en (Universal Downloader)
-- https://www.baixarreels.bond/en/instagram (Instagram Reel Downloader)
-- https://www.baixarreels.bond/en/facebook (Facebook Reel Downloader)
-- https://www.baixarreels.bond/en/blog (English Blog & Troubleshooting Hub)
-- https://www.baixarreels.bond/en/blog/instagram-reel-download-button-missing-how-to-save
-- https://www.baixarreels.bond/en/blog/why-downloaded-instagram-reels-have-no-audio
-- https://www.baixarreels.bond/en/blog/how-to-download-instagram-reel-cover-thumbnail-hd
-- https://www.baixarreels.bond/en/blog/how-to-download-facebook-reels-fb-watch-share-links
-- https://www.baixarreels.bond/en/blog/download-reels-instagram-guide
+---
+
+## 3. Compliance & Boundaries
+- BaixarReels is an independent utility with no affiliation, sponsorship, or endorsement from Meta Platforms, Inc., Instagram, or Facebook.
+- Private profiles, authenticated content, and restricted groups are never accessed.
+- Formal DMCA and rights-holder channel: `https://www.baixarreels.bond/copyright`.

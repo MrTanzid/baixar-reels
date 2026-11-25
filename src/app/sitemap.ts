@@ -13,9 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       alternates: {
         languages: {
-          "pt-BR": baseUrl,
-          "pt": baseUrl,
-          "en": `${baseUrl}/en`,
+          en: baseUrl,
+          "pt-BR": `${baseUrl}/pt`,
+          pt: `${baseUrl}/pt`,
           "x-default": baseUrl,
         },
       },
@@ -27,9 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/instagram`,
-          "pt": `${baseUrl}/instagram`,
-          "en": `${baseUrl}/en/instagram`,
+          en: `${baseUrl}/instagram`,
+          "pt-BR": `${baseUrl}/pt/instagram`,
+          pt: `${baseUrl}/pt/instagram`,
           "x-default": `${baseUrl}/instagram`,
         },
       },
@@ -41,51 +41,51 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/facebook`,
-          "pt": `${baseUrl}/facebook`,
-          "en": `${baseUrl}/en/facebook`,
+          en: `${baseUrl}/facebook`,
+          "pt-BR": `${baseUrl}/pt/facebook`,
+          pt: `${baseUrl}/pt/facebook`,
           "x-default": `${baseUrl}/facebook`,
         },
       },
     },
     {
-      url: `${baseUrl}/en`,
+      url: `${baseUrl}/pt`,
       lastModified: releaseDate,
       changeFrequency: "daily",
       priority: 0.95,
       alternates: {
         languages: {
-          "pt-BR": baseUrl,
-          "pt": baseUrl,
-          "en": `${baseUrl}/en`,
+          en: baseUrl,
+          "pt-BR": `${baseUrl}/pt`,
+          pt: `${baseUrl}/pt`,
           "x-default": baseUrl,
         },
       },
     },
     {
-      url: `${baseUrl}/en/instagram`,
+      url: `${baseUrl}/pt/instagram`,
       lastModified: releaseDate,
       changeFrequency: "daily",
       priority: 0.9,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/instagram`,
-          "pt": `${baseUrl}/instagram`,
-          "en": `${baseUrl}/en/instagram`,
+          en: `${baseUrl}/instagram`,
+          "pt-BR": `${baseUrl}/pt/instagram`,
+          pt: `${baseUrl}/pt/instagram`,
           "x-default": `${baseUrl}/instagram`,
         },
       },
     },
     {
-      url: `${baseUrl}/en/facebook`,
+      url: `${baseUrl}/pt/facebook`,
       lastModified: releaseDate,
       changeFrequency: "daily",
       priority: 0.9,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/facebook`,
-          "pt": `${baseUrl}/facebook`,
-          "en": `${baseUrl}/en/facebook`,
+          en: `${baseUrl}/facebook`,
+          "pt-BR": `${baseUrl}/pt/facebook`,
+          pt: `${baseUrl}/pt/facebook`,
           "x-default": `${baseUrl}/facebook`,
         },
       },
@@ -97,23 +97,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/blog`,
-          "pt": `${baseUrl}/blog`,
-          "en": `${baseUrl}/en/blog`,
+          en: `${baseUrl}/blog`,
+          "pt-BR": `${baseUrl}/pt/blog`,
+          pt: `${baseUrl}/pt/blog`,
           "x-default": `${baseUrl}/blog`,
         },
       },
     },
     {
-      url: `${baseUrl}/en/blog`,
+      url: `${baseUrl}/pt/blog`,
       lastModified: releaseDate,
       changeFrequency: "daily",
       priority: 0.85,
       alternates: {
         languages: {
-          "pt-BR": `${baseUrl}/blog`,
-          "pt": `${baseUrl}/blog`,
-          "en": `${baseUrl}/en/blog`,
+          en: `${baseUrl}/blog`,
+          "pt-BR": `${baseUrl}/pt/blog`,
+          pt: `${baseUrl}/pt/blog`,
           "x-default": `${baseUrl}/blog`,
         },
       },
@@ -163,8 +163,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => {
-    const pathPrefix = post.lang === "en" ? "/en/blog" : "/blog";
-    const altPrefix = post.lang === "en" ? "/blog" : "/en/blog";
+    const pathPrefix = post.lang === "en" ? "/blog" : "/pt/blog";
+    const altPrefix = post.lang === "en" ? "/pt/blog" : "/blog";
 
     return {
       url: `${baseUrl}${pathPrefix}/${post.slug}`,
@@ -175,12 +175,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? {
             alternates: {
               languages: {
-                "pt-BR":
-                  post.lang === "pt"
-                    ? `${baseUrl}${pathPrefix}/${post.slug}`
-                    : `${baseUrl}${altPrefix}/${post.alternateSlug}`,
                 en:
                   post.lang === "en"
+                    ? `${baseUrl}${pathPrefix}/${post.slug}`
+                    : `${baseUrl}${altPrefix}/${post.alternateSlug}`,
+                "pt-BR":
+                  post.lang === "pt"
                     ? `${baseUrl}${pathPrefix}/${post.slug}`
                     : `${baseUrl}${altPrefix}/${post.alternateSlug}`,
               },

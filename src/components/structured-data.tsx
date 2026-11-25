@@ -1,13 +1,13 @@
 import React from "react";
 
 export function WebAppStructuredData({
-  lang = "pt-BR",
+  lang = "en",
 }: {
   lang?: "pt-BR" | "en";
 }) {
   const isEn = lang === "en";
   const baseUrl = "https://www.baixarreels.bond";
-  const siteUrl = isEn ? `${baseUrl}/en` : baseUrl;
+  const siteUrl = isEn ? baseUrl : `${baseUrl}/pt`;
 
   const schema = {
     "@context": "https://schema.org",

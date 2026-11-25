@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   description:
     "Artigos práticos, tutoriais passo a passo e dicas de especialistas para baixar Reels do Instagram e Facebook em alta qualidade sem marca d'água.",
   alternates: {
-    canonical: "https://www.baixarreels.bond/blog",
+    canonical: "https://www.baixarreels.bond/pt/blog",
     languages: {
-      "pt-BR": "https://www.baixarreels.bond/blog",
-      "pt": "https://www.baixarreels.bond/blog",
-      "en": "https://www.baixarreels.bond/en/blog",
+      en: "https://www.baixarreels.bond/blog",
+      "pt-BR": "https://www.baixarreels.bond/pt/blog",
+      pt: "https://www.baixarreels.bond/pt/blog",
       "x-default": "https://www.baixarreels.bond/blog",
     },
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Blog & Tutoriais | BaixarReels",
     description:
       "Aprenda tudo sobre formatos de vídeo, download de Reels em 1080p e edição prática para redes sociais.",
-    url: "https://www.baixarreels.bond/blog",
+    url: "https://www.baixarreels.bond/pt/blog",
     locale: "pt_BR",
     type: "website",
   },
@@ -41,8 +41,8 @@ export default function BlogIndexPage() {
       {/* Structured Data */}
       <BreadcrumbStructuredData
         items={[
-          { name: "Início", url: "https://www.baixarreels.bond" },
-          { name: "Blog", url: "https://www.baixarreels.bond/blog" },
+          { name: "Início", url: "https://www.baixarreels.bond/pt" },
+          { name: "Blog", url: "https://www.baixarreels.bond/pt/blog" },
         ]}
       />
 
@@ -103,7 +103,7 @@ export default function BlogIndexPage() {
                     </div>
 
                     <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors leading-snug">
-                      <Link href={`/blog/${featured.slug}`}>
+                      <Link href={`/pt/blog/${featured.slug}`}>
                         {featured.title}
                       </Link>
                     </h2>
@@ -118,7 +118,7 @@ export default function BlogIndexPage() {
                       Por <span className="text-zinc-200">{featured.author.name}</span>
                     </div>
                     <Link
-                      href={`/blog/${featured.slug}`}
+                      href={`/pt/blog/${featured.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-lime group-hover:translate-x-0.5 transition-transform"
                     >
                       <span>Ler artigo completo</span>
@@ -174,7 +174,7 @@ export default function BlogIndexPage() {
                           </div>
 
                           <h3 className="text-base font-bold text-white group-hover:text-lime transition-colors line-clamp-2 leading-snug">
-                            <Link href={`/blog/${post.slug}`}>
+                            <Link href={`/pt/blog/${post.slug}`}>
                               {post.title}
                             </Link>
                           </h3>
@@ -187,7 +187,7 @@ export default function BlogIndexPage() {
 
                       <div className="p-5 pt-0">
                         <Link
-                          href={`/blog/${post.slug}`}
+                          href={`/pt/blog/${post.slug}`}
                           className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-lime hover:underline"
                         >
                           <span>Acessar guia</span>
@@ -216,7 +216,7 @@ export default function BlogIndexPage() {
               </p>
             </div>
             <Link
-              href="/"
+              href="/pt"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs font-mono transition-all shrink-0 shadow-[0_0_20px_rgba(167,244,50,0.2)]"
             >
               <span>Abrir Downloader</span>

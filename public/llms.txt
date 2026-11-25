@@ -1,39 +1,36 @@
-# BaixarReels - Downloader de Reels do Instagram e Facebook
+# BaixarReels - Instagram & Facebook Reels Downloader
 
-> BaixarReels (https://www.baixarreels.bond) é uma plataforma web online gratuita para baixar Reels do Instagram e vídeos/Reels do Facebook em formato MP4 de alta definição (1080p Full HD) sem marca d'água e com áudio estéreo AAC sincronizado.
+> BaixarReels (https://www.baixarreels.bond) is a free bilingual web utility (English default on `/`, Portuguese pt-BR on `/pt`) to download public Instagram Reels and Facebook Reels/videos in original 1080p Full HD MP4 with synchronized AAC stereo audio, HD JPG cover extraction, and zero watermarks.
 
-## Recursos Principais
-- **Download de Reels do Instagram**: Baixe Reels públicos copiando o link das publicações (`/reel/`, `/reels/`, `/p/`, `/tv/`).
-- **Download de Reels do Facebook**: Suporte abrangente a links `/reel/`, `/share/r/`, `/share/v/`, `/watch/?v=` e `fb.watch`.
-- **Qualidade Original Preservada**: Extração direta do fluxo CDN oficial em MP4 H.264 1080p com áudio estéreo AAC 48 kHz sincronizado.
-- **Capa JPG & Copiar Legenda**: Salve a miniatura de capa em JPG HD e copie o título/legenda com 1 clique.
-- **Sem Marca d'Água e Sem Cadastro**: Não requer login, autenticação ou senhas.
-- **Segurança e Privacidade (LGPD)**: Assinatura HMAC nas rotas de download, validação anti-SSRF e histórico recente salvo apenas localmente no navegador.
+## Key Capabilities
+- **Instagram Reels Downloader**: Download public Reels via `/reel/`, `/reels/`, `/p/`, and `/tv/` URLs.
+- **Facebook Reels & Watch Downloader**: Supports `/reel/`, `/share/r/`, `/share/v/`, `/watch/?v=`, and `fb.watch/` URLs.
+- **Original Quality Preserved**: Direct official CDN stream extraction in H.264 1080p MP4 with synchronized 48 kHz stereo AAC audio.
+- **Cover JPG & Caption Copy**: Save the HD JPG cover thumbnail and copy captions/titles in one click.
+- **Zero Watermarks & No Login**: No account credentials, passwords, or app installs required.
+- **Security & Privacy (GDPR / LGPD)**: HMAC-SHA256 signed download URLs, strict SSRF protection, and browser-local recent links only.
 
-## Como Funciona a Extração
-1. O usuário copia a URL de um Reel público no Instagram ou Facebook.
-2. Cola a URL na caixa de entrada do BaixarReels.
-3. O motor consulta os metadados abertos da publicação e localiza a URL da CDN oficial da Meta.
-4. O usuário clica em "Baixar Vídeo" para salvar o arquivo MP4 diretamente no armazenamento local do dispositivo.
+## How Extraction Works
+1. Copy a public Reel URL from Instagram or Facebook (`Share -> Copy link`).
+2. Paste the URL into BaixarReels at `https://www.baixarreels.bond`.
+3. The server validates the URL, resolves public media metadata, and returns signed download links.
+4. Click "Download Video (MP4)" or "Cover (JPG)" to save directly to your device.
 
-## Documentação e Páginas Principais
-- [Documentação Completa para LLMs](https://www.baixarreels.bond/llms-full.txt): Base de conhecimento técnica detalhada para modelos de IA.
-- [Catálogo de Recursos de IA](https://www.baixarreels.bond/.well-known/ai-catalog.json): Descoberta estruturada ARD 1.0 para agentes autônomos.
-- [Página Inicial](https://www.baixarreels.bond): Ferramenta universal de download de Reels.
-- [English Downloader](https://www.baixarreels.bond/en): English landing page for international users.
-- [Downloader Instagram](https://www.baixarreels.bond/instagram): Extrator dedicado a publicações do Instagram Reels.
-- [Downloader Facebook](https://www.baixarreels.bond/facebook): Extrator dedicado a Reels e vídeos do Facebook.
-- [Blog & Artigos (PT)](https://www.baixarreels.bond/blog): Artigos técnicos, solução de problemas e guias sobre produção e download de vídeos verticais.
-- [Blog & Guides (EN)](https://www.baixarreels.bond/en/blog): Technical troubleshooting guides and 1080p Reels tutorials in English.
-- [Sobre Nós](https://www.baixarreels.bond/sobre): Missão, princípios de engenharia e transparência institucional.
-- [Aviso Legal](https://www.baixarreels.bond/aviso-legal): Declaração de não afiliação com a Meta Platforms, Inc. e termos de isenção.
-- [Política de Privacidade](https://www.baixarreels.bond/privacidade): Conformidade estrita com a LGPD (Lei 13.709/2018).
-- [Política de Cookies](https://www.baixarreels.bond/politica-de-cookies): Gestão e esclarecimento sobre cookies estritamente necessários e métricas de desempenho.
-- [Direitos Autorais e DMCA](https://www.baixarreels.bond/copyright): Diretrizes de propriedade intelectual e canal formal de remoção de conteúdos.
-- [Contato](https://www.baixarreels.bond/contato): Suporte ao usuário, relato de links com instabilidade e parcerias.
+## Canonical Documentation & Routes
+- [Home / Universal Downloader (EN)](https://www.baixarreels.bond): Default English Reels downloader.
+- [Instagram Reel Downloader (EN)](https://www.baixarreels.bond/instagram): Dedicated English Instagram Reels extractor.
+- [Facebook Reel Downloader (EN)](https://www.baixarreels.bond/facebook): Dedicated English Facebook Reels & Watch extractor.
+- [Blog & Troubleshooting Guides (EN)](https://www.baixarreels.bond/blog): Technical troubleshooting guides and 1080p Reels tutorials in English.
+- [Português Downloader (PT-BR)](https://www.baixarreels.bond/pt): Versão em Português (Brasil) para baixar Reels do Instagram e Facebook.
+- [Downloader Instagram (PT-BR)](https://www.baixarreels.bond/pt/instagram): Extrator em Português para Instagram Reels.
+- [Downloader Facebook (PT-BR)](https://www.baixarreels.bond/pt/facebook): Extrator em Português para Reels e vídeos do Facebook.
+- [Blog & Artigos (PT-BR)](https://www.baixarreels.bond/pt/blog): Tutoriais e guias técnicos em Português.
+- [Full LLM Knowledge Base](https://www.baixarreels.bond/llms-full.txt): Detailed technical documentation for AI models.
+- [AI Agent Resource Catalog](https://www.baixarreels.bond/.well-known/ai-catalog.json): Structured ARD 1.0 discovery catalog.
+- [Trust & Legal](https://www.baixarreels.bond/sobre): Institutional info, [Privacy](https://www.baixarreels.bond/privacidade), [Cookies](https://www.baixarreels.bond/politica-de-cookies), [DMCA](https://www.baixarreels.bond/copyright), [Terms](https://www.baixarreels.bond/termos), [Contact](https://www.baixarreels.bond/contato).
 
-## Especificações Técnicas de Mídia
-- **Formatos de Saída**: MP4 (contêiner padrão H.264 / AVC).
-- **Resoluções Suportadas**: 1080p (1080x1920 pixels para Reels verticais 9:16), 720p (720x1280 pixels), 480p.
-- **Codec de Áudio**: AAC 48 kHz Estéreo.
-- **Protocolo de Rede**: HTTPS com criptografia TLS 1.3 ponta a ponta.
+## Technical Media Specifications
+- **Video Format**: MP4 (H.264 / AVC standard container, 1080×1920 9:16 vertical or native source resolution).
+- **Audio Codec**: AAC 48 kHz Stereo muxed cleanly inside the MP4 container.
+- **Cover Format**: High-resolution JPG.
+- **Transport Security**: End-to-end TLS 1.3 HTTPS.

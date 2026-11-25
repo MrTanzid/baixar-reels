@@ -8,14 +8,14 @@ import { InstagramIcon, FacebookIcon } from "@/components/icons";
 
 export function MobileBottomNav({ lang }: { lang?: "pt" | "en" }) {
   const pathname = usePathname() || "/";
-  const isEn = lang ? lang === "en" : pathname.startsWith("/en");
+  const isEn = lang ? lang === "en" : !pathname.startsWith("/pt");
 
-  const homeHref = isEn ? "/en" : "/";
-  const igHref = isEn ? "/en/instagram" : "/instagram";
-  const fbHref = isEn ? "/en/facebook" : "/facebook";
-  const blogHref = isEn ? "/en/blog" : "/blog";
+  const homeHref = isEn ? "/" : "/pt";
+  const igHref = isEn ? "/instagram" : "/pt/instagram";
+  const fbHref = isEn ? "/facebook" : "/pt/facebook";
+  const blogHref = isEn ? "/blog" : "/pt/blog";
 
-  const isHomeActive = isEn ? pathname === "/en" : pathname === "/";
+  const isHomeActive = isEn ? pathname === "/" : pathname === "/pt";
   const isIgActive = pathname === igHref;
   const isFbActive = pathname === fbHref;
   const isBlogActive = pathname.startsWith(blogHref);

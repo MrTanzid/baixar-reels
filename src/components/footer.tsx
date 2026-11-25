@@ -12,7 +12,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand Info */}
           <div className="space-y-3">
-            <Logo href={isEn ? "/en" : "/"} />
+            <Logo href={isEn ? "/" : "/pt"} />
             <p className="text-zinc-400 leading-relaxed text-xs pt-1">
               {isEn
                 ? "Independent web utility to download public Instagram and Facebook Reels in clean Full HD MP4 with original synchronized audio."
@@ -41,7 +41,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link
-                  href={isEn ? "/en" : "/"}
+                  href={isEn ? "/" : "/pt"}
                   className="hover:text-white transition-colors"
                 >
                   {isEn ? "Universal Reels Downloader" : "Downloader Universal"}
@@ -49,7 +49,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               </li>
               <li>
                 <Link
-                  href={isEn ? "/en/instagram" : "/instagram"}
+                  href={isEn ? "/instagram" : "/pt/instagram"}
                   className="hover:text-white transition-colors"
                 >
                   {isEn ? "Instagram Reel Downloader" : "Baixar Reels do Instagram"}
@@ -57,7 +57,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               </li>
               <li>
                 <Link
-                  href={isEn ? "/en/facebook" : "/facebook"}
+                  href={isEn ? "/facebook" : "/pt/facebook"}
                   className="hover:text-white transition-colors"
                 >
                   {isEn ? "Facebook Reel Downloader" : "Baixar Reels do Facebook"}
@@ -65,7 +65,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               </li>
               <li>
                 <Link
-                  href={isEn ? "/en/blog" : "/blog"}
+                  href={isEn ? "/blog" : "/pt/blog"}
                   className="hover:text-white transition-colors"
                 >
                   {isEn ? "Blog & Troubleshooting" : "Blog & Guias Técnicos"}
@@ -135,17 +135,6 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               <span className="text-zinc-400">{isEn ? "Language:" : "Idioma:"}</span>
               <Link
                 href="/"
-                hrefLang="pt-BR"
-                className={`px-2.5 py-1 rounded-md border transition-colors ${
-                  !isEn
-                    ? "border-lime/50 text-white bg-[#141417]"
-                    : "border-[#27272a] text-zinc-400 hover:text-white"
-                }`}
-              >
-                Português
-              </Link>
-              <Link
-                href="/en"
                 hrefLang="en"
                 className={`px-2.5 py-1 rounded-md border transition-colors ${
                   isEn
@@ -154,6 +143,17 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
                 }`}
               >
                 English
+              </Link>
+              <Link
+                href="/pt"
+                hrefLang="pt-BR"
+                className={`px-2.5 py-1 rounded-md border transition-colors ${
+                  !isEn
+                    ? "border-lime/50 text-white bg-[#141417]"
+                    : "border-[#27272a] text-zinc-400 hover:text-white"
+                }`}
+              >
+                Português
               </Link>
             </div>
 

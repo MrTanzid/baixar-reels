@@ -18,14 +18,14 @@ export default function EnglishNotFound() {
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5 text-xs font-mono">
           <Link
-            href="/en"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lime text-black font-bold hover:bg-[#bbf758] transition-all shadow-[0_0_15px_rgba(167,244,50,0.2)]"
+            href="/"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lime text-black font-bold hover:bg-[#bbf758] transition-all"
           >
             <Home className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Home</span>
           </Link>
           <Link
-            href="/en/instagram"
+            href="/instagram"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#27272a] bg-[#141414] text-zinc-300 font-medium hover:text-lime hover:border-lime/40 transition-all"
           >
             <Video className="w-3.5 h-3.5 text-zinc-400" />

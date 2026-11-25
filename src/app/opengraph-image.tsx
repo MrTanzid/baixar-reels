@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "BaixarReels - Baixar Reels do Instagram e Facebook";
+export const alt = "BaixarReels - Free Instagram & Facebook Reels Downloader";
 export const size = {
   width: 1200,
   height: 630,
@@ -99,7 +99,7 @@ export default async function Image() {
             }}
           >
             <div style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#a7f432" }} />
-            <span style={{ fontFamily: "monospace" }}>Processamento direto · 100% online · Sem cadastro</span>
+            <span style={{ fontFamily: "monospace" }}>Direct stream · 100% online · No login</span>
           </div>
 
           <div
@@ -111,7 +111,7 @@ export default async function Image() {
               maxWidth: "960px",
             }}
           >
-            Baixar Reels do Instagram e Facebook em MP4 original.
+            Download Instagram &amp; Facebook Reels in 1080p MP4.
           </div>
 
           <div
@@ -122,7 +122,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Preservação de alta resolução e áudio sincronizado. Sem anúncios invasivos.
+            Original Full HD resolution with synchronized stereo audio and zero watermarks.
           </div>
         </div>
 

@@ -25,7 +25,7 @@ export default function PrivacidadePage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-6">
-          <Link href="/" className="hover:text-lime transition-colors">
+          <Link href="/pt" className="hover:text-lime transition-colors">
             Início
           </Link>
           <span>/</span>

@@ -3,109 +3,103 @@ import Link from "next/link";
 import { Downloader } from "@/components/downloader";
 import { FAQ } from "@/components/faq";
 import { BreadcrumbStructuredData, HowToStructuredData } from "@/components/structured-data";
-import { InstagramIcon, FacebookIcon } from "@/components/icons";
-import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, ChevronDown } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "@/components/icons";
+import { Check, Lock, ArrowRight, Smartphone, Monitor, ShieldCheck, Film, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Baixar Reels do Instagram em 1080p Full HD MP4 Sem Marca d'Água",
+  title: "Baixar Reels do Facebook em HD MP4 Online Grátis | BaixarReels",
   description:
-    "Baixe Reels do Instagram grátis online em MP4 1080p Full HD sem marca d'água e com áudio original sincronizado no iPhone, Android e PC.",
+    "Baixe Reels e vídeos do Facebook grátis online em alta resolução MP4 sem marca d'água. Compatível com links /reel/, /share/r/, /watch e fb.watch.",
   keywords: [
-    "baixar reels instagram",
-    "baixar reels do instagram",
-    "baixar video instagram 1080p",
-    "baixar reels sem marca d'agua",
-    "salvar reels instagram",
-    "baixar reels instagram iphone",
-    "baixar reels instagram android",
-    "baixar reels instagram 1080p",
+    "baixar reels facebook",
+    "baixar reels do facebook",
+    "baixar video facebook hd",
+    "baixar fb.watch",
+    "baixar reels facebook sem marca d'agua",
+    "salvar reels facebook",
+    "baixar video do facebook online",
   ],
   alternates: {
-    canonical: "https://www.baixarreels.bond/instagram",
+    canonical: "https://www.baixarreels.bond/pt/facebook",
     languages: {
-      "pt-BR": "https://www.baixarreels.bond/instagram",
-      "pt": "https://www.baixarreels.bond/instagram",
-      "en": "https://www.baixarreels.bond/en/instagram",
-      "x-default": "https://www.baixarreels.bond/instagram",
+      en: "https://www.baixarreels.bond/facebook",
+      "pt-BR": "https://www.baixarreels.bond/pt/facebook",
+      pt: "https://www.baixarreels.bond/pt/facebook",
+      "x-default": "https://www.baixarreels.bond/facebook",
     },
   },
   openGraph: {
-    title: "Baixar Reels do Instagram em 1080p Full HD MP4 | BaixarReels",
+    title: "Baixar Reels do Facebook em HD MP4 Online Grátis | BaixarReels",
     description:
-      "Baixe vídeos do Instagram Reels online em alta resolução MP4 sem marca d'água e com áudio estéreo.",
-    url: "https://www.baixarreels.bond/instagram",
+      "Baixe vídeos e Reels do Facebook online em MP4 de alta definição sem marca d'água.",
+    url: "https://www.baixarreels.bond/pt/facebook",
     locale: "pt_BR",
     type: "website",
   },
 };
 
-const instagramFaqs = [
+const facebookFaqs = [
   {
-    question: "Como copiar o link de um Reel no Instagram?",
+    question: "Como copiar o link de um Reel no Facebook?",
     answer:
-      "No aplicativo oficial do Instagram ou no navegador web, abra o Reel desejado, toque no ícone de compartilhamento (seta ou aviãozinho) e clique em 'Copiar link'.",
+      "No aplicativo do Facebook, abra o Reel desejado, toque no botão 'Compartilhar' (ícone de seta) e selecione 'Copiar link'. No computador, clique com o botão direito no vídeo ou copie a URL diretamente da barra de endereço.",
   },
   {
-    question: "O BaixarReels baixa Reels com áudio e em alta definição 1080p?",
+    question: "Quais links do Facebook são aceitos pelo BaixarReels?",
     answer:
-      "Sim. O arquivo MP4 gerado preserva o áudio original sincronizado e entrega a maior resolução disponibilizada pelo servidor do Instagram (até 1080p Full HD).",
+      "Suportamos links do tipo facebook.com/reel/, links de compartilhamento mobile facebook.com/share/r/ e links curtos oficiais fb.watch. Todos os formatos públicos são reconhecidos automaticamente.",
   },
   {
-    question: "Como salvar Reels do Instagram no iPhone (iOS)?",
+    question: "Os vídeos do Facebook são baixados em alta qualidade (HD)?",
     answer:
-      "Abra o Safari, acerte a URL no BaixarReels e toque em Baixar. Quando o arquivo MP4 terminar de carregar, toque nele, selecione o ícone de Compartilhamento do iOS e selecione 'Salvar Vídeo' para transferi-lo direto para a galeria de Fotos.",
+      "Sim. Nosso downloader prioriza a versão em Alta Qualidade (HD / 1080p ou 720p) disponibilizada pelo Facebook, entregando o arquivo em formato MP4 limpo.",
   },
   {
-    question: "O vídeo baixado tem marca d'água?",
+    question: "Como salvar vídeos do Facebook no iPhone (iOS)?",
     answer:
-      "Não. O BaixarReels entrega o fluxo de vídeo limpo, exatamente como publicado pelo autor original, sem adicionar marcas d'água, logotipos ou carimbos ao arquivo.",
+      "Cole o link no BaixarReels pelo Safari e toque em Baixar. Quando o arquivo for baixado, abra a pasta de Downloads no Safari, toque no vídeo, selecione Compartilhar e clique em 'Salvar Vídeo' para transferir para o app Fotos.",
   },
   {
-    question: "O BaixarReels funciona com qualquer link do Instagram?",
+    question: "Posso baixar Reels de perfis ou grupos privados do Facebook?",
     answer:
-      "Suportamos links públicos do Instagram nos formatos instagram.com/reel/ e instagram.com/reels/. O perfil deve ser público para que o conteúdo possa ser processado.",
+      "Não. Por motivos estritos de segurança e privacidade dos membros, o BaixarReels processa somente Reels e publicações com configuração de privacidade pública.",
   },
   {
-    question: "Posso baixar Reels de contas privadas?",
+    question: "Preciso fazer login na minha conta do Facebook?",
     answer:
-      "Não. Em respeito integral à privacidade dos usuários e às diretrizes de segurança, conteúdos de perfis fechados ou restritos não são acessados nem armazenados.",
-  },
-  {
-    question: "É necessário instalar algum aplicativo ou fazer cadastro?",
-    answer:
-      "Não. O BaixarReels opera 100% online no seu navegador. Você não precisa baixar APKs, instalar aplicativos na App Store ou fornecer seu login e senha.",
+      "Não. O BaixarReels nunca solicita credenciais de login, senhas ou tokens de acesso. Você pode baixar vídeos de forma 100% anônima e gratuita.",
   },
 ];
 
-export default function InstagramPage() {
+export default function FacebookPage() {
   return (
     <div className="flex flex-col">
       {/* Breadcrumb Structured Data */}
       <BreadcrumbStructuredData
         items={[
-          { name: "Início", url: "https://www.baixarreels.bond" },
-          { name: "Instagram Reels", url: "https://www.baixarreels.bond/instagram" },
+          { name: "Início", url: "https://www.baixarreels.bond/pt" },
+          { name: "Facebook Reels", url: "https://www.baixarreels.bond/pt/facebook" },
         ]}
       />
       <HowToStructuredData
-        title="Como Baixar Reels do Instagram em 3 Passos"
-        description="Passo a passo rápido para salvar vídeos do Instagram Reels em alta definição MP4 sem marca d'água."
+        title="Como Baixar Vídeos e Reels do Facebook"
+        description="Aprenda o passo a passo para salvar vídeos e Reels do Facebook em formato MP4 de alta definição sem marca d'água."
         totalTime="PT1M"
         steps={[
           {
-            name: "Copie o link do Reel",
-            text: "No aplicativo oficial do Instagram ou navegador web, abra o Reel desejado, toque no ícone de compartilhamento e clique em 'Copiar link'.",
-            url: "https://www.baixarreels.bond/instagram",
+            name: "Copie o link do Facebook",
+            text: "No aplicativo oficial do Facebook ou navegador web, toque em Compartilhar no vídeo ou Reel público e clique em 'Copiar link'.",
+            url: "https://www.baixarreels.bond/pt/facebook",
           },
           {
-            name: "Cole na ferramenta",
-            text: "Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em Baixar.",
-            url: "https://www.baixarreels.bond/instagram",
+            name: "Cole no BaixarReels",
+            text: "Cole a URL (suporta facebook.com/reel/, fb.watch e /share/r/) no campo de busca e clique em Baixar.",
+            url: "https://www.baixarreels.bond/pt/facebook",
           },
           {
-            name: "Faça o download do MP4",
-            text: "Selecione a resolução desejada e salve o vídeo limpo em 1080p Full HD diretamente na sua galeria ou pasta de downloads.",
-            url: "https://www.baixarreels.bond/instagram",
+            name: "Salve o arquivo MP4",
+            text: "Escolha a resolução desejada (HD ou SD) e grave o arquivo diretamente no seu celular ou computador.",
+            url: "https://www.baixarreels.bond/pt/facebook",
           },
         ]}
       />
@@ -117,22 +111,22 @@ export default function InstagramPage() {
 
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-6 my-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141417] text-zinc-200 border border-[#27272a]">
-            <InstagramIcon className="w-3.5 h-3.5 text-lime" />
-            <span>Instagram Reels Downloader</span>
+            <FacebookIcon className="w-3.5 h-3.5 text-lime" />
+            <span>Facebook Reels Downloader</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-5xl mx-auto">
-            Baixe Reels do Instagram em 1080p Full HD.
+            Baixe Reels e vídeos do Facebook em alta definição.
           </h1>
 
           <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed">
-            Cole a URL do vídeo público. Salve o arquivo MP4 com áudio original estéreo direto no rolo da câmera do iPhone ou no Android em segundos.
+            Cole a URL da publicação. Salve vídeos e Reels públicos em MP4 HD no smartphone ou PC sem anúncios invasivos e sem pedir senha.
           </p>
 
           <div className="w-full max-w-5xl mx-auto pt-2">
             <Downloader
-              initialPlatform="instagram"
-              placeholderText="Cole o link do Instagram Reel (ex: instagram.com/reel/...)"
+              initialPlatform="facebook"
+              placeholderText="Cole o link do Facebook Reel (ex: facebook.com/reel/... ou fb.watch/...)"
               className="w-full max-w-5xl mx-auto"
             />
           </div>
@@ -151,11 +145,11 @@ export default function InstagramPage() {
 
             <div className="p-2 sm:p-3.5 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141414] border border-[#27272a] text-lime flex items-center justify-center shrink-0">
-                <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Film className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="text-xs">
-                <div className="text-white font-semibold text-[11px] sm:text-xs">Galeria</div>
-                <div className="text-zinc-400 text-[10px] sm:text-[11px] hidden sm:block">iPhone e Android</div>
+                <div className="text-white font-semibold text-[11px] sm:text-xs">HD e SD</div>
+                <div className="text-zinc-400 text-[10px] sm:text-[11px] hidden sm:block">Melhor resolução</div>
               </div>
             </div>
 
@@ -184,29 +178,29 @@ export default function InstagramPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
               <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider">
-                Passo a Passo
+                Instruções Práticas
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Como baixar Reels do Instagram em 3 passos
+                Como baixar vídeos e Reels do Facebook
               </h2>
               <div className="space-y-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 <p>
-                  1. <strong className="text-zinc-200">Copie o link do Reel:</strong> No aplicativo do Instagram, abra o vídeo, toque no ícone de compartilhamento (avião de papel ou três pontos) e clique em <em>Copiar link</em>.
+                  1. <strong className="text-zinc-200">Copie o link do Facebook:</strong> No app do Facebook ou navegador web, toque em Compartilhar no vídeo ou Reel público e clique em <em>Copiar link</em>.
                 </p>
                 <p>
-                  2. <strong className="text-zinc-200">Cole na ferramenta:</strong> Acesse o BaixarReels, insira a URL copiada no campo de pesquisa acima e clique em <strong className="text-lime">Baixar</strong>.
+                  2. <strong className="text-zinc-200">Cole no BaixarReels:</strong> Cole a URL (suporta <code>facebook.com/reel/</code>, <code>fb.watch</code> e <code>/share/r/</code>) no campo acima e clique em <strong className="text-lime">Baixar</strong>.
                 </p>
                 <p>
-                  3. <strong className="text-zinc-200">Faça o download do MP4:</strong> Selecione a resolução desejada e salve o vídeo limpo diretamente na sua galeria ou pasta de downloads.
+                  3. <strong className="text-zinc-200">Salve o arquivo MP4:</strong> Escolha a qualidade (HD ou SD) e grave o arquivo diretamente no seu celular ou computador.
                 </p>
               </div>
 
               <div className="pt-2">
                 <Link
-                  href="/blog/por-que-nao-consigo-baixar-reels-do-instagram-solucoes"
+                  href="/pt/blog/como-baixar-videos-e-reels-do-facebook-share-r-fb-watch"
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime hover:underline transition-colors"
                 >
-                  <span>Problemas para baixar? Veja soluções rápidas</span>
+                  <span>Como baixar links /share/r/, Watch e fb.watch</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -214,28 +208,28 @@ export default function InstagramPage() {
 
             <div className="bg-[#0c0c0c] p-6 rounded-2xl border border-[#1f1f1f] space-y-4 shadow-sm">
               <div className="text-xs font-bold uppercase font-mono tracking-wider text-lime">
-                Vantagens Técnicas no Instagram
+                Compatibilidade Facebook
               </div>
               <ul className="space-y-3 text-xs text-zinc-400">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                  <span>Compatível com todos os links <code>instagram.com/reel/</code> e <code>/reels/</code></span>
+                  <span>Suporte a links diretos <code>facebook.com/reel/</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                  <span>Formato MP4 universal com faixa de áudio sincronizada</span>
+                  <span>Suporte a links móveis <code>facebook.com/share/r/</code> e <code>fb.watch</code></span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                  <span>Suporte completo ao Safari no iPhone (salvar em Fotos) e Chrome no Android</span>
+                  <span>Opções de download em Alta Qualidade (HD) e Qualidade Padrão (SD)</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-lime shrink-0 mt-0.5" />
-                  <span>Sem marca d&apos;água nem compressão desnecessária</span>
+                  <span>Sem marca d&apos;água e com áudio preservado</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Lock className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
-                  <span>Apenas Reels públicos (sua privacidade e segurança 100% garantidas)</span>
+                  <span>Totalmente seguro: sem login ou senha do Facebook</span>
                 </li>
               </ul>
             </div>
@@ -243,7 +237,7 @@ export default function InstagramPage() {
         </div>
       </section>
 
-      {/* Device Instructions for Instagram */}
+      {/* Device Instructions for Facebook */}
       <section className="py-16 bg-[#0c0c0c]/40 border-b border-[#1f1f1f] heavy-section-deferred">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-10 text-center sm:text-left">
@@ -251,7 +245,7 @@ export default function InstagramPage() {
               Guia por Dispositivo
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Salvar Reels do Instagram no Celular ou Computador
+              Salvar Reels do Facebook no Smartphone e PC
             </h2>
           </div>
 
@@ -259,10 +253,10 @@ export default function InstagramPage() {
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Smartphone className="w-4 h-4" />
-                <span>iPhone (iOS Safari)</span>
+                <span>iPhone / iPad (iOS)</span>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Cole o link no Safari, clique em Baixar e confirme o download. Em seguida, acesse a pasta Downloads, toque no ícone de compartilhamento e selecione <strong className="text-zinc-200">&apos;Salvar Vídeo&apos;</strong> para colocar na galeria do iPhone.
+                Use o Safari para abrir o BaixarReels, cole o link do Facebook e baixe o MP4. Abra o arquivo em Downloads, selecione Compartilhar e clique em <strong className="text-zinc-200">&apos;Salvar Vídeo&apos;</strong> para enviar para a galeria do Fotos.
               </p>
             </div>
 
@@ -272,49 +266,49 @@ export default function InstagramPage() {
                 <span>Android (Chrome)</span>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Abra o Google Chrome, cole a URL e toque em Baixar. O arquivo MP4 é salvo imediatamente na pasta <strong className="text-zinc-200">Downloads</strong> e pode ser assistido no app Galeria ou Fotos sem internet.
+                Cole a URL do Facebook no navegador Chrome. O download inicia de imediato e o vídeo é salvo automaticamente na pasta <strong className="text-zinc-200">Downloads</strong> para assistir offline quando quiser.
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs font-semibold text-lime">
                 <Monitor className="w-4 h-4" />
-                <span>PC / Mac / Linux</span>
+                <span>Computador Desktop</span>
               </div>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Abra o Instagram no computador, copie a URL do Reel na barra de navegação, cole no BaixarReels e faça o download direto do arquivo de vídeo original com máxima velocidade.
+                Copie a URL da publicação na barra de endereços do Facebook web, insira no BaixarReels e faça o download em MP4 HD no Chrome, Firefox ou Edge.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Cross Link to Facebook */}
+      {/* Cross Link to Instagram */}
       <section className="py-10 bg-black border-b border-[#1f1f1f]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <div className="text-sm font-semibold text-white">
-              Também quer baixar Reels e vídeos do Facebook?
+              Quer baixar vídeos do Instagram Reels?
             </div>
             <div className="text-xs text-zinc-400">
-              Compatível com URLs diretas de Facebook Reels, Watch e vídeos compartilhados.
+              Processamento rápido para links públicos do Instagram com áudio sincronizado.
             </div>
           </div>
           <Link
-            href="/facebook"
+            href="/pt/instagram"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#27272a] hover:border-lime/40 text-zinc-200 hover:text-lime text-xs font-mono font-medium transition-all shadow-2xs"
           >
-            <FacebookIcon className="w-4 h-4 text-lime" />
-            <span>Baixar Reels do Facebook</span>
+            <InstagramIcon className="w-4 h-4 text-lime" />
+            <span>Baixar Reels do Instagram</span>
           </Link>
         </div>
       </section>
 
       {/* FAQ */}
       <FAQ
-        items={instagramFaqs}
-        title="Dúvidas frequentes sobre baixar Reels do Instagram"
-        description="Tudo o que você precisa saber sobre formatos, áudio, privacidade e compatibilidade."
+        items={facebookFaqs}
+        title="Dúvidas frequentes sobre baixar Reels do Facebook"
+        description="Esclarecimentos sobre formatos, segurança, links do Facebook e qualidade de imagem."
       />
     </div>
   );

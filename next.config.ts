@@ -29,30 +29,66 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/blog/download-reels-instagram-guide",
-        destination: "/en/blog/download-reels-instagram-guide",
+        source: "/en",
+        destination: "/",
         permanent: true,
       },
       {
-        source: "/como-baixar-reels-do-instagram",
+        source: "/en/instagram",
         destination: "/instagram",
         permanent: true,
       },
       {
-        source: "/como-baixar-reels-do-facebook",
+        source: "/en/facebook",
         destination: "/facebook",
         permanent: true,
       },
       {
+        source: "/en/blog",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/en/blog/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
+        source: "/como-baixar-reels-do-instagram",
+        destination: "/pt/instagram",
+        permanent: true,
+      },
+      {
+        source: "/como-baixar-reels-do-facebook",
+        destination: "/pt/facebook",
+        permanent: true,
+      },
+      {
         source: "/en/how-to-download-instagram-reels",
-        destination: "/en/instagram",
+        destination: "/instagram",
         permanent: true,
       },
       {
         source: "/en/how-to-download-facebook-reels",
-        destination: "/en/facebook",
+        destination: "/facebook",
         permanent: true,
       },
+      // Redirect legacy root Portuguese blog URLs to /pt/blog/:slug
+      ...[
+        "por-que-nao-consigo-baixar-reels-do-instagram-solucoes",
+        "como-baixar-capa-thumbnail-reels-instagram-hd",
+        "como-baixar-videos-e-reels-do-facebook-share-r-fb-watch",
+        "por-que-reels-baixado-fica-sem-audio-como-resolver",
+        "como-organizar-e-arquivar-reels-baixados",
+        "resolucao-dimensoes-reels-instagram-facebook-1080p",
+        "como-baixar-audio-reels-instagram-mp3",
+        "como-baixar-reels-do-instagram-e-facebook",
+        "melhores-ferramentas-para-baixar-reels-online",
+      ].map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: `/pt/blog/${slug}`,
+        permanent: true,
+      })),
     ];
   },
   async headers() {

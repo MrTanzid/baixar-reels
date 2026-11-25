@@ -8,25 +8,25 @@ import { InstagramIcon, FacebookIcon } from "@/components/icons";
 import { Menu, X, HelpCircle, BookOpen, Home, Globe } from "lucide-react";
 
 const ROUTE_LOCALE_PAIRS: Array<[string, string]> = [
-  ["/", "/en"],
-  ["/instagram", "/en/instagram"],
-  ["/facebook", "/en/facebook"],
-  ["/blog", "/en/blog"],
+  ["/pt", "/"],
+  ["/pt/instagram", "/instagram"],
+  ["/pt/facebook", "/facebook"],
+  ["/pt/blog", "/blog"],
   [
-    "/blog/por-que-reels-baixado-fica-sem-audio-como-resolver",
-    "/en/blog/why-downloaded-instagram-reels-have-no-audio",
+    "/pt/blog/por-que-reels-baixado-fica-sem-audio-como-resolver",
+    "/blog/why-downloaded-instagram-reels-have-no-audio",
   ],
   [
-    "/blog/por-que-nao-consigo-baixar-reels-do-instagram-solucoes",
-    "/en/blog/instagram-reel-download-button-missing-how-to-save",
+    "/pt/blog/por-que-nao-consigo-baixar-reels-do-instagram-solucoes",
+    "/blog/instagram-reel-download-button-missing-how-to-save",
   ],
   [
-    "/blog/como-baixar-capa-thumbnail-reels-instagram-hd",
-    "/en/blog/how-to-download-instagram-reel-cover-thumbnail-hd",
+    "/pt/blog/como-baixar-capa-thumbnail-reels-instagram-hd",
+    "/blog/how-to-download-instagram-reel-cover-thumbnail-hd",
   ],
   [
-    "/blog/como-baixar-videos-e-reels-do-facebook-share-r-fb-watch",
-    "/en/blog/how-to-download-facebook-reels-fb-watch-share-links",
+    "/pt/blog/como-baixar-videos-e-reels-do-facebook-share-r-fb-watch",
+    "/blog/how-to-download-facebook-reels-fb-watch-share-links",
   ],
 ];
 
@@ -36,34 +36,34 @@ function getAlternateLocalePath(pathname: string, targetLocale: "pt" | "en"): st
       return targetLocale === "en" ? enPath : ptPath;
     }
   }
-  if (pathname.startsWith("/en/blog/")) {
-    return targetLocale === "en" ? pathname : "/blog";
+  if (pathname.startsWith("/pt/blog/")) {
+    return targetLocale === "en" ? "/blog" : pathname;
   }
   if (pathname.startsWith("/blog/")) {
-    return targetLocale === "en" ? "/en/blog" : pathname;
+    return targetLocale === "en" ? pathname : "/pt/blog";
   }
-  return targetLocale === "en" ? "/en" : "/";
+  return targetLocale === "en" ? "/" : "/pt";
 }
 
 export function Header({ lang }: { lang?: "pt" | "en" }) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname() || "/";
-  const isEnglish = lang ? lang === "en" : pathname.startsWith("/en");
+  const isEnglish = lang ? lang === "en" : !pathname.startsWith("/pt");
 
   const navLinks = isEnglish
     ? [
-        { href: "/en", label: "Home", icon: Home },
-        { href: "/en/instagram", label: "Instagram", icon: InstagramIcon },
-        { href: "/en/facebook", label: "Facebook", icon: FacebookIcon },
-        { href: "/en/blog", label: "Blog", icon: BookOpen },
-        { href: "/en#faq", label: "FAQ", icon: HelpCircle },
-      ]
-    : [
-        { href: "/", label: "Início", icon: Home },
+        { href: "/", label: "Home", icon: Home },
         { href: "/instagram", label: "Instagram", icon: InstagramIcon },
         { href: "/facebook", label: "Facebook", icon: FacebookIcon },
         { href: "/blog", label: "Blog", icon: BookOpen },
-        { href: "/#faq", label: "Dúvidas", icon: HelpCircle },
+        { href: "/#faq", label: "FAQ", icon: HelpCircle },
+      ]
+    : [
+        { href: "/pt", label: "Início", icon: Home },
+        { href: "/pt/instagram", label: "Instagram", icon: InstagramIcon },
+        { href: "/pt/facebook", label: "Facebook", icon: FacebookIcon },
+        { href: "/pt/blog", label: "Blog", icon: BookOpen },
+        { href: "/pt#faq", label: "Dúvidas", icon: HelpCircle },
       ];
 
   const switchTarget = getAlternateLocalePath(pathname, isEnglish ? "pt" : "en");
@@ -72,7 +72,7 @@ export function Header({ lang }: { lang?: "pt" | "en" }) {
     <header className="sticky top-0 z-40 w-full border-b border-[#1f1f23] bg-black/95 md:bg-black/90 md:backdrop-blur-md transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 gap-4">
-          <Logo href={isEnglish ? "/en" : "/"} />
+          <Logo href={isEnglish ? "/" : "/pt"} />
 
           {/* Desktop Navigation */}
           <nav

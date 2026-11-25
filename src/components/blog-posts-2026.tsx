@@ -102,7 +102,7 @@ export function PorQueNaoConsigoBaixarPost() {
           </h3>
           <p>
             Mesmo em perfis públicos, o Instagram permite ocultar o botão &quot;Baixar&quot; para evitar downloads com marca d&apos;água dentro do aplicativo. Se o Reel for público, você pode copiar a URL (`Compartilhar &rarr; Copiar link`) e colar no{" "}
-            <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt/instagram" className="text-lime underline hover:text-[#bbf758]">
               baixador de Reels do Instagram
             </Link>{" "}
             para salvar o MP4 em 1080p diretamente pelo navegador.
@@ -152,7 +152,7 @@ export function PorQueNaoConsigoBaixarPost() {
           <p>
             IPs de VPNs comerciais frequentemente sofrem limitação temporária da CDN da Meta. Desative a VPN por 10 segundos ou alterne do Wi-Fi corporativo para o 4G/5G antes de colar o link novamente. Se o problema for som mudo, confira nosso guia sobre{" "}
             <Link
-              href="/blog/por-que-reels-baixado-fica-sem-audio-como-resolver"
+              href="/pt/blog/por-que-reels-baixado-fica-sem-audio-como-resolver"
               className="text-lime underline hover:text-[#bbf758]"
             >
               por que o Reels baixado fica sem áudio
@@ -272,7 +272,7 @@ export function EnButtonMissingPost() {
           <li>Tap the <strong>Share</strong> icon and choose <strong>Copy Link</strong> (verify it includes <code>/reel/</code> or <code>/reels/</code>).</li>
           <li>
             Open{" "}
-            <Link href="/en/instagram" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels Instagram Downloader
             </Link>{" "}
             in Safari or Chrome, paste the link, and tap Download Video (MP4).
@@ -282,7 +282,7 @@ export function EnButtonMissingPost() {
         <p>
           If your saved clip plays without sound, follow our step-by-step{" "}
           <Link
-            href="/en/blog/why-downloaded-instagram-reels-have-no-audio"
+            href="/blog/why-downloaded-instagram-reels-have-no-audio"
             className="text-lime underline hover:text-[#bbf758]"
           >
             Instagram Reel muted audio fix guide
@@ -356,11 +356,11 @@ export function ComoBaixarCapaReelsPost() {
           <li>No Instagram ou Facebook, abra o Reel público, toque em <strong>Compartilhar</strong> e selecione <strong>Copiar link</strong>.</li>
           <li>
             Acesse a ferramenta principal do{" "}
-            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>{" "}
             (ou a página dedicada de{" "}
-            <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt/instagram" className="text-lime underline hover:text-[#bbf758]">
               Instagram Reels
             </Link>
             ) e cole a URL.
@@ -376,7 +376,7 @@ export function ComoBaixarCapaReelsPost() {
         <p>
           No grid do perfil do Instagram, as capas verticais 9:16 (1080×1920 px) sofrem recorte centralizado para 3:4 (1080×1440 px) ou 1:1. Mantenha títulos e rostos dentro da área segura central de 1080×1350 px — confira todos os valores no nosso guia completo de{" "}
           <Link
-            href="/blog/resolucao-dimensoes-reels-instagram-facebook-1080p"
+            href="/pt/blog/resolucao-dimensoes-reels-instagram-facebook-1080p"
             className="text-lime underline hover:text-[#bbf758]"
           >
             resolução e dimensões ideais para Reels
@@ -450,11 +450,11 @@ export function EnDownloadCoverPost() {
           <li>Open the public Reel on Instagram or Facebook, tap <strong>Share</strong>, and select <strong>Copy Link</strong>.</li>
           <li>
             Visit{" "}
-            <Link href="/en" className="text-lime underline hover:text-[#bbf758]">
-              BaixarReels English
+            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+              BaixarReels
             </Link>{" "}
             or our{" "}
-            <Link href="/en/instagram" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
               Instagram Reel Downloader
             </Link>{" "}
             and paste the link.
@@ -533,12 +533,12 @@ export function ComoBaixarFacebookLinksPost() {
         </ul>
         <p>
           Basta colar qualquer um desses cinco formatos diretamente no nosso{" "}
-          <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt/facebook" className="text-lime underline hover:text-[#bbf758]">
             baixador de Reels do Facebook
           </Link>{" "}
           ou conferir todos os detalhes no{" "}
           <Link
-            href="/blog/como-baixar-reels-do-instagram-e-facebook"
+            href="/pt/blog/como-baixar-reels-do-instagram-e-facebook"
             className="text-lime underline hover:text-[#bbf758]"
           >
             guia completo de download em 1080p
@@ -617,12 +617,12 @@ export function EnFacebookShareLinksPost() {
         </ul>
         <p>
           Paste any of these URLs into our{" "}
-          <Link href="/en/facebook" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
             Facebook Reel Downloader
           </Link>{" "}
           or read our{" "}
           <Link
-            href="/en/blog/download-reels-instagram-guide"
+            href="/blog/download-reels-instagram-guide"
             className="text-lime underline hover:text-[#bbf758]"
           >
             complete 1080p Reels downloading guide

@@ -113,7 +113,7 @@ function GuidePost() {
         <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Para baixar um Reel do Instagram, copie o link da publicação tocando no botão de compartilhar (o ícone de avião de papel), abra o{" "}
-            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>{" "}
             no navegador do seu celular ou PC, cole a URL no campo de busca e clique em Baixar Vídeo. O arquivo MP4 Full HD 1080p será salvo em menos de três segundos direto na sua galeria.
@@ -144,7 +144,7 @@ function GuidePost() {
         <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             Para baixar Reels do Facebook em alta resolução, abra o vídeo no aplicativo ou site do Facebook, clique em Compartilhar e selecione Copiar Link. Em seguida, acesse nossa ferramenta para{" "}
-            <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt/facebook" className="text-lime underline hover:text-[#bbf758]">
               baixar Reels do Facebook
             </Link>
             , cole o link na caixa e toque no botão de download. O sistema processa links dos formatos /reel/, /share/r/ e fb.watch instantaneamente.
@@ -328,7 +328,7 @@ function ToolsComparisonPost() {
         <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
             A melhor e mais segura forma de baixar Reels é através de um extrator web direto como o{" "}
-            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>
             . Ele processa links do Instagram e Facebook no navegador sem exigir instalação de aplicativos, sem pedir senha da sua conta e sem exibir anúncios invasivos com falsos botões de download.
@@ -387,7 +387,7 @@ function ToolsComparisonPost() {
             </h3>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               Você copia o link público, acessa o{" "}
-              <Link href="/instagram" className="text-lime hover:underline">
+              <Link href="/pt/instagram" className="text-lime hover:underline">
                 downloader de Reels do Instagram
               </Link>{" "}
               ou do Facebook e salva o arquivo em segundos. O navegador já gerencia a segurança e você nunca instala arquivos desconhecidos no seu telefone.
@@ -446,7 +446,7 @@ function ToolsComparisonPost() {
         </p>
         <p>
           Experimente agora mesmo: copie o link de qualquer Reel público e acesse a ferramenta no{" "}
-          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
             BaixarReels
           </Link>{" "}
           para baixar o vídeo limpo em MP4.
@@ -547,7 +547,7 @@ function AudioReelsPost() {
         </div>
         <p>
           Sites que tentam recompactar áudio diretamente em servidores sobrecarregados costumam cortar frequências ou entregar arquivos corrompidos. No{" "}
-          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
             BaixarReels
           </Link>
           , você obtém o fluxo MP4 autêntico diretamente da CDN oficial para garantir som limpo e sincronizado.
@@ -945,14 +945,14 @@ function OrganizeReelsPost() {
       <div className="space-y-4">
         <p className="text-base sm:text-lg text-zinc-200 leading-relaxed">
           Quem produz conteúdo ou pesquisa tendências nas redes sociais enfrenta o mesmo problema: a galeria do celular vira um depósito desordenado. Quando você aprende{" "}
-          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
             como organizar e arquivar seus Reels baixados para facilitar o uso
           </Link>
           , qualquer ideia de vídeo fica ao alcance de um clique. O problema de usar apenas a aba nativa de itens salvos do Instagram ou do Facebook é que ela funciona como um buraco negro. Criadores apagam publicações antigas, músicas perdem os direitos de exibição e contas mudam para o modo privado sem aviso prévio. Quando você mais precisa rever aquele gancho perfeito, o post simplesmente sumiu.
         </p>
         <p>
           A solução definitiva começa com o hábito de{" "}
-          <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
             baixar Reels em alta definição
           </Link>{" "}
           e armazenar os arquivos brutos em um sistema estruturado. Segundo um estudo sobre rotinas de produção publicado pela{" "}
@@ -980,7 +980,7 @@ function OrganizeReelsPost() {
         </div>
         <p>
           Quando você salva um vídeo dentro do aplicativo, você não tem a posse real daquele arquivo. A plataforma apenas guarda um atalho temporário. Se o criador original arquivar o perfil ou alterar a privacidade da conta, sua referência desaparece para sempre. Ao{" "}
-          <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt/instagram" className="text-lime underline hover:text-[#bbf758]">
             baixar Reels do Instagram
           </Link>{" "}
           e armazenar o arquivo MP4 no seu próprio disco ou na nuvem, você adquire autonomia total sobre o seu fluxo criativo.
@@ -1070,7 +1070,7 @@ function OrganizeReelsPost() {
         <p className="text-xs sm:text-sm text-zinc-400">
           Se o vídeo for um download feito para analisar a{" "}
           <Link
-            href="/blog/resolucao-dimensoes-reels-instagram-facebook-1080p"
+            href="/pt/blog/resolucao-dimensoes-reels-instagram-facebook-1080p"
             className="text-lime underline hover:text-[#bbf758]"
           >
             resolução correta de 1080x1920 pixels
@@ -1126,7 +1126,7 @@ function OrganizeReelsPost() {
         <p>
           Na pasta de número 5, guarde somente os arquivos sonoros de fundo e dublagens virais. Se o seu objetivo for estudar apenas a narração ou a música do post sem sobrecarregar seu armazenamento, você pode{" "}
           <Link
-            href="/blog/como-baixar-audio-reels-instagram-mp3"
+            href="/pt/blog/como-baixar-audio-reels-instagram-mp3"
             className="text-lime underline hover:text-[#bbf758]"
           >
             extrair o áudio do Reel em MP3
@@ -1203,7 +1203,7 @@ function OrganizeReelsPost() {
               , adicionar vídeos a álbuns não duplica o arquivo nem gasta memória extra:
             </p>
             <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
-              <li>Cole o link no <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">baixador de Reels do Instagram</Link> pelo Safari.</li>
+              <li>Cole o link no <Link href="/pt/instagram" className="text-lime underline hover:text-[#bbf758]">baixador de Reels do Instagram</Link> pelo Safari.</li>
               <li>No app Fotos, toque no sinal de soma (+) e crie a pasta `Acervo Reels`.</li>
               <li>Dentro da pasta, crie os álbuns: `Ganchos`, `Roteiros` e `Edição`.</li>
               <li>Toque no botão de compartilhar do vídeo e selecione **Adicionar a Álbum**.</li>
@@ -1376,7 +1376,7 @@ function DownloadReelsInstagramPost() {
         </p>
         <p>
           A dedicated{" "}
-          <Link href="/en/instagram" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+          <Link href="/instagram" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
             Instagram Reel downloader
           </Link>{" "}
           takes a different route. Instead of recording pixels off your display, it reads the public link data. It then locates the exact MP4 video file stored on Meta content delivery servers. You get the untouched master video file that the creator uploaded, without any digital noise or forced compression.
@@ -1413,7 +1413,7 @@ function DownloadReelsInstagramPost() {
         </p>
         <p>
           If your downloaded Reel still plays silently on iPhone or Android, check our detailed troubleshooting guide on{" "}
-          <Link href="/en/blog/why-downloaded-instagram-reels-have-no-audio" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+          <Link href="/blog/why-downloaded-instagram-reels-have-no-audio" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
             why downloaded Instagram Reels have no audio and how to fix it
           </Link>
           .
@@ -1478,7 +1478,7 @@ function DownloadReelsInstagramPost() {
         </ul>
         <p>
           If you produce content and want to ensure your uploads never get downscaled by Instagram compression system, review our in-depth{" "}
-          <Link href="/blog/resolucao-dimensoes-reels-instagram-facebook-1080p" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+          <Link href="/pt/blog/resolucao-dimensoes-reels-instagram-facebook-1080p" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
             Reels resolution and safe zones guide
           </Link>
           . It explains how to set your camera and editing timeline for crisp playback.
@@ -1621,7 +1621,7 @@ function DownloadReelsInstagramPost() {
 
         <p className="pt-2">
           Ready to save your clip? Paste the URL directly into the{" "}
-          <Link href="/en/instagram" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+          <Link href="/instagram" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
             Instagram Reel Downloader
           </Link>
           .
@@ -1669,14 +1669,14 @@ function DownloadReelsInstagramPost() {
         </p>
         <p>
           Always keep your device secure by avoiding tools that ask for account credentials. If you are a creator collecting inspiration for future video projects, combine this download process with{" "}
-          <Link href="/blog/como-organizar-e-arquivar-reels-baixados" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+          <Link href="/pt/blog/como-organizar-e-arquivar-reels-baixados" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
             organizing your video swipe file
           </Link>{" "}
           in Notion or local folders so your creative assets stay structured and easy to find.
         </p>
         <div className="pt-2">
           <Link
-            href="/en/instagram"
+            href="/instagram"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] text-black font-bold text-xs font-mono transition-all shadow-[0_0_20px_rgba(167,244,50,0.2)]"
           >
             <span>Try the 1080p Instagram Reel Downloader Now</span>
@@ -1746,7 +1746,7 @@ function PorQueReelsSemAudioPost() {
         </h2>
         <p>
           Mesmo quando você tenta salvar o seu próprio Reel pelo botão nativo do Instagram, a plataforma remove automaticamente músicas comerciais protegidas por direitos autorais. Se o vídeo original foi publicado usando o catálogo de músicas do Instagram, o download direto da publicação pública via{" "}
-          <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/pt/instagram" className="text-lime underline hover:text-[#bbf758]">
             extrator online de Reels
           </Link>{" "}
           preserva o fluxo muxado exatamente como é reproduzido no navegador público.
@@ -1775,11 +1775,11 @@ function PorQueReelsSemAudioPost() {
           <li>Copie o link direto do Reel público no Instagram ou Facebook.</li>
           <li>
             Cole na página inicial do{" "}
-            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt" className="text-lime underline hover:text-[#bbf758]">
               BaixarReels
             </Link>{" "}
             ou na página dedicada para{" "}
-            <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/pt/facebook" className="text-lime underline hover:text-[#bbf758]">
               Reels do Facebook
             </Link>
             .
@@ -1860,7 +1860,7 @@ function WhyReelsNoAudioPost() {
         </h2>
         <p>
           If you save a draft or published Reel using Instagram&apos;s built-in download button, licensed catalog music is intentionally muted. Using a direct muxed-stream extractor like our{" "}
-          <Link href="/en/instagram" className="text-lime underline hover:text-[#bbf758]">
+          <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
             Instagram Reel Downloader
           </Link>{" "}
           retrieves the complete public web MP4 stream with sound intact whenever the post is publicly playable with audio.
@@ -1886,11 +1886,11 @@ function WhyReelsNoAudioPost() {
           <li>Copy the public Reel URL from Instagram or Facebook.</li>
           <li>
             Paste it into{" "}
-            <Link href="/en" className="text-lime underline hover:text-[#bbf758]">
-              BaixarReels English
+            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+              BaixarReels
             </Link>{" "}
             or our{" "}
-            <Link href="/en/facebook" className="text-lime underline hover:text-[#bbf758]">
+            <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
               Facebook Reel Downloader
             </Link>
             .

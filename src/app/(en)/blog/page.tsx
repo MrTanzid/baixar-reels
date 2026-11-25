@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   description:
     "Practical guides, technical deep-dives, and troubleshooting tutorials for downloading Instagram and Facebook Reels in 1080p MP4 without watermarks.",
   alternates: {
-    canonical: "https://www.baixarreels.bond/en/blog",
+    canonical: "https://www.baixarreels.bond/blog",
     languages: {
-      "pt-BR": "https://www.baixarreels.bond/blog",
-      pt: "https://www.baixarreels.bond/blog",
-      en: "https://www.baixarreels.bond/en/blog",
+      en: "https://www.baixarreels.bond/blog",
+      "pt-BR": "https://www.baixarreels.bond/pt/blog",
+      pt: "https://www.baixarreels.bond/pt/blog",
       "x-default": "https://www.baixarreels.bond/blog",
     },
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Blog & Troubleshooting Guides | BaixarReels",
     description:
       "Learn about Reels video codecs, fixing muted audio downloads, and saving 1080p Full HD MP4 files safely.",
-    url: "https://www.baixarreels.bond/en/blog",
+    url: "https://www.baixarreels.bond/blog",
     locale: "en_US",
     type: "website",
   },
@@ -40,8 +40,8 @@ export default function EnglishBlogIndexPage() {
     <div className="flex flex-col min-h-screen bg-black text-white">
       <BreadcrumbStructuredData
         items={[
-          { name: "Home", url: "https://www.baixarreels.bond/en" },
-          { name: "Blog", url: "https://www.baixarreels.bond/en/blog" },
+          { name: "Home", url: "https://www.baixarreels.bond" },
+          { name: "Blog", url: "https://www.baixarreels.bond/blog" },
         ]}
       />
 
@@ -99,7 +99,7 @@ export default function EnglishBlogIndexPage() {
                     </div>
 
                     <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-lime transition-colors leading-snug">
-                      <Link href={`/en/blog/${featured.slug}`}>{featured.title}</Link>
+                      <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
                     </h2>
 
                     <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-4">
@@ -112,7 +112,7 @@ export default function EnglishBlogIndexPage() {
                       By <span className="text-zinc-200">{featured.author.name}</span>
                     </div>
                     <Link
-                      href={`/en/blog/${featured.slug}`}
+                      href={`/blog/${featured.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-lime group-hover:translate-x-0.5 transition-transform"
                     >
                       <span>Read full guide</span>
@@ -165,7 +165,7 @@ export default function EnglishBlogIndexPage() {
                           </div>
 
                           <h3 className="text-base font-bold text-white group-hover:text-lime transition-colors line-clamp-2 leading-snug">
-                            <Link href={`/en/blog/${post.slug}`}>{post.title}</Link>
+                            <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                           </h3>
 
                           <p className="text-xs text-zinc-400 line-clamp-3 leading-relaxed">
@@ -176,7 +176,7 @@ export default function EnglishBlogIndexPage() {
 
                       <div className="p-5 pt-0">
                         <Link
-                          href={`/en/blog/${post.slug}`}
+                          href={`/blog/${post.slug}`}
                           className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-lime hover:underline"
                         >
                           <span>Read guide</span>
@@ -205,7 +205,7 @@ export default function EnglishBlogIndexPage() {
               </p>
             </div>
             <Link
-              href="/en"
+              href="/"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lime hover:bg-[#bbf758] active:scale-[0.98] text-black font-bold text-xs font-mono transition-all shrink-0 shadow-[0_0_20px_rgba(167,244,50,0.2)]"
             >
               <span>Open Downloader</span>

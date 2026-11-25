@@ -86,7 +86,7 @@ export function WorkflowPipeline({ lang = "pt" }: { lang?: Lang }) {
         steps={steps.map((s) => ({
           name: s.title,
           text: s.desc,
-          url: isEn ? "https://www.baixarreels.bond/en" : "https://www.baixarreels.bond",
+          url: isEn ? "https://www.baixarreels.bond" : "https://www.baixarreels.bond/pt",
         }))}
       />
 
@@ -356,7 +356,7 @@ export function PlatformShowcase({ lang = "pt" }: { lang?: Lang }) {
                 {isEn ? "MP4 Video & Cover JPG" : "Vídeo MP4 e Capa JPG"}
               </span>
               <Link
-                href={isEn ? "/en/instagram" : "/instagram"}
+                href={isEn ? "/instagram" : "/pt/instagram"}
                 className="min-h-[40px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#141417] border border-[#27272a] hover:border-zinc-500 text-white font-semibold text-xs transition-colors"
               >
                 <span>{isEn ? "Open Instagram Downloader" : "Baixar Reels do Instagram"}</span>
@@ -406,7 +406,7 @@ export function PlatformShowcase({ lang = "pt" }: { lang?: Lang }) {
                 {isEn ? "Original HD Stream" : "Qualidade Original HD"}
               </span>
               <Link
-                href={isEn ? "/en/facebook" : "/facebook"}
+                href={isEn ? "/facebook" : "/pt/facebook"}
                 className="min-h-[40px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#141417] border border-[#27272a] hover:border-zinc-500 text-white font-semibold text-xs transition-colors"
               >
                 <span>{isEn ? "Open Facebook Downloader" : "Baixar Vídeos do Facebook"}</span>
