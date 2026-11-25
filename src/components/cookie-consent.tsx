@@ -82,7 +82,7 @@ export function CookieConsent({ lang = "pt" }: { lang?: "pt" | "en" }) {
               type="button"
               onClick={handleAcceptEssential}
               aria-label={isEn ? "Close cookie notice" : "Fechar aviso de cookies"}
-              className="text-zinc-400 hover:text-white p-2 -mr-1 -mt-1 min-w-[36px] min-h-[36px] flex items-center justify-center transition-colors cursor-pointer"
+              className="text-zinc-400 hover:text-white p-2 -mr-2 -mt-2 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -116,11 +116,11 @@ export function CookieConsent({ lang = "pt" }: { lang?: "pt" | "en" }) {
             )}
           </p>
 
-          <div className="pt-2 flex items-center gap-2">
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime text-black font-semibold text-xs hover:bg-[#bbf758] transition-all shadow-xs cursor-pointer active:scale-95"
+              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-lime text-black font-semibold text-xs hover:bg-[#bbf758] transition-colors cursor-pointer active:scale-[0.97]"
             >
               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>{isEn ? "Accept All" : "Aceitar Todos"}</span>
@@ -128,7 +128,7 @@ export function CookieConsent({ lang = "pt" }: { lang?: "pt" | "en" }) {
             <button
               type="button"
               onClick={handleAcceptEssential}
-              className="px-3 py-1.5 rounded-xl bg-[#18181b] border border-[#27272a] text-zinc-300 hover:text-white hover:border-zinc-500 text-xs font-mono transition-all cursor-pointer active:scale-95"
+              className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-zinc-200 hover:text-white hover:border-zinc-500 text-xs font-mono transition-colors cursor-pointer active:scale-[0.97]"
             >
               {isEn ? "Essential Only" : "Apenas Essenciais"}
             </button>

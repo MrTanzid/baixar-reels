@@ -17,7 +17,6 @@ import {
 import { BlogPostContent } from "@/components/blog-post-content";
 import { TableOfContents, TOCItem } from "@/components/table-of-contents";
 import { ShareButtons } from "@/components/share-buttons";
-import { FontResizer } from "@/components/font-resizer";
 import { Downloader } from "@/components/downloader";
 
 interface BlogPostPageProps {
@@ -215,23 +214,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* 1. HERO SECTION */}
       <header className="relative border-b border-[#1f1f23] overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 space-y-8">
-          {/* Top Navigation Row: Back Link + Meta Badges + Font Resizer */}
+          {/* Top Navigation Row: Back Link + Meta Badge */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <Link
               href="/pt/blog"
-              className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0c0c0c] hover:bg-[#141417] border border-[#1f1f23] hover:border-lime/40 text-zinc-300 hover:text-white transition-colors group"
+              className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0c0c0c] hover:bg-[#141417] border border-[#1f1f23] hover:border-lime/40 text-zinc-300 hover:text-white transition-colors group"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-lime group-hover:-translate-x-1 transition-transform" />
               <span>Todos os Artigos</span>
             </Link>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141417] text-zinc-200 border border-[#27272a]">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
-                <span className="text-lime font-semibold">{post.category}</span>
-              </span>
-              <FontResizer targetSelector="article" />
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141417] text-zinc-200 border border-[#27272a]">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+              <span className="text-lime font-semibold">{post.category}</span>
+            </span>
           </div>
 
           {/* Main Title & Lead (Full Width matching header, cover image, and author bar) */}

@@ -306,7 +306,7 @@ export function Downloader({
                     onClick={handlePaste}
                     title={isEn ? "Paste link" : "Colar link"}
                     aria-label={isEn ? "Paste link from clipboard" : "Colar link copiado"}
-                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141417] border border-[#27272a] text-xs font-medium text-zinc-200 hover:text-white hover:border-zinc-500 active:scale-[0.97] transition-all cursor-pointer"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141417] border border-[#27272a] text-xs font-medium text-zinc-200 hover:text-white hover:border-zinc-500 active:scale-[0.97] transition-all cursor-pointer"
                   >
                     {copiedNotification ? (
                       <Check className="w-3.5 h-3.5 text-lime" />
@@ -378,7 +378,7 @@ export function Downloader({
                 key={item.url}
                 type="button"
                 onClick={() => handleSubmit(undefined, item.url)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-[#27272a] hover:border-zinc-500 text-zinc-300 hover:text-white transition-colors max-w-[200px] truncate cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#09090b] border border-[#27272a] hover:border-zinc-500 text-zinc-300 hover:text-white transition-colors max-w-[200px] truncate cursor-pointer"
                 title={item.url}
               >
                 {item.platform === "instagram" ? (
@@ -393,7 +393,7 @@ export function Downloader({
           <button
             type="button"
             onClick={clearRecentLinks}
-            className="px-2 py-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="min-h-[40px] px-3 py-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-[#141417] transition-colors cursor-pointer"
           >
             {isEn ? "Clear" : "Limpar"}
           </button>
@@ -437,7 +437,7 @@ export function Downloader({
           <button
             type="button"
             onClick={() => handleSubmit()}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 transition-colors shrink-0 cursor-pointer"
+            className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 border border-zinc-700 text-zinc-200 hover:bg-zinc-700 transition-colors shrink-0 cursor-pointer"
           >
             <RefreshCw className="w-3 h-3" />
             {isEn ? "Retry" : "Tentar"}

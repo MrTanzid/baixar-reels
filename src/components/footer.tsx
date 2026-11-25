@@ -131,12 +131,12 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
               <span className="text-zinc-400">{isEn ? "Language:" : "Idioma:"}</span>
               <Link
                 href="/"
                 hrefLang="en"
-                className={`px-2.5 py-1 rounded-md border transition-colors ${
+                className={`min-h-[40px] inline-flex items-center px-3 py-1.5 rounded-lg border transition-colors ${
                   isEn
                     ? "border-lime/50 text-white bg-[#141417]"
                     : "border-[#27272a] text-zinc-400 hover:text-white"
@@ -147,7 +147,7 @@ export function Footer({ lang = "pt" }: { lang?: "pt" | "en" }) {
               <Link
                 href="/pt"
                 hrefLang="pt-BR"
-                className={`px-2.5 py-1 rounded-md border transition-colors ${
+                className={`min-h-[40px] inline-flex items-center px-3 py-1.5 rounded-lg border transition-colors ${
                   !isEn
                     ? "border-lime/50 text-white bg-[#141417]"
                     : "border-[#27272a] text-zinc-400 hover:text-white"

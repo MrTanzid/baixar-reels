@@ -595,7 +595,7 @@ export function DeviceSwitcher({ lang = "pt" }: { lang?: Lang }) {
             </p>
           </div>
 
-          <div className="inline-flex p-1 rounded-xl bg-[#09090b] border border-[#27272a] gap-1 self-start">
+          <div className="inline-flex flex-wrap p-1 rounded-xl bg-[#09090b] border border-[#27272a] gap-1 self-start max-w-full">
             {(["iphone", "android", "pc"] as const).map((key) => {
               const isSelected = device === key;
               const DIcon = deviceData[key].icon;
@@ -604,7 +604,7 @@ export function DeviceSwitcher({ lang = "pt" }: { lang?: Lang }) {
                   key={key}
                   type="button"
                   onClick={() => setDevice(key)}
-                  className={`min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                  className={`min-h-[42px] sm:min-h-[38px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                     isSelected
                       ? "bg-lime text-black font-semibold"
                       : "text-zinc-400 hover:text-white font-medium"
@@ -951,7 +951,7 @@ export function InteractiveFAQ({ lang = "pt" }: { lang?: Lang }) {
                     setActiveCategory(cat.id);
                     setOpenIndex(0);
                   }}
-                  className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                  className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-2 rounded-lg text-xs transition-colors cursor-pointer ${
                     isActive
                       ? "bg-[#141417] border border-lime/40 text-white font-semibold"
                       : "border border-transparent text-zinc-400 hover:text-white font-medium"
@@ -982,7 +982,7 @@ export function InteractiveFAQ({ lang = "pt" }: { lang?: Lang }) {
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
-                      className={`w-full text-left flex items-center justify-between gap-4 py-1 text-sm sm:text-base font-medium transition-colors rounded-md cursor-pointer ${
+                      className={`w-full min-h-[48px] text-left flex items-center justify-between gap-4 py-2 text-sm sm:text-base font-medium transition-colors rounded-md cursor-pointer ${
                         isOpen ? "text-white" : "text-zinc-300 hover:text-white"
                       }`}
                       aria-expanded={isOpen}

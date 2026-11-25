@@ -177,7 +177,7 @@ export function InteractiveTable({
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "table"
                 ? "bg-[#141417] text-white border border-[#27272a]"
                 : "text-zinc-400 hover:text-zinc-200 border border-transparent"
@@ -190,7 +190,7 @@ export function InteractiveTable({
           <button
             type="button"
             onClick={() => setViewMode("cards")}
-            className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "cards"
                 ? "bg-[#141417] text-lime border border-[#27272a]"
                 : "text-zinc-400 hover:text-zinc-200 border border-transparent"

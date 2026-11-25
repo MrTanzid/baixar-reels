@@ -153,7 +153,7 @@ export function VideoPreview({ video, onReset, lang = "pt" }: VideoPreviewProps)
                   onClick={handleCopyTitle}
                   title={isEn ? "Copy caption / title" : "Copiar legenda / título"}
                   aria-label={isEn ? "Copy caption or title" : "Copiar legenda ou título"}
-                  className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141417] border border-[#27272a] text-xs font-medium text-zinc-300 hover:text-white hover:border-zinc-500 shrink-0 cursor-pointer transition-colors"
+                  className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#141417] border border-[#27272a] text-xs font-medium text-zinc-300 hover:text-white hover:border-zinc-500 shrink-0 cursor-pointer transition-colors"
                 >
                   {copiedTitle ? (
                     <Check className="w-3.5 h-3.5 text-lime" />

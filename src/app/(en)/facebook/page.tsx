@@ -266,13 +266,13 @@ export default function EnglishFacebookPage() {
               <details
                 key={faq.question}
                 open={i === 0}
-                className="group p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs"
+                className="group rounded-xl bg-[#0c0c0c] border border-[#1f1f23] text-xs sm:text-sm"
               >
-                <summary className="font-mono font-bold text-white cursor-pointer list-none flex items-center justify-between gap-4">
-                  <span>{faq.question}</span>
-                  <span className="text-lime group-open:rotate-180 transition-transform">▼</span>
+                <summary className="min-h-[48px] px-4 py-3.5 font-mono font-bold text-white cursor-pointer list-none flex items-center justify-between gap-4 select-none">
+                  <span className="leading-snug">{faq.question}</span>
+                  <span className="text-lime group-open:rotate-180 transition-transform shrink-0 text-xs">▼</span>
                 </summary>
-                <p className="mt-2.5 text-zinc-400 leading-relaxed pt-2 border-t border-[#1f1f1f]">
+                <p className="px-4 pb-4 pt-2.5 text-zinc-400 leading-relaxed border-t border-[#1f1f23]">
                   {faq.answer}
                 </p>
               </details>

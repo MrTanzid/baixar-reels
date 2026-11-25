@@ -85,7 +85,7 @@ export function FAQ({
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className={`w-full text-left flex items-center justify-between gap-4 py-1 text-sm sm:text-base font-medium transition-colors rounded-md cursor-pointer ${
+                  className={`w-full min-h-[48px] text-left flex items-center justify-between gap-4 py-2 text-sm sm:text-base font-medium transition-colors rounded-md cursor-pointer ${
                     isOpen ? "text-white" : "text-zinc-300 hover:text-white"
                   }`}
                   aria-expanded={isOpen}

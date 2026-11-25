@@ -17,7 +17,6 @@ import {
 import { BlogPostContent } from "@/components/blog-post-content";
 import { TableOfContents, TOCItem } from "@/components/table-of-contents";
 import { ShareButtons } from "@/components/share-buttons";
-import { FontResizer } from "@/components/font-resizer";
 import { Downloader } from "@/components/downloader";
 
 interface EnglishBlogPostPageProps {
@@ -176,19 +175,16 @@ export default async function EnglishBlogPostPage({ params }: EnglishBlogPostPag
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <Link
               href="/blog"
-              className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0c0c0c] hover:bg-[#141417] border border-[#1f1f23] hover:border-lime/40 text-zinc-300 hover:text-white transition-colors group"
+              className="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0c0c0c] hover:bg-[#141417] border border-[#1f1f23] hover:border-lime/40 text-zinc-300 hover:text-white transition-colors group"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-lime group-hover:-translate-x-1 transition-transform" />
               <span>All Articles</span>
             </Link>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141417] text-zinc-200 border border-[#27272a]">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
-                <span className="text-lime font-semibold">{post.category}</span>
-              </span>
-              <FontResizer targetSelector="article" lang="en" />
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141417] text-zinc-200 border border-[#27272a]">
+              <span className="w-1.5 h-1.5 rounded-full bg-lime" />
+              <span className="text-lime font-semibold">{post.category}</span>
+            </span>
           </div>
 
           <div className="w-full space-y-4">
