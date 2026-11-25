@@ -160,12 +160,12 @@ export default function SobrePage() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 p-4 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] hover:border-lime/60 transition-all text-xs w-full sm:w-auto"
               >
-                <div className="w-2 h-2 rounded-full bg-lime animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-lime shrink-0" />
                 <div>
                   <div className="font-mono font-semibold text-white group-hover:text-lime transition-colors">
                     Conheça a TTech (ttech.bond)
                   </div>
-                  <div className="text-zinc-500 text-[11px]">
+                  <div className="text-zinc-400 text-[11px]">
                     Mais de 430 ferramentas online gratuitas para criadores, estudantes e desenvolvedores.
                   </div>
                 </div>

@@ -3,12 +3,9 @@ import { blogPosts } from "@/data/blog-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.baixarreels.bond";
-  // Stable release date for static pages prevents unnecessary crawler churn
-  const releaseDate = new Date("2026-11-15T20:00:00.000Z");
+  const releaseDate = new Date("2026-11-26T00:00:00.000Z");
 
-  // Core service and informational landing pages (Portuguese + English)
   const staticRoutes: MetadataRoute.Sitemap = [
-    // Portuguese Core Pages
     {
       url: `${baseUrl}`,
       lastModified: releaseDate,
@@ -52,36 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
-      url: `${baseUrl}/como-baixar-reels-do-instagram`,
-      lastModified: releaseDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          "pt-BR": `${baseUrl}/como-baixar-reels-do-instagram`,
-          "pt": `${baseUrl}/como-baixar-reels-do-instagram`,
-          "en": `${baseUrl}/en/how-to-download-instagram-reels`,
-          "x-default": `${baseUrl}/como-baixar-reels-do-instagram`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/como-baixar-reels-do-facebook`,
-      lastModified: releaseDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          "pt-BR": `${baseUrl}/como-baixar-reels-do-facebook`,
-          "pt": `${baseUrl}/como-baixar-reels-do-facebook`,
-          "en": `${baseUrl}/en/how-to-download-facebook-reels`,
-          "x-default": `${baseUrl}/como-baixar-reels-do-facebook`,
-        },
-      },
-    },
-
-    // English Core Pages (US & Global Markets)
-    {
       url: `${baseUrl}/en`,
       lastModified: releaseDate,
       changeFrequency: "daily",
@@ -124,40 +91,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
-      url: `${baseUrl}/en/how-to-download-instagram-reels`,
-      lastModified: releaseDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          "pt-BR": `${baseUrl}/como-baixar-reels-do-instagram`,
-          "pt": `${baseUrl}/como-baixar-reels-do-instagram`,
-          "en": `${baseUrl}/en/how-to-download-instagram-reels`,
-          "x-default": `${baseUrl}/como-baixar-reels-do-instagram`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/en/how-to-download-facebook-reels`,
-      lastModified: releaseDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-      alternates: {
-        languages: {
-          "pt-BR": `${baseUrl}/como-baixar-reels-do-facebook`,
-          "pt": `${baseUrl}/como-baixar-reels-do-facebook`,
-          "en": `${baseUrl}/en/how-to-download-facebook-reels`,
-          "x-default": `${baseUrl}/como-baixar-reels-do-facebook`,
-        },
-      },
-    },
-
-    // Global Hubs & Legal
-    {
       url: `${baseUrl}/blog`,
       lastModified: releaseDate,
       changeFrequency: "daily",
       priority: 0.85,
+      alternates: {
+        languages: {
+          "pt-BR": `${baseUrl}/blog`,
+          "pt": `${baseUrl}/blog`,
+          "en": `${baseUrl}/en/blog`,
+          "x-default": `${baseUrl}/blog`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/en/blog`,
+      lastModified: releaseDate,
+      changeFrequency: "daily",
+      priority: 0.85,
+      alternates: {
+        languages: {
+          "pt-BR": `${baseUrl}/blog`,
+          "pt": `${baseUrl}/blog`,
+          "en": `${baseUrl}/en/blog`,
+          "x-default": `${baseUrl}/blog`,
+        },
+      },
     },
     {
       url: `${baseUrl}/sobre`,
@@ -203,13 +162,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic editorial blog post routes
-  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt || post.publishedAt),
-    changeFrequency: "weekly",
-    priority: post.featured ? 0.85 : 0.75,
-  }));
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => {
+    const pathPrefix = post.lang === "en" ? "/en/blog" : "/blog";
+    const altPrefix = post.lang === "en" ? "/blog" : "/en/blog";
+
+    return {
+      url: `${baseUrl}${pathPrefix}/${post.slug}`,
+      lastModified: new Date(post.updatedAt || post.publishedAt),
+      changeFrequency: "weekly",
+      priority: post.featured ? 0.85 : 0.75,
+      ...(post.alternateSlug
+        ? {
+            alternates: {
+              languages: {
+                "pt-BR":
+                  post.lang === "pt"
+                    ? `${baseUrl}${pathPrefix}/${post.slug}`
+                    : `${baseUrl}${altPrefix}/${post.alternateSlug}`,
+                en:
+                  post.lang === "en"
+                    ? `${baseUrl}${pathPrefix}/${post.slug}`
+                    : `${baseUrl}${altPrefix}/${post.alternateSlug}`,
+              },
+            },
+          }
+        : {}),
+    };
+  });
 
   return [...staticRoutes, ...blogRoutes];
 }

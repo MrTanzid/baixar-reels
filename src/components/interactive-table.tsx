@@ -18,18 +18,21 @@ interface InteractiveTableProps {
   columns: TableColumn[];
   rows: TableRow[];
   title?: string;
-  defaultView?: "table" | "cards";
+  defaultView?: "auto" | "table" | "cards";
+  lang?: "pt" | "en";
 }
 
 export function InteractiveTable({
   columns,
   rows,
-  defaultView = "table",
+  defaultView = "auto",
+  lang = "pt",
 }: InteractiveTableProps) {
+  const isEn = lang === "en";
   const [searchTerm, setSearchTerm] = useState("");
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
-  const [viewMode, setViewMode] = useState<"table" | "cards">(defaultView);
+  const [viewMode, setViewMode] = useState<"auto" | "table" | "cards">(defaultView);
 
   const filteredRows = useMemo(() => {
     let result = [...rows];
@@ -48,13 +51,13 @@ export function InteractiveTable({
         const valA = String(a[sortKey] || "");
         const valB = String(b[sortKey] || "");
         return sortOrder === "asc"
-          ? valA.localeCompare(valB, "pt-BR")
-          : valB.localeCompare(valA, "pt-BR");
+          ? valA.localeCompare(valB, isEn ? "en-US" : "pt-BR")
+          : valB.localeCompare(valA, isEn ? "en-US" : "pt-BR");
       });
     }
 
     return result;
-  }, [rows, searchTerm, sortKey, sortOrder]);
+  }, [rows, searchTerm, sortKey, sortOrder, isEn]);
 
   const handleSort = (key: string) => {
     if (sortKey === key) {
@@ -65,135 +68,146 @@ export function InteractiveTable({
     }
   };
 
+  const showTable = viewMode === "table" || viewMode === "auto";
+  const showCards = viewMode === "cards" || viewMode === "auto";
+
+  const renderTable = (wrapperClass: string) => (
+    <div className={`${wrapperClass} relative rounded-2xl border border-[#1f1f23] overflow-x-auto bg-[#0c0c0c]`}>
+      <table className="w-full text-left text-xs font-mono whitespace-nowrap sm:whitespace-normal">
+        <thead className="bg-[#141417] text-white border-b border-[#1f1f23]">
+          <tr>
+            {columns.map((col) => (
+              <th
+                key={col.key}
+                onClick={() => handleSort(col.key)}
+                className={`p-3 font-semibold cursor-pointer select-none hover:text-lime transition-colors ${
+                  col.highlight ? "text-lime" : ""
+                }`}
+              >
+                <div className="flex items-center gap-1.5">
+                  <span>{col.label}</span>
+                  <ArrowUpDown className="w-3 h-3 opacity-70" />
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#1f1f23] text-zinc-300">
+          {filteredRows.length > 0 ? (
+            filteredRows.map((row) => (
+              <tr key={row.id} className="hover:bg-[#141417]/60 transition-colors">
+                {columns.map((col) => (
+                  <td
+                    key={col.key}
+                    className={`p-3 ${col.highlight ? "font-semibold text-lime" : ""}`}
+                  >
+                    {row[col.key]}
+                  </td>
+                ))}
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={columns.length} className="p-6 text-center text-zinc-400 font-mono">
+                {isEn
+                  ? `No results found for "${searchTerm}".`
+                  : `Nenhum resultado encontrado para "${searchTerm}".`}
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  const renderCards = (wrapperClass: string) => (
+    <div className={`${wrapperClass} grid grid-cols-1 gap-2.5`}>
+      {filteredRows.length > 0 ? (
+        filteredRows.map((row) => (
+          <div
+            key={row.id}
+            className="p-3.5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f23] space-y-2 text-xs font-mono"
+          >
+            {columns.map((col, idx) => (
+              <div
+                key={col.key}
+                className={`flex items-start justify-between gap-3 py-1 ${
+                  idx !== columns.length - 1 ? "border-b border-[#141417]" : ""
+                }`}
+              >
+                <span className="text-zinc-400 shrink-0">{col.label}</span>
+                <span
+                  className={`text-right ${
+                    col.highlight ? "font-bold text-lime" : "text-zinc-200"
+                  }`}
+                >
+                  {row[col.key]}
+                </span>
+              </div>
+            ))}
+          </div>
+        ))
+      ) : (
+        <div className="p-6 text-center rounded-2xl bg-[#0c0c0c] border border-[#1f1f23] text-zinc-400 font-mono text-xs">
+          {isEn ? "No results found." : "Nenhum resultado encontrado."}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="space-y-3 my-6">
       {/* Top Filter and View Switch Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         {/* Search Filter */}
         <div className="relative flex-1">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Filtrar dados da tabela..."
-            className="w-full h-9 pl-8 pr-3 rounded-xl bg-[#0c0c0c] border border-[#1f1f1f] text-xs font-mono text-zinc-200 placeholder:text-zinc-500 focus:border-lime focus:ring-1 focus:ring-lime/30 outline-none transition-all"
+            placeholder={isEn ? "Filter table data..." : "Filtrar dados da tabela..."}
+            aria-label={isEn ? "Filter table data" : "Filtrar dados da tabela"}
+            className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#0c0c0c] border border-[#1f1f23] text-xs font-mono text-zinc-200 placeholder:text-zinc-400 focus:border-lime outline-none transition-colors"
           />
         </div>
 
-        {/* View Switcher: Table vs Cards (huge for small mobile screens) */}
-        <div className="flex items-center gap-1 bg-[#0c0c0c] p-1 rounded-xl border border-[#1f1f1f] self-end sm:self-auto shrink-0">
+        {/* View Switcher: Table vs Cards */}
+        <div className="flex items-center gap-1 bg-[#0c0c0c] p-1 rounded-xl border border-[#1f1f23] self-end sm:self-auto shrink-0">
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "table"
-                ? "bg-[#141414] text-white border border-[#27272a]"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-[#141417] text-white border border-[#27272a]"
+                : "text-zinc-400 hover:text-zinc-200 border border-transparent"
             }`}
-            title="Visualização em Tabela"
+            title={isEn ? "Table view" : "Visualização em Tabela"}
           >
-            <TableIcon className="w-3 h-3" />
-            <span className="hidden xs:inline">Tabela</span>
+            <TableIcon className="w-3.5 h-3.5" />
+            <span>{isEn ? "Table" : "Tabela"}</span>
           </button>
           <button
             type="button"
             onClick={() => setViewMode("cards")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "cards"
-                ? "bg-[#141414] text-lime border border-[#27272a]"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-[#141417] text-lime border border-[#27272a]"
+                : "text-zinc-400 hover:text-zinc-200 border border-transparent"
             }`}
-            title="Visualização em Cards Móveis"
+            title={isEn ? "Card view" : "Visualização em Cards"}
           >
-            <LayoutGrid className="w-3 h-3" />
-            <span className="hidden xs:inline">Cards</span>
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>Cards</span>
           </button>
         </div>
       </div>
 
-      {/* Render Table or Cards based on viewMode */}
-      {viewMode === "table" ? (
-        <div className="relative rounded-2xl border border-[#1f1f1f] overflow-x-auto bg-[#0c0c0c]">
-          <table className="w-full text-left text-xs font-mono whitespace-nowrap sm:whitespace-normal">
-            <thead className="bg-[#141414] text-white border-b border-[#1f1f1f]">
-              <tr>
-                {columns.map((col) => (
-                  <th
-                    key={col.key}
-                    onClick={() => handleSort(col.key)}
-                    className={`p-3 font-semibold cursor-pointer select-none hover:text-lime transition-colors ${
-                      col.highlight ? "text-lime" : ""
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span>{col.label}</span>
-                      <ArrowUpDown className="w-3 h-3 opacity-60" />
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#1f1f1f] text-zinc-300">
-              {filteredRows.length > 0 ? (
-                filteredRows.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#141414]/50 transition-colors">
-                    {columns.map((col) => (
-                      <td
-                        key={col.key}
-                        className={`p-3 ${col.highlight ? "font-semibold text-lime" : ""}`}
-                      >
-                        {row[col.key]}
-                      </td>
-                    ))}
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={columns.length} className="p-6 text-center text-zinc-500 font-mono">
-                    Nenhum resultado encontrado para &quot;{searchTerm}&quot;.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        /* Mobile Cards Layout: Perfect for small screens (iPhone SE, Galaxy A series, etc.) */
-        <div className="grid grid-cols-1 gap-2.5">
-          {filteredRows.length > 0 ? (
-            filteredRows.map((row) => (
-              <div
-                key={row.id}
-                className="p-3.5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2 text-xs font-mono"
-              >
-                {columns.map((col, idx) => (
-                  <div
-                    key={col.key}
-                    className={`flex items-center justify-between py-1 ${
-                      idx !== columns.length - 1 ? "border-b border-[#141414]" : ""
-                    }`}
-                  >
-                    <span className="text-zinc-500">{col.label}</span>
-                    <span
-                      className={`text-right ${
-                        col.highlight ? "font-bold text-lime" : "text-zinc-200"
-                      }`}
-                    >
-                      {row[col.key]}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))
-          ) : (
-            <div className="p-6 text-center rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] text-zinc-500 font-mono text-xs">
-              Nenhum resultado encontrado.
-            </div>
-          )}
-        </div>
-      )}
+      {/* Render Table on desktop & Cards on mobile in auto mode, or forced view */}
+      {showTable &&
+        renderTable(viewMode === "auto" ? "hidden sm:block" : "block")}
+      {showCards &&
+        renderCards(viewMode === "auto" ? "block sm:hidden" : "grid")}
     </div>
   );
 }
-

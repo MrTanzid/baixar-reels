@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Bookmark,
 } from "lucide-react";
-import { BlogPostContent } from "./blog-post-content";
+import { BlogPostContent } from "@/components/blog-post-content";
 import { TableOfContents, TOCItem } from "@/components/table-of-contents";
 import { ShareButtons } from "@/components/share-buttons";
 import { FontResizer } from "@/components/font-resizer";
@@ -27,30 +27,43 @@ interface BlogPostPageProps {
 export const instant = false;
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+  return blogPosts
+    .filter((post) => post.lang === "pt")
+    .map((post) => ({
+      slug: post.slug,
+    }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = blogPosts.find((p) => p.slug === slug && p.lang === "pt");
   if (!post) return { title: "Artigo não encontrado | BaixarReels" };
 
   const pageTitle = post.metaTitle || `${post.title} | BaixarReels`;
   const pageDescription = post.metaDescription || post.description;
+  const baseUrl = "https://www.baixarreels.bond";
 
   return {
     title: pageTitle,
     description: pageDescription,
     alternates: {
-      canonical: `https://www.baixarreels.bond/blog/${post.slug}`,
+      canonical: `${baseUrl}/blog/${post.slug}`,
+      ...(post.alternateSlug
+        ? {
+            languages: {
+              "pt-BR": `${baseUrl}/blog/${post.slug}`,
+              pt: `${baseUrl}/blog/${post.slug}`,
+              en: `${baseUrl}/en/blog/${post.alternateSlug}`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: pageTitle,
       description: pageDescription,
-      url: `https://www.baixarreels.bond/blog/${post.slug}`,
+      url: `${baseUrl}/blog/${post.slug}`,
       type: "article",
+      locale: "pt_BR",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       images: [{ url: post.coverImage, width: 1200, height: 630, alt: post.title }],
@@ -59,6 +72,31 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 const postTocs: Record<string, TOCItem[]> = {
+  "por-que-nao-consigo-baixar-reels-do-instagram-solucoes": [
+    { id: "motivos-principais", title: "Por Que Não Consigo Baixar Reels do Instagram?" },
+    { id: "tabela-diagnostico", title: "Tabela Rápida de Diagnóstico e Solução" },
+    { id: "seis-motivos-detalhados", title: "Os 6 Motivos Detalhados e O Que Fazer" },
+    { id: "faq-nao-consigo", title: "Perguntas Frequentes (FAQ)" },
+  ],
+  "como-baixar-capa-thumbnail-reels-instagram-hd": [
+    { id: "capa-resposta-direta", title: "Como Baixar a Capa (Thumbnail) em HD JPG?" },
+    { id: "passo-a-passo-capa", title: "Passo a Passo em 3 Cliques" },
+    { id: "dicas-safe-zone-capa", title: "Boas Práticas Para Capas de Reels" },
+    { id: "faq-capa", title: "Perguntas Frequentes (FAQ)" },
+  ],
+  "como-baixar-videos-e-reels-do-facebook-share-r-fb-watch": [
+    { id: "fb-links-resposta", title: "Como Baixar Reels do Facebook (/share/r/, /watch e fb.watch)?" },
+    { id: "formatos-aceitos-fb", title: "5 Formatos de Link do Facebook Aceitos" },
+    { id: "faq-fb-links", title: "Perguntas Frequentes (FAQ)" },
+  ],
+  "por-que-reels-baixado-fica-sem-audio-como-resolver": [
+    { id: "causas-reels-sem-audio", title: "Por Que o Reel Baixado Fica Sem Áudio?" },
+    { id: "streams-dash-separados", title: "1. Streams DASH Separados (Vídeo Sem Trilha de Som)" },
+    { id: "bloqueio-direitos-autorais", title: "2. Músicas Licenciadas e Restrições Regionais" },
+    { id: "incompatibilidade-codec-ios", title: "3. Codec de Áudio e Bug de Reprodução no iPhone" },
+    { id: "como-baixar-com-som-original", title: "Como Baixar Reels Com Áudio Estéreo Sincronizado" },
+    { id: "faq-sem-audio", title: "Perguntas Frequentes (FAQ)" },
+  ],
   "download-reels-instagram-guide": [
     { id: "how-to-download-reels-1080p", title: "How Do You Download Reels from Instagram in 1080p Full HD?" },
     { id: "why-instagram-mutes-audio", title: "Why Does Instagram Mute Audio on Downloaded Reels and How Do You Fix It?" },
@@ -114,14 +152,14 @@ const postTocs: Record<string, TOCItem[]> = {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = blogPosts.find((p) => p.slug === slug && p.lang === "pt");
 
   if (!post) {
     notFound();
   }
 
-  // Related posts (excluding current post)
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug);
+  // Related posts (excluding current post, Portuguese only)
+  const relatedPosts = blogPosts.filter((p) => p.lang === "pt" && p.slug !== post.slug);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -131,9 +169,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: post.coverImage,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
+    inLanguage: "pt-BR",
+    articleSection: post.category,
+    isAccessibleForFree: true,
+    ...(post.keywords ? { keywords: post.keywords.join(", ") } : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-answer", "h1", "h2"],
+    },
     author: {
       "@type": "Organization",
       name: post.author.name,
+      url: "https://www.baixarreels.bond/sobre",
     },
     publisher: {
       "@type": "Organization",
@@ -165,27 +212,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
       <BreadcrumbStructuredData items={breadcrumbItems} />
 
-      {/* 1. HERO SECTION (Atmospheric Editorial Header) */}
-      <header className="relative border-b border-[#1f1f1f] overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
-        {/* Subtle dot grid pattern */}
-        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-70 [mask-image:radial-gradient(ellipse_85%_70%_at_50%_25%,#000_65%,transparent_100%)]" />
-        {/* Atmospheric ambient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[380px] ambient-glow pointer-events-none opacity-60 blur-3xl" />
-
+      {/* 1. HERO SECTION */}
+      <header className="relative border-b border-[#1f1f23] overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 space-y-8">
           {/* Top Navigation Row: Back Link + Meta Badges + Font Resizer */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0c0c] hover:bg-[#141414] border border-[#1f1f1f] hover:border-lime/40 text-zinc-300 hover:text-white transition-all group"
+              className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0c0c0c] hover:bg-[#141417] border border-[#1f1f23] hover:border-lime/40 text-zinc-300 hover:text-white transition-colors group"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-lime group-hover:-translate-x-1 transition-transform" />
               <span>Todos os Artigos</span>
             </Link>
 
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141414] text-zinc-300 border border-[#27272a] shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141417] text-zinc-200 border border-[#27272a]">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime" />
                 <span className="text-lime font-semibold">{post.category}</span>
               </span>
               <FontResizer targetSelector="article" />
@@ -215,13 +257,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <span>{post.author.name}</span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-lime" aria-label="Autor verificado" />
                 </div>
-                <div className="text-[11px] font-mono text-zinc-400 flex items-center gap-2">
+                <div className="text-[11px] font-mono text-zinc-400 flex flex-wrap items-center gap-2">
                   <span>{post.author.role}</span>
                   <span>·</span>
                   <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-zinc-500" />
-                    {post.publishedAt}
+                    <Calendar className="w-3 h-3 text-zinc-400" />
+                    <time dateTime={post.publishedAt}>{post.publishedAt}</time>
                   </span>
+                  {post.updatedAt && post.updatedAt !== post.publishedAt && (
+                    <>
+                      <span>·</span>
+                      <span className="text-zinc-300">
+                        Atualizado: <time dateTime={post.updatedAt}>{post.updatedAt}</time>
+                      </span>
+                    </>
+                  )}
                   <span>·</span>
                   <span className="flex items-center gap-1 text-lime">
                     <Clock className="w-3 h-3" />
@@ -251,7 +301,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 className="w-full h-full object-cover"
                 loading="eager"
               />
-              <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] sm:text-xs font-mono font-semibold text-lime border border-[#27272a] shadow-lg">
+              <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/90 text-[10px] sm:text-xs font-mono font-semibold text-lime border border-[#27272a] shadow-lg">
                 GUIA OFICIAL · FULL HD 1080P
               </div>
             </div>
@@ -315,8 +365,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
 
               {/* Bottom Downloader Call-To-Action Console */}
-              <div className="p-7 sm:p-9 rounded-3xl border border-[#1f1f1f] bg-gradient-to-b from-[#0c0c0c] to-[#080808] space-y-6 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-lime/5 rounded-full blur-3xl pointer-events-none" />
+              <div className="p-7 sm:p-9 rounded-3xl border border-[#1f1f23] bg-gradient-to-b from-[#0c0c0c] to-[#080808] space-y-6 shadow-2xl relative overflow-hidden">
                 <div className="space-y-2 text-center sm:text-left relative z-10">
                   <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-lime">
                     <Sparkles className="w-3.5 h-3.5" />

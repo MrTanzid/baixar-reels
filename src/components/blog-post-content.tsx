@@ -1,11 +1,41 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { FAQStructuredData } from "@/components/structured-data";
 import { InteractiveTable } from "@/components/interactive-table";
+import {
+  PorQueNaoConsigoBaixarPost,
+  EnButtonMissingPost,
+  ComoBaixarCapaReelsPost,
+  EnDownloadCoverPost,
+  ComoBaixarFacebookLinksPost,
+  EnFacebookShareLinksPost,
+} from "@/components/blog-posts-2026";
 
 export function BlogPostContent({ slug }: { slug: string }) {
+  if (slug === "por-que-nao-consigo-baixar-reels-do-instagram-solucoes") {
+    return <PorQueNaoConsigoBaixarPost />;
+  }
+  if (slug === "instagram-reel-download-button-missing-how-to-save") {
+    return <EnButtonMissingPost />;
+  }
+  if (slug === "como-baixar-capa-thumbnail-reels-instagram-hd") {
+    return <ComoBaixarCapaReelsPost />;
+  }
+  if (slug === "how-to-download-instagram-reel-cover-thumbnail-hd") {
+    return <EnDownloadCoverPost />;
+  }
+  if (slug === "como-baixar-videos-e-reels-do-facebook-share-r-fb-watch") {
+    return <ComoBaixarFacebookLinksPost />;
+  }
+  if (slug === "how-to-download-facebook-reels-fb-watch-share-links") {
+    return <EnFacebookShareLinksPost />;
+  }
+  if (slug === "por-que-reels-baixado-fica-sem-audio-como-resolver") {
+    return <PorQueReelsSemAudioPost />;
+  }
+  if (slug === "why-downloaded-instagram-reels-have-no-audio") {
+    return <WhyReelsNoAudioPost />;
+  }
   if (slug === "download-reels-instagram-guide") {
     return <DownloadReelsInstagramPost />;
   }
@@ -453,19 +483,19 @@ function ToolsComparisonPost() {
 function AudioReelsPost() {
   const audioFaqs = [
     {
-      question: "Posso baixar apenas o áudio de um Reel sem fazer o download do vídeo?",
+      question: "Como salvar o áudio de um Reel do Instagram com qualidade máxima?",
       answer:
-        "Sim. Ao colar o link da publicação no BaixarReels, basta selecionar a opção 'Baixar Áudio (MP3)'. O sistema extrai a trilha de som e gera o download direto do arquivo de áudio sem gastar espaço com vídeo.",
+        "Primeiro baixe o arquivo MP4 original pelo BaixarReels (que preserva o áudio estéreo AAC 48 kHz sincronizado sem perdas) e depois extraia a faixa para MP3 ou M4A diretamente no celular (CapCut / Arquivos iOS) ou computador (VLC / FFmpeg).",
     },
     {
-      question: "Qual é o formato e a taxa de bits do áudio baixado?",
+      question: "Qual é a qualidade do áudio preservado no MP4 original?",
       answer:
-        "O arquivo é disponibilizado no formato MP3 padrão de 320 kbps ou AAC original com taxa de amostragem de 48 kHz, assegurando compatibilidade com todos os tocadores de música e editores de vídeo.",
+        "O arquivo MP4 entregue contém a trilha AAC estéreo nativa de 48 kHz (geralmente 128 a 256 kbps), pronta para conversão para MP3 320 kbps ou uso direto em editores de vídeo.",
     },
     {
-      question: "O criador do vídeo recebe notificação quando eu extraio o áudio?",
+      question: "O criador do vídeo recebe notificação quando eu salvo o áudio?",
       answer:
-        "Não. A extração é realizada de forma totalmente anônima através de dados públicos da publicação. Nenhuma notificação é enviada ao perfil de origem.",
+        "Não. O download de publicações públicas ocorre de forma anônima no navegador. Nenhuma notificação é enviada ao perfil de origem.",
     },
     {
       question: "Posso usar a música baixada em meus próprios vídeos comerciais?",
@@ -475,7 +505,7 @@ function AudioReelsPost() {
     {
       question: "Funciona tanto no iPhone quanto no celular Android e computador?",
       answer:
-        "Sim. O serviço funciona diretamente no navegador web de qualquer dispositivo (Safari, Google Chrome, Firefox ou Edge), sem necessidade de instalar extensões ou softwares externos.",
+        "Sim. O download do MP4 com áudio original funciona no Safari, Chrome, Firefox e Edge sem instalar apps suspeitos ou fornecer login.",
     },
   ];
 
@@ -499,39 +529,39 @@ function AudioReelsPost() {
       <FAQStructuredData items={audioFaqs} />
 
       {/* Hero Capsule */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-[#0c0c0c] border border-lime/30 text-zinc-200">
+      <div className="aeo-answer p-5 sm:p-6 rounded-2xl bg-[#0c0c0c] border border-lime/30 text-zinc-200">
         <p className="text-base sm:text-lg font-medium text-white leading-relaxed">
-          Se você precisa aprender <strong className="text-lime">como baixar áudio do Reels do Instagram em MP3</strong> sem salvar o arquivo de vídeo completo, saiba que o procedimento é imediato, gratuito e não exige instalação de nenhum programa. O sistema separa a trilha sonora e disponibiliza o download direto em segundos.
+          Para salvar o <strong className="text-lime">áudio de um Reel do Instagram em MP3</strong> sem perda de fidelidade, baixe primeiro o arquivo MP4 completo pelo BaixarReels (com áudio AAC estéreo 48 kHz nativo) e extraia a trilha no CapCut, VLC, Atalhos do iOS ou FFmpeg em poucos segundos.
         </p>
       </div>
 
       {/* Section 1 */}
       <section id="como-funciona-extracao-audio" className="space-y-4 scroll-mt-24">
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Como Funciona a Extração do Áudio de Reels em MP3?
+          Como Funciona a Preservação e Extração do Áudio em MP3?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+        <div className="aeo-answer p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
-            A extração de áudio de Reels funciona separando o fluxo estéreo AAC contido no contêiner MP4 do Instagram e empacotando essa trilha sonora em um arquivo autônomo MP3 compatível com qualquer celular, computador ou mesa de som.
+            Os Reels públicos do Instagram armazenam áudio estéreo AAC a 48 kHz dentro do contêiner MP4. Ao baixar o MP4 sem recodificação pelo BaixarReels, você preserva a faixa sonora intacta antes de separá-la para MP3 ou M4A no seu aparelho.
           </p>
         </div>
         <p>
-          Quando um criador publica um Reel no Instagram, a plataforma unifica imagem e áudio em um fluxo otimizado para celulares. Ferramentas tradicionais forçam você a baixar o vídeo inteiro de 30 ou 50 megabytes para depois ter o trabalho de abrir um conversor. No{" "}
+          Sites que tentam recompactar áudio diretamente em servidores sobrecarregados costumam cortar frequências ou entregar arquivos corrompidos. No{" "}
           <Link href="/" className="text-lime underline hover:text-[#bbf758]">
             BaixarReels
           </Link>
-          , essa etapa é feita instantaneamente na nuvem, entregando apenas o arquivo de áudio puro com peso inferior a 3 megabytes.
+          , você obtém o fluxo MP4 autêntico diretamente da CDN oficial para garantir som limpo e sincronizado.
         </p>
       </section>
 
       {/* Section 2 */}
       <section id="passo-a-passo-baixar-audio" className="space-y-4 scroll-mt-24">
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Passo a Passo Para Baixar o Áudio no Celular ou PC
+          Passo a Passo Para Extrair o Áudio no Celular ou PC
         </h2>
         <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
-            Para baixar o áudio de qualquer Reel público em MP3, basta copiar o link da publicação no Instagram, colar na barra de busca do BaixarReels e clicar no botão &quot;Baixar Áudio (MP3)&quot;.
+            Copie o link do Reel no Instagram, baixe o arquivo MP4 original pelo BaixarReels e use a função &quot;Extrair Áudio&quot; do CapCut (celular) ou o comando FFmpeg/VLC no computador para gerar o arquivo MP3 final.
           </p>
         </div>
 
@@ -542,7 +572,7 @@ function AudioReelsPost() {
             </div>
             <h3 className="text-sm font-bold text-white">Copie o Link do Reel</h3>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              No aplicativo do Instagram, toque no botão de compartilhar (ícone de aviãozinho de papel) e selecione &quot;Copiar link&quot;.
+              No aplicativo do Instagram, toque no botão de compartilhar (aviãozinho de papel) e selecione &quot;Copiar link&quot;.
             </p>
           </div>
 
@@ -550,9 +580,9 @@ function AudioReelsPost() {
             <div className="w-7 h-7 rounded-lg bg-lime/10 border border-lime/30 text-lime font-mono font-bold text-xs flex items-center justify-center">
               2
             </div>
-            <h3 className="text-sm font-bold text-white">Cole no BaixarReels</h3>
+            <h3 className="text-sm font-bold text-white">Baixe o MP4 Original</h3>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Abra seu navegador, acesse o BaixarReels e cole a URL no campo de busca central. O link é verificado na hora.
+              Cole a URL no BaixarReels e clique em &quot;Baixar Vídeo (MP4)&quot; para garantir o áudio AAC 48 kHz sem compressão.
             </p>
           </div>
 
@@ -560,9 +590,9 @@ function AudioReelsPost() {
             <div className="w-7 h-7 rounded-lg bg-lime/10 border border-lime/30 text-lime font-mono font-bold text-xs flex items-center justify-center">
               3
             </div>
-            <h3 className="text-sm font-bold text-white">Baixe em MP3</h3>
+            <h3 className="text-sm font-bold text-white">Separe em MP3 Localmente</h3>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Clique em &quot;Baixar Áudio (MP3)&quot;. O arquivo será salvo diretamente na pasta de downloads com o som original intacto.
+              Importe o vídeo no CapCut (&quot;Extrair áudio&quot;), VLC (Converter &rarr; MP3) ou rode <code>ffmpeg -i video.mp4 -vn -b:a 320k audio.mp3</code>.
             </p>
           </div>
         </div>
@@ -1173,7 +1203,7 @@ function OrganizeReelsPost() {
               , adicionar vídeos a álbuns não duplica o arquivo nem gasta memória extra:
             </p>
             <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
-              <li>Use o <Link href="/como-baixar-reels-do-instagram" className="text-lime underline hover:text-[#bbf758]">guia de como salvar o vídeo no celular</Link> no Safari.</li>
+              <li>Cole o link no <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">baixador de Reels do Instagram</Link> pelo Safari.</li>
               <li>No app Fotos, toque no sinal de soma (+) e crie a pasta `Acervo Reels`.</li>
               <li>Dentro da pasta, crie os álbuns: `Ganchos`, `Roteiros` e `Edição`.</li>
               <li>Toque no botão de compartilhar do vídeo e selecione **Adicionar a Álbum**.</li>
@@ -1308,7 +1338,7 @@ function DownloadReelsInstagramPost() {
     {
       question: "What should I do if a downloaded Reel has no sound?",
       answer:
-        "If a video downloads without sound, play it in VLC Media Player to test whether your default phone player lacks AAC audio codec support. If Instagram muted the clip due to music licensing, download the audio track as a separate MP3.",
+        "If a video downloads without sound, play it in VLC Media Player to test whether your default phone player lacks AAC audio codec support, or re-fetch the public link using a muxed MP4 downloader that keeps both video and audio streams together.",
     },
   ];
 
@@ -1361,9 +1391,9 @@ function DownloadReelsInstagramPost() {
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Why Does Instagram Mute Audio on Downloaded Reels and How Do You Fix It?
         </h2>
-        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+        <div className="aeo-answer p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
           <p className="font-medium leading-relaxed">
-            Instagram mutes audio during native downloads when a Reel uses commercially licensed music restricted by copyright agreements outside the app. To preserve the sound, use a direct URL extractor that captures the combined audiovisual stream, or download the separate MP3 audio track directly to pair with your video editor.
+            Instagram mutes audio during native downloads when a Reel uses commercially licensed music restricted by copyright agreements outside the app. To preserve sound on public Reels, use a direct URL extractor that retrieves the muxed public MP4 audiovisual stream rather than relying on in-app saves.
           </p>
         </div>
         <p>
@@ -1382,11 +1412,11 @@ function DownloadReelsInstagramPost() {
           When you use Instagram in-app download feature, the app strips the licensed audio track before saving the video to your camera roll. However, if the Reel creator uploaded original audio or voiceover dialogue, that sound is bound directly to the video container.
         </p>
         <p>
-          If you only need the soundbite, speech, or backing track for your own editing projects, you can use our dedicated guide on{" "}
-          <Link href="/blog/como-baixar-audio-reels-instagram-mp3" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
-            extracting Reels audio in MP3
-          </Link>{" "}
-          format. That gives you an isolated, high-bitrate audio file without taking up space with video data.
+          If your downloaded Reel still plays silently on iPhone or Android, check our detailed troubleshooting guide on{" "}
+          <Link href="/en/blog/why-downloaded-instagram-reels-have-no-audio" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+            why downloaded Instagram Reels have no audio and how to fix it
+          </Link>
+          .
         </p>
       </section>
 
@@ -1413,6 +1443,7 @@ function DownloadReelsInstagramPost() {
             columns={comparisonColumns}
             rows={comparisonRows}
             title="Comparison of Methods to Download Instagram Reels"
+            lang="en"
           />
         </div>
 
@@ -1589,9 +1620,9 @@ function DownloadReelsInstagramPost() {
         </div>
 
         <p className="pt-2">
-          If you want more detailed illustrations and troubleshooting steps for older phone models, check our guide on{" "}
-          <Link href="/en/how-to-download-instagram-reels" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
-            how to save Reels on mobile
+          Ready to save your clip? Paste the URL directly into the{" "}
+          <Link href="/en/instagram" className="text-lime underline underline-offset-4 hover:text-[#bbf758]">
+            Instagram Reel Downloader
           </Link>
           .
         </p>
@@ -1651,6 +1682,234 @@ function DownloadReelsInstagramPost() {
             <span>Try the 1080p Instagram Reel Downloader Now</span>
             <span>&rarr;</span>
           </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// =========================================================================
+// POST 7 (PT): POR QUE O REELS BAIXADO FICA SEM ÁUDIO
+// =========================================================================
+function PorQueReelsSemAudioPost() {
+  const faqItems = [
+    {
+      question: "Por que o Instagram salva meus próprios Reels sem música?",
+      answer:
+        "Ao baixar um rascunho ou Reel próprio dentro do app do Instagram com música licenciada da biblioteca, o próprio Instagram remove a faixa sonora por restrições de licenciamento fora da plataforma.",
+    },
+    {
+      question: "Por que alguns sites baixam o vídeo em 1080p completamente mudo?",
+      answer:
+        "A Meta entrega fluxos adaptativos DASH onde o vídeo 1080p e o áudio AAC ficam em URLs separadas. Extratores que capturam apenas a trilha de vídeo geram um MP4 sem som.",
+    },
+    {
+      question: "O vídeo baixado funciona no PC mas fica mudo no iPhone, por quê?",
+      answer:
+        "Alguns players antigos ou apps de arquivos no iOS não reproduzem áudio no navegador pré-visualizador até você salvar o vídeo no app Fotos ou abrir com o VLC.",
+    },
+  ];
+
+  return (
+    <div className="mt-8 space-y-12 text-zinc-300 leading-relaxed text-sm sm:text-base">
+      <FAQStructuredData items={faqItems} inLanguage="pt-BR" />
+
+      <section id="causas-reels-sem-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Por Que o Reel Baixado Fica Sem Áudio?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Na maioria dos casos, o Reel baixado fica sem áudio por três motivos: captura incompleta de streams DASH separados (vídeo sem faixa de som), bloqueio nativo de músicas licenciadas ao salvar dentro do próprio app do Instagram ou reprodução em pré-visualizadores móveis sem codec AAC ativo.
+          </p>
+        </div>
+        <p>
+          Quando você assiste a um Reel no feed, o aplicativo do Instagram e do Facebook combina vídeo e áudio em tempo real. Porém, na hora do download, nem todo método entrega o contêiner MP4 completo com as duas trilhas sincronizadas.
+        </p>
+      </section>
+
+      <section id="streams-dash-separados" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          1. Streams DASH Separados (Vídeo Sem Trilha de Som)
+        </h2>
+        <p>
+          Redes sociais modernas usam streaming adaptativo (MPEG-DASH / HLS) para economizar dados móveis. Nesse formato, a trilha de vídeo em 1080p e a trilha de áudio em AAC 48 kHz ficam armazenadas em arquivos distintos nos servidores da CDN.
+        </p>
+        <p>
+          Ferramentas desatualizadas ou extensões de navegador simples frequentemente baixam apenas o primeiro arquivo MP4 encontrado na página, resultando em um vídeo nítido, porém totalmente mudo.
+        </p>
+      </section>
+
+      <section id="bloqueio-direitos-autorais" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          2. Músicas Licenciadas e Restrições Regionais
+        </h2>
+        <p>
+          Mesmo quando você tenta salvar o seu próprio Reel pelo botão nativo do Instagram, a plataforma remove automaticamente músicas comerciais protegidas por direitos autorais. Se o vídeo original foi publicado usando o catálogo de músicas do Instagram, o download direto da publicação pública via{" "}
+          <Link href="/instagram" className="text-lime underline hover:text-[#bbf758]">
+            extrator online de Reels
+          </Link>{" "}
+          preserva o fluxo muxado exatamente como é reproduzido no navegador público.
+        </p>
+      </section>
+
+      <section id="incompatibilidade-codec-ios" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          3. Codec de Áudio e Bug de Reprodução no iPhone
+        </h2>
+        <p>
+          No iOS Safari, ao tocar em um arquivo MP4 recém-baixado dentro do gerenciador de downloads, o áudio pode iniciar mutado por padrão ou falhar caso a chave lateral de modo silencioso do iPhone esteja ativada.
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-zinc-300">
+          <li>Desative a chave lateral de modo silencioso no iPhone antes de testar o som.</li>
+          <li>Toque em <strong>Compartilhar &rarr; Salvar Vídeo</strong> para mover o MP4 para o app Fotos nativo.</li>
+          <li>Evite abrir o arquivo dentro de navegadores embutidos (como o browser interno do Instagram ou WhatsApp); use sempre o Safari ou Chrome.</li>
+        </ul>
+      </section>
+
+      <section id="como-baixar-com-som-original" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Como Baixar Reels Com Áudio Estéreo Sincronizado
+        </h2>
+        <ol className="list-decimal pl-6 space-y-2.5 text-zinc-300">
+          <li>Copie o link direto do Reel público no Instagram ou Facebook.</li>
+          <li>
+            Cole na página inicial do{" "}
+            <Link href="/" className="text-lime underline hover:text-[#bbf758]">
+              BaixarReels
+            </Link>{" "}
+            ou na página dedicada para{" "}
+            <Link href="/facebook" className="text-lime underline hover:text-[#bbf758]">
+              Reels do Facebook
+            </Link>
+            .
+          </li>
+          <li>Baixe o arquivo MP4 completo em 1080p Full HD diretamente no Safari, Chrome ou PC.</li>
+        </ol>
+      </section>
+
+      <section id="faq-sem-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Perguntas Frequentes (FAQ)
+        </h2>
+        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+          {faqItems.map((item) => (
+            <div key={item.question} className="py-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{item.question}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// =========================================================================
+// POST 8 (EN): WHY DOWNLOADED INSTAGRAM REELS HAVE NO AUDIO
+// =========================================================================
+function WhyReelsNoAudioPost() {
+  const faqItems = [
+    {
+      question: "Why does Instagram mute audio when I save my own Reel?",
+      answer:
+        "Instagram's in-app save feature strips licensed commercial music tracks due to music rights agreements outside the Instagram app.",
+    },
+    {
+      question: "Why do some 1080p Reel downloaders produce silent MP4 files?",
+      answer:
+        "Meta serves adaptive DASH streams where 1080p video and AAC audio live at separate CDN URLs. Basic scrapers that only grab the video stream output a silent MP4.",
+    },
+    {
+      question: "How can I check if my downloaded Reel actually has an audio track?",
+      answer:
+        "Save the file to your iPhone Photos app (via Safari Share -> Save Video) or open it in VLC on Android/PC, and ensure your device mute switch is off.",
+    },
+  ];
+
+  return (
+    <div className="mt-8 space-y-12 text-zinc-300 leading-relaxed text-sm sm:text-base">
+      <FAQStructuredData items={faqItems} inLanguage="en" />
+
+      <section id="root-causes-muted-reels" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Why Do Downloaded Instagram Reels Lose Audio?
+        </h2>
+        <div className="p-5 rounded-2xl bg-[#0c0c0c] border-l-4 border-l-lime border border-[#1f1f1f] text-zinc-200">
+          <p className="font-medium leading-relaxed">
+            Downloaded Instagram Reels lose audio for three main reasons: basic downloaders grabbing a video-only DASH stream without the AAC audio track, Instagram stripping licensed music during in-app saves, or iOS/browser silent-mode playback quirks.
+          </p>
+        </div>
+        <p>
+          Inside the Instagram app, video and audio are streamed and synchronized dynamically. When a third-party tool pulls the wrong stream endpoint, you get crisp 1080p visuals with zero sound.
+        </p>
+      </section>
+
+      <section id="dash-split-streams" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          1. Split DASH Video &amp; Audio Streams
+        </h2>
+        <p>
+          To optimize mobile bandwidth, Meta stores high-bitrate 1080p video tracks separately from 48 kHz stereo AAC audio tracks in MPEG-DASH manifests. Browser extensions or outdated extractors often download only the isolated video segment.
+        </p>
+      </section>
+
+      <section id="copyrighted-music-restrictions" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          2. Licensed Music &amp; Regional Audio Locks
+        </h2>
+        <p>
+          If you save a draft or published Reel using Instagram&apos;s built-in download button, licensed catalog music is intentionally muted. Using a direct muxed-stream extractor like our{" "}
+          <Link href="/en/instagram" className="text-lime underline hover:text-[#bbf758]">
+            Instagram Reel Downloader
+          </Link>{" "}
+          retrieves the complete public web MP4 stream with sound intact whenever the post is publicly playable with audio.
+        </p>
+      </section>
+
+      <section id="ios-safari-playback-fix" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          3. iPhone / QuickTime Audio Playback Bugs
+        </h2>
+        <ul className="list-disc pl-6 space-y-2 text-zinc-300">
+          <li>Always open the link in Apple Safari (not an in-app browser inside Instagram or WhatsApp).</li>
+          <li>Make sure the physical iPhone Ring/Silent switch is not muted when previewing inside Safari Downloads.</li>
+          <li>Tap <strong>Share &rarr; Save Video</strong> to move the MP4 to the native Apple Photos app for reliable hardware decoding.</li>
+        </ul>
+      </section>
+
+      <section id="how-to-download-with-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          How to Download Reels With Full Stereo Audio
+        </h2>
+        <ol className="list-decimal pl-6 space-y-2.5 text-zinc-300">
+          <li>Copy the public Reel URL from Instagram or Facebook.</li>
+          <li>
+            Paste it into{" "}
+            <Link href="/en" className="text-lime underline hover:text-[#bbf758]">
+              BaixarReels English
+            </Link>{" "}
+            or our{" "}
+            <Link href="/en/facebook" className="text-lime underline hover:text-[#bbf758]">
+              Facebook Reel Downloader
+            </Link>
+            .
+          </li>
+          <li>Click Download Video (MP4) to save the clean, muxed 1080p file directly to your device.</li>
+        </ol>
+      </section>
+
+      <section id="faq-no-audio" className="space-y-4 scroll-mt-24">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+          {faqItems.map((item) => (
+            <div key={item.question} className="py-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{item.question}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

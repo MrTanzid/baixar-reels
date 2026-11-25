@@ -1,5 +1,5 @@
 import { validateAndParseUrl } from "./validation";
-import { isPrivateOrReservedHost } from "./security";
+import { isPrivateOrReservedHost, signDownloadPayload, verifyDownloadPayload } from "./security";
 
 function runTests() {
   console.log("=== INICIANDO SUÍTE DE TESTES DE VALIDAÇÃO E SEGURANÇA ===");
@@ -51,6 +51,27 @@ function runTests() {
 
   const vMalicious = validateAndParseUrl("http://169.254.169.254/latest/meta-data");
   assert(!vMalicious.isValid, "Rejeita requisição para AWS/Cloud metadata IP");
+
+  const vWatch = validateAndParseUrl("https://www.facebook.com/watch/?v=123456789&fbclid=abc");
+  assert(
+    vWatch.isValid && vWatch.platform === "facebook" && vWatch.cleanUrl === "https://www.facebook.com/watch/?v=123456789",
+    "Preserva ?v= e remove tracking em facebook.com/watch"
+  );
+
+  const vExplore = validateAndParseUrl("https://www.instagram.com/explore/");
+  assert(!vExplore.isValid, "Rejeita rota não-mídia /explore/ do Instagram");
+
+  const vEn = validateAndParseUrl("", "en");
+  assert(!vEn.isValid && vEn.errorMessage === "Paste a link to continue.", "Retorna mensagem em inglês quando lang=en");
+
+  // 4. Signed download payload security
+  const testUrl = "https://scontent.cdninstagram.com/v/t50.2886-16/video.mp4";
+  const sig = signDownloadPayload("job_123", testUrl);
+  assert(verifyDownloadPayload("job_123", testUrl, sig), "Valida assinatura HMAC de download legítima");
+  assert(
+    !verifyDownloadPayload("job_123", "http://169.254.169.254/latest/meta-data", sig),
+    "Bloqueia tentativa de adulterar URL assinada (anti-SSRF)"
+  );
 
   console.log(`\nResultado dos Testes: ${passed} passaram, ${failed} falharam.`);
   if (failed > 0) process.exit(1);

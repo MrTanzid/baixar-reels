@@ -1,27 +1,33 @@
 import { VideoProvider, VideoMetadata, DownloadOption } from "./provider-interface";
 import { extractMediaDetails } from "@/lib/media-helper";
+import { TtlCache } from "@/lib/cache";
+import { snapsave } from "snapsave-media-downloader";
 
 interface CachedResult {
   metadata: VideoMetadata;
   options: DownloadOption[];
-  timestamp: number;
 }
 
 export class FacebookProvider implements VideoProvider {
   readonly name = "FacebookProvider";
-  private cache = new Map<string, CachedResult>();
+  private cache = new TtlCache<CachedResult>(300_000, 250);
 
   async validateUrl(url: string): Promise<boolean> {
     const trimmed = url.toLowerCase();
     return (
       (trimmed.includes("facebook.com") || trimmed.includes("fb.watch") || trimmed.includes("fb.com")) &&
-      (trimmed.includes("/reel/") || trimmed.includes("/reels/") || trimmed.includes("/share/") || trimmed.includes("/watch") || trimmed.includes("/videos/") || trimmed.includes("fb.watch"))
+      (trimmed.includes("/reel/") ||
+        trimmed.includes("/reels/") ||
+        trimmed.includes("/share/") ||
+        trimmed.includes("/watch") ||
+        trimmed.includes("/videos/") ||
+        trimmed.includes("fb.watch"))
     );
   }
 
   private async resolveUpstream(url: string): Promise<CachedResult> {
     const existing = this.cache.get(url);
-    if (existing && Date.now() - existing.timestamp < 300_000) {
+    if (existing) {
       return existing;
     }
 
@@ -30,9 +36,47 @@ export class FacebookProvider implements VideoProvider {
     let detectedDuration: number | null = null;
     const options: DownloadOption[] = [];
 
+    // TIER 1: SnapSave Engine (works without API keys)
+    try {
+      const snapRes = await snapsave(url, { retry: 1, retryDelay: 400 });
+      if (snapRes?.success && snapRes.data) {
+        if (snapRes.data.description) {
+          detectedTitle = snapRes.data.description.slice(0, 120);
+        }
+        if (snapRes.data.preview) {
+          detectedThumbnail = snapRes.data.preview;
+        }
+        if (Array.isArray(snapRes.data.media)) {
+          // Prefer direct URLs (not requiring server-side render.php) and sort HD before SD
+          const directMedia = snapRes.data.media.filter((m) => m.url && !m.shouldRender);
+          directMedia.sort((a, b) => {
+            const aHd = (a.resolution || "").toLowerCase().includes("hd") || (a.resolution || "").includes("720") || (a.resolution || "").includes("1080");
+            const bHd = (b.resolution || "").toLowerCase().includes("hd") || (b.resolution || "").includes("720") || (b.resolution || "").includes("1080");
+            return aHd === bHd ? 0 : aHd ? -1 : 1;
+          });
+
+          for (const m of directMedia) {
+            if (!m.url) continue;
+            if (m.thumbnail && !detectedThumbnail) detectedThumbnail = m.thumbnail;
+            const details = extractMediaDetails(m.url);
+            if (!details.isImage) {
+              options.push({
+                url: m.url,
+                format: "MP4",
+                quality: m.resolution || "HD (MP4)",
+              });
+            }
+          }
+        }
+      }
+    } catch {
+      // Proceed to RapidAPI tier
+    }
+
+    // TIER 2: RapidAPI Fallback
     const apiKey = process.env.FACEBOOK_PROVIDER_API_KEY || process.env.RAPIDAPI_KEY;
 
-    if (apiKey) {
+    if (options.length === 0 && apiKey) {
       try {
         const apiUrl = `https://facebook-reel-and-video-downloader.p.rapidapi.com/app/main.php?url=${encodeURIComponent(url)}`;
         const res = await fetch(apiUrl, {
@@ -47,8 +91,8 @@ export class FacebookProvider implements VideoProvider {
         if (res.ok) {
           const data = await res.json();
 
-          if (data?.title) detectedTitle = data.title;
-          if (data?.thumbnail) detectedThumbnail = data.thumbnail;
+          if (!detectedTitle && data?.title) detectedTitle = data.title;
+          if (!detectedThumbnail && data?.thumbnail) detectedThumbnail = data.thumbnail;
           if (data?.media?.[0]?.image && !detectedThumbnail) {
             detectedThumbnail = data.media[0].image;
           }
@@ -107,7 +151,7 @@ export class FacebookProvider implements VideoProvider {
         const oembedUrl = `https://www.facebook.com/plugins/video/oembed.json/?url=${encodeURIComponent(url)}`;
         const res = await fetch(oembedUrl, {
           headers: { "User-Agent": "BaixarReels-Bot/1.0" },
-          next: { revalidate: 3600 },
+          signal: AbortSignal.timeout(5000),
         });
 
         if (res.ok) {
@@ -129,10 +173,11 @@ export class FacebookProvider implements VideoProvider {
         platform: "facebook",
       },
       options,
-      timestamp: Date.now(),
     };
 
-    this.cache.set(url, result);
+    if (options.length > 0) {
+      this.cache.set(url, result);
+    }
     return result;
   }
 

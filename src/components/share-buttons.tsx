@@ -6,16 +6,16 @@ import { Share2, Check, Copy, MessageCircle } from "lucide-react";
 interface ShareButtonsProps {
   title: string;
   url?: string;
+  lang?: "pt" | "en";
   className?: string;
 }
 
 const emptySubscribe = () => () => {};
 
-export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) {
+export function ShareButtons({ title, url, lang = "pt", className = "" }: ShareButtonsProps) {
+  const isEn = lang === "en";
   const [copied, setCopied] = useState(false);
 
-  // useSyncExternalStore is the React 19 idiomatic standard for client-only browser properties
-  // It guarantees zero hydration mismatches and causes no setState-in-effect lint warnings
   const clientLocationHref = useSyncExternalStore(
     emptySubscribe,
     () => window.location.href,
@@ -30,7 +30,6 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
     const finalUrl = url || (typeof window !== "undefined" ? window.location.href : activeUrl);
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
-        if ("vibrate" in navigator) navigator.vibrate(10);
         await navigator.share({
           title,
           text: `${title} - BaixarReels`,
@@ -49,7 +48,6 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
       const finalUrl = url || (typeof window !== "undefined" ? window.location.href : activeUrl);
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(finalUrl);
-        if ("vibrate" in navigator) navigator.vibrate(15);
         setCopied(true);
         setTimeout(() => setCopied(false), 2200);
       }
@@ -60,31 +58,41 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      {/* Primary Native Share Button (optimized for mobile) */}
+      {/* Primary Native Share Button (40px+ mobile target) */}
       <button
+        type="button"
         onClick={handleNativeShare}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-lime-400 text-black font-semibold text-xs hover:bg-lime-300 transition-colors shadow-sm active:scale-95"
-        aria-label="Compartilhar este artigo"
+        className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-lime hover:bg-[#bbf758] text-black font-semibold text-xs transition-colors active:scale-[0.97] cursor-pointer"
+        aria-label={isEn ? "Share this article" : "Compartilhar este artigo"}
       >
         <Share2 className="w-3.5 h-3.5" />
-        <span>Compartilhar</span>
+        <span>{isEn ? "Share" : "Compartilhar"}</span>
       </button>
 
       {/* Copy Link Button */}
       <button
+        type="button"
         onClick={handleCopyLink}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/80 hover:text-white text-xs font-mono transition-colors active:scale-95"
-        aria-label={copied ? "Link copiado" : "Copiar link do artigo"}
+        className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#27272a] bg-[#141417] hover:border-zinc-500 text-zinc-200 hover:text-white text-xs font-mono transition-colors active:scale-[0.97] cursor-pointer"
+        aria-label={
+          copied
+            ? isEn
+              ? "Link copied"
+              : "Link copiado"
+            : isEn
+            ? "Copy article link"
+            : "Copiar link do artigo"
+        }
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-lime-400" />
-            <span className="text-lime-400 font-semibold">Copiado!</span>
+            <Check className="w-3.5 h-3.5 text-lime" />
+            <span className="text-lime font-semibold">{isEn ? "Copied!" : "Copiado!"}</span>
           </>
         ) : (
           <>
-            <Copy className="w-3.5 h-3.5 text-white/60" />
-            <span>Copiar Link</span>
+            <Copy className="w-3.5 h-3.5 text-zinc-400" />
+            <span>{isEn ? "Copy Link" : "Copiar Link"}</span>
           </>
         )}
       </button>
@@ -94,8 +102,8 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
         href={`https://api.whatsapp.com/send?text=${encodedText}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/10 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] transition-colors"
-        aria-label="Compartilhar no WhatsApp"
+        className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#27272a] bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] transition-colors"
+        aria-label={isEn ? "Share on WhatsApp" : "Compartilhar no WhatsApp"}
       >
         <MessageCircle className="w-4 h-4" />
       </a>
@@ -105,8 +113,8 @@ export function ShareButtons({ title, url, className = "" }: ShareButtonsProps) 
         href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-white/70 hover:text-white transition-colors"
-        aria-label="Compartilhar no X (Twitter)"
+        className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#27272a] bg-[#141417] hover:border-zinc-500 text-zinc-200 hover:text-white transition-colors"
+        aria-label={isEn ? "Share on X (Twitter)" : "Compartilhar no X (Twitter)"}
       >
         <span className="font-bold text-xs">𝕏</span>
       </a>

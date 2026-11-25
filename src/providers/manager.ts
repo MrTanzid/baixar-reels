@@ -2,7 +2,23 @@ import { VideoProvider } from "./provider-interface";
 import { InstagramProvider } from "./instagram";
 import { FacebookProvider } from "./facebook";
 import { prisma } from "@/lib/prisma";
-import { sha256 } from "@/lib/security";
+import { sha256, signDownloadPayload } from "@/lib/security";
+import type { ValidationLang } from "@/lib/validation";
+
+const ERROR_MESSAGES = {
+  pt: {
+    unavailable:
+      "Não foi possível extrair o link de download deste Reel. Verifique se a publicação é pública e se a conta não possui restrições.",
+    failed:
+      "Não foi possível processar este vídeo. Verifique se o link está correto e público.",
+  },
+  en: {
+    unavailable:
+      "Could not extract a download stream for this Reel. Make sure the post is public and has no account restrictions.",
+    failed:
+      "Unable to process this video. Please check that the link is valid and public.",
+  },
+} as const;
 
 export class ProcessingManager {
   private instagramProvider: VideoProvider;
@@ -17,17 +33,23 @@ export class ProcessingManager {
     return platform === "instagram" ? this.instagramProvider : this.facebookProvider;
   }
 
-  async processUrl(url: string, platform: "instagram" | "facebook"): Promise<{
+  async processUrl(
+    url: string,
+    platform: "instagram" | "facebook",
+    lang: ValidationLang = "pt"
+  ): Promise<{
     success: boolean;
     jobId: string;
     platform: "instagram" | "facebook";
     video?: {
       title: string | null;
       thumbnail: string | null;
+      thumbnailSig?: string | null;
       duration: number | null;
       outputFormat: string;
       downloadUrl?: string;
-      options?: Array<{ url: string; quality?: string; format?: string }>;
+      downloadSig?: string;
+      options?: Array<{ url: string; sig: string; quality?: string; format?: string }>;
     };
     error?: {
       code: string;
@@ -37,21 +59,19 @@ export class ProcessingManager {
     const provider = this.getProviderForPlatform(platform);
     const urlHash = sha256(url);
     const jobId = `job_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
-    const expiresAt = new Date(Date.now() + 24 * 3600 * 1000); // 24 hours
+    const expiresAt = new Date(Date.now() + 24 * 3600 * 1000);
+    const msgs = ERROR_MESSAGES[lang] || ERROR_MESSAGES.pt;
 
     try {
-      // 1. Fetch metadata
-      const metadata = await provider.getMetadata(url);
-
-      // 2. Fetch permitted download options
-      const downloadOptions = await provider.getDownloadOptions(url);
+      const [metadata, downloadOptions] = await Promise.all([
+        provider.getMetadata(url),
+        provider.getDownloadOptions(url),
+      ]);
 
       const hasDownload = downloadOptions.length > 0;
       const primaryDownload = hasDownload ? downloadOptions[0] : null;
 
-      // 3. Persist to PostgreSQL if database connection is available
       try {
-        // Ensure platform record exists
         let platformRecord = await prisma.platform.findUnique({
           where: { slug: platform },
         });
@@ -82,7 +102,6 @@ export class ProcessingManager {
           },
         });
       } catch (dbErr) {
-        // Graceful DB logging fallback (e.g. if local postgres is not initialized yet)
         console.warn("DB logging bypassed:", dbErr instanceof Error ? dbErr.message : dbErr);
       }
 
@@ -93,10 +112,20 @@ export class ProcessingManager {
           platform,
           error: {
             code: "DOWNLOAD_UNAVAILABLE",
-            message: "Não foi possível extrair o link de download deste Reel. Verifique se a publicação é pública e se a conta não possui restrições.",
+            message: msgs.unavailable,
           },
         };
       }
+
+      const signedOptions = downloadOptions.map((opt) => ({
+        url: opt.url,
+        sig: signDownloadPayload(jobId, opt.url),
+        quality: opt.quality,
+        format: opt.format,
+      }));
+
+      const primarySig = primaryDownload ? signDownloadPayload(jobId, primaryDownload.url) : undefined;
+      const thumbSig = metadata.thumbnail ? signDownloadPayload(jobId, metadata.thumbnail) : null;
 
       return {
         success: true,
@@ -105,14 +134,12 @@ export class ProcessingManager {
         video: {
           title: metadata.title || (platform === "instagram" ? "Instagram Reel" : "Facebook Reel"),
           thumbnail: metadata.thumbnail,
+          thumbnailSig: thumbSig,
           duration: metadata.duration,
           outputFormat: primaryDownload?.format || "MP4",
           downloadUrl: primaryDownload?.url,
-          options: downloadOptions.map((opt) => ({
-            url: opt.url,
-            quality: opt.quality,
-            format: opt.format,
-          })),
+          downloadSig: primarySig,
+          options: signedOptions,
         },
       };
     } catch (error) {
@@ -123,7 +150,7 @@ export class ProcessingManager {
         platform,
         error: {
           code: "PROCESSING_FAILED",
-          message: "Não foi possível processar este vídeo. Verifique se o link está correto e público.",
+          message: msgs.failed,
         },
       };
     }
@@ -131,4 +158,3 @@ export class ProcessingManager {
 }
 
 export const processingManager = new ProcessingManager();
-

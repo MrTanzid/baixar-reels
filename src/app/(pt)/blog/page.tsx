@@ -11,6 +11,12 @@ export const metadata: Metadata = {
     "Artigos práticos, tutoriais passo a passo e dicas de especialistas para baixar Reels do Instagram e Facebook em alta qualidade sem marca d'água.",
   alternates: {
     canonical: "https://www.baixarreels.bond/blog",
+    languages: {
+      "pt-BR": "https://www.baixarreels.bond/blog",
+      "pt": "https://www.baixarreels.bond/blog",
+      "en": "https://www.baixarreels.bond/en/blog",
+      "x-default": "https://www.baixarreels.bond/blog",
+    },
   },
   openGraph: {
     title: "Blog & Tutoriais | BaixarReels",
@@ -23,10 +29,10 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  // Sort posts by publication date descending (latest post is always #1)
-  const sortedPosts = [...blogPosts].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  // Sort Portuguese posts by publication date descending (latest post is always #1)
+  const sortedPosts = [...blogPosts]
+    .filter((p) => p.lang === "pt")
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
   const featured = sortedPosts[0];
   const regularPosts = sortedPosts.slice(1);
 
@@ -41,13 +47,9 @@ export default function BlogIndexPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f1f]">
-        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-80 [mask-image:radial-gradient(ellipse_80%_65%_at_50%_25%,#000_65%,transparent_100%)]" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] ambient-glow pointer-events-none opacity-70 blur-3xl" />
-
+      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#1f1f23]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141417] text-zinc-200 border border-[#27272a]">
             <BookOpen className="w-3.5 h-3.5 text-lime" />
             <span>Artigos &amp; Guias Técnicos</span>
           </div>
@@ -82,7 +84,7 @@ export default function BlogIndexPage() {
                     <span className="px-3 py-1 rounded-full bg-lime text-black font-mono font-bold text-[11px] tracking-tight shadow-md">
                       #01 • MAIS RECENTE
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[11px] font-mono text-zinc-300 border border-[#27272a]">
+                    <span className="px-2.5 py-1 rounded-full bg-black/90 text-[11px] font-mono text-zinc-200 border border-[#27272a]">
                       {featured.category}
                     </span>
                   </div>

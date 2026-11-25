@@ -1,27 +1,31 @@
 import { VideoProvider, VideoMetadata, DownloadOption } from "./provider-interface";
 import { extractMediaDetails } from "@/lib/media-helper";
+import { TtlCache } from "@/lib/cache";
+import { snapsave } from "snapsave-media-downloader";
 
 interface CachedResult {
   metadata: VideoMetadata;
   options: DownloadOption[];
-  timestamp: number;
 }
 
 export class InstagramProvider implements VideoProvider {
   readonly name = "InstagramProvider";
-  private cache = new Map<string, CachedResult>();
+  private cache = new TtlCache<CachedResult>(300_000, 250);
 
   async validateUrl(url: string): Promise<boolean> {
     const trimmed = url.toLowerCase();
     return (
       (trimmed.includes("instagram.com") || trimmed.includes("instagr.am")) &&
-      (trimmed.includes("/reel/") || trimmed.includes("/reels/") || trimmed.includes("/p/"))
+      (trimmed.includes("/reel/") ||
+        trimmed.includes("/reels/") ||
+        trimmed.includes("/p/") ||
+        trimmed.includes("/tv/"))
     );
   }
 
   private async resolveUpstream(url: string): Promise<CachedResult> {
     const existing = this.cache.get(url);
-    if (existing && Date.now() - existing.timestamp < 300_000) {
+    if (existing) {
       return existing;
     }
 
@@ -59,7 +63,47 @@ export class InstagramProvider implements VideoProvider {
       // Proceed to next tier
     }
 
-    // TIER 2: RapidAPI Endpoints
+    // TIER 2: SnapSave Engine Fallback
+    if (videoOptions.length === 0 && imageOptions.length === 0) {
+      try {
+        const snapSaveRes = await snapsave(url, { retry: 1, retryDelay: 400 });
+        if (snapSaveRes?.success && snapSaveRes.data) {
+          if (!detectedTitle && snapSaveRes.data.description) {
+            detectedTitle = snapSaveRes.data.description.slice(0, 120);
+          }
+          if (!detectedThumbnail && snapSaveRes.data.preview) {
+            detectedThumbnail = snapSaveRes.data.preview;
+          }
+          if (Array.isArray(snapSaveRes.data.media)) {
+            for (const m of snapSaveRes.data.media) {
+              if (!m.url || m.shouldRender) continue;
+              if (m.thumbnail && !detectedThumbnail) {
+                detectedThumbnail = m.thumbnail;
+              }
+              const details = extractMediaDetails(m.url);
+              if (m.type === "video" || details.isVideo) {
+                videoOptions.push({
+                  url: m.url,
+                  format: "MP4",
+                  quality: m.resolution || "1080p Full HD (MP4)",
+                });
+              } else if (m.type === "image" || details.isImage) {
+                if (!detectedThumbnail) detectedThumbnail = details.directUrl || m.url;
+                imageOptions.push({
+                  url: m.url,
+                  format: "JPG",
+                  quality: m.resolution || "Alta Resolução (JPG)",
+                });
+              }
+            }
+          }
+        }
+      } catch {
+        // Proceed to next tier
+      }
+    }
+
+    // TIER 3: RapidAPI Endpoints
     const apiKey = process.env.INSTAGRAM_PROVIDER_API_KEY || process.env.RAPIDAPI_KEY;
 
     if (videoOptions.length === 0 && apiKey) {
@@ -81,10 +125,8 @@ export class InstagramProvider implements VideoProvider {
           if (res.ok) {
             const data = await res.json();
 
-            // 1. Check title
             if (data?.title) detectedTitle = data.title;
 
-            // 2. Process data.result array
             if (Array.isArray(data?.result)) {
               for (const item of data.result) {
                 const itemUrl = item?.url || "";
@@ -92,14 +134,12 @@ export class InstagramProvider implements VideoProvider {
 
                 const details = extractMediaDetails(itemUrl, item?.filename);
 
-                // Thumbnail detection
                 if (item?.thumb && !detectedThumbnail) {
                   detectedThumbnail = item.thumb;
                 } else if (details.isImage && !detectedThumbnail) {
                   detectedThumbnail = details.directUrl || itemUrl;
                 }
 
-                // Strict video vs image separation
                 if (details.isVideo) {
                   videoOptions.push({
                     url: itemUrl,
@@ -116,7 +156,6 @@ export class InstagramProvider implements VideoProvider {
               }
             }
 
-            // 3. Process data.media array
             if (videoOptions.length === 0 && Array.isArray(data?.media)) {
               for (const m of data.media) {
                 const mediaUrl = m?.url || m?.download_url;
@@ -146,7 +185,6 @@ export class InstagramProvider implements VideoProvider {
               }
             }
 
-            // 4. Process direct download_url
             if (videoOptions.length === 0) {
               const directUrl =
                 data?.download_url ||
@@ -192,7 +230,7 @@ export class InstagramProvider implements VideoProvider {
         const oembedUrl = `https://api.instagram.com/oembed/?url=${encodeURIComponent(url)}`;
         const res = await fetch(oembedUrl, {
           headers: { "User-Agent": "BaixarReels-Bot/1.0" },
-          next: { revalidate: 3600 },
+          signal: AbortSignal.timeout(5000),
         });
         if (res.ok) {
           const odata = await res.json();
@@ -205,9 +243,6 @@ export class InstagramProvider implements VideoProvider {
       }
     }
 
-    // FINAL OPTION SELECTION:
-    // If video options exist, ONLY provide video options (never contaminate with thumbnails).
-    // If only image options exist (i.e. user supplied a photo post), provide the image option.
     const finalOptions: DownloadOption[] =
       videoOptions.length > 0 ? videoOptions : imageOptions;
 
@@ -221,10 +256,11 @@ export class InstagramProvider implements VideoProvider {
         platform: "instagram",
       },
       options: finalOptions,
-      timestamp: Date.now(),
     };
 
-    this.cache.set(url, result);
+    if (finalOptions.length > 0) {
+      this.cache.set(url, result);
+    }
     return result;
   }
 

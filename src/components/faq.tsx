@@ -68,19 +68,16 @@ export function FAQ({
     <section id="faq" className="py-16 bg-black border-t border-[#1f1f1f]">
       <FAQStructuredData items={items} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <div className="text-xs font-mono font-semibold text-lime uppercase tracking-wider mb-1">
-            FAQ
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+        <div className="mb-8 space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
             {title}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+          <p className="text-sm text-zinc-400">
             {description}
           </p>
         </div>
 
-        <div className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
+        <div className="divide-y divide-[#1f1f23] border-y border-[#1f1f23]">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -88,23 +85,25 @@ export function FAQ({
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className={`w-full text-left flex items-center justify-between gap-4 text-sm font-medium transition-colors focus-visible:outline-none ${
-                    isOpen ? "text-lime" : "text-zinc-200 hover:text-white"
+                  className={`w-full text-left flex items-center justify-between gap-4 py-1 text-sm sm:text-base font-medium transition-colors rounded-md cursor-pointer ${
+                    isOpen ? "text-white" : "text-zinc-300 hover:text-white"
                   }`}
                   aria-expanded={isOpen}
                 >
                   <span className="leading-snug">{item.question}</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-150 shrink-0 ${
-                      isOpen ? "rotate-180 text-lime" : "text-zinc-500"
+                      isOpen ? "rotate-180 text-lime" : "text-zinc-400"
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="pt-3 pb-1 text-zinc-400 text-xs sm:text-sm leading-relaxed">
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  className={`pt-3 pb-1 text-zinc-400 text-xs sm:text-sm leading-relaxed ${
+                    isOpen ? "block" : "hidden"
+                  }`}
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })}

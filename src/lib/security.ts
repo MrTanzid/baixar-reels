@@ -51,8 +51,42 @@ export function isPrivateOrReservedHost(hostname: string): boolean {
   return false;
 }
 
+// Get signing secret from environment with deterministic fallback for stateless dev/build
+function getSigningSecret(): string {
+  return (
+    process.env.DOWNLOAD_SIGNING_SECRET ||
+    process.env.DATABASE_URL ||
+    "baixarreels_secret_key"
+  );
+}
+
+// Generate HMAC signature binding a jobId and an upstream media URL
+export function signDownloadPayload(jobId: string, targetUrl: string): string {
+  return crypto
+    .createHmac("sha256", getSigningSecret())
+    .update(`${jobId}:${targetUrl}`)
+    .digest("hex");
+}
+
+export function verifyDownloadPayload(
+  jobId: string,
+  targetUrl: string,
+  signature: string
+): boolean {
+  if (!jobId || !targetUrl || !signature) return false;
+  try {
+    const expected = signDownloadPayload(jobId, targetUrl);
+    const sigBuf = Buffer.from(signature, "utf-8");
+    const expBuf = Buffer.from(expected, "utf-8");
+    if (sigBuf.length !== expBuf.length) return false;
+    return crypto.timingSafeEqual(sigBuf, expBuf);
+  } catch {
+    return false;
+  }
+}
+
 // Generate secure signed tokens for temporary download links
-export function generateSignedDownloadToken(jobId: string, secret = "baixarreels_secret_key"): string {
+export function generateSignedDownloadToken(jobId: string, secret = getSigningSecret()): string {
   const expiresAt = Date.now() + 3600 * 1000; // 1 hour
   const payload = `${jobId}:${expiresAt}`;
   const signature = crypto.createHmac("sha256", secret).update(payload).digest("hex");

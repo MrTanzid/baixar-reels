@@ -1,85 +1,100 @@
 import React from "react";
 
-export function WebAppStructuredData() {
+export function WebAppStructuredData({
+  lang = "pt-BR",
+}: {
+  lang?: "pt-BR" | "en";
+}) {
+  const isEn = lang === "en";
+  const baseUrl = "https://www.baixarreels.bond";
+  const siteUrl = isEn ? `${baseUrl}/en` : baseUrl;
+
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://www.baixarreels.bond/#webapp",
+        "@id": `${siteUrl}/#webapp`,
         name: "BaixarReels",
-        alternateName: [
-          "Baixar Reels",
-          "BaixarReels Online",
-          "Instagram Reel Downloader",
-          "Facebook Reel Downloader",
-          "Download Instagram Reels",
-          "Download Facebook Reels",
-          "Reels Downloader Online",
-          "Save Reels MP4",
-          "Download Reels Without Watermark",
-        ],
-        url: "https://www.baixarreels.bond",
+        alternateName: isEn
+          ? [
+              "BaixarReels Online",
+              "Instagram Reel Downloader",
+              "Facebook Reel Downloader",
+              "Download Instagram Reels",
+              "Download Facebook Reels",
+              "Reels Downloader Online",
+              "Save Reels MP4",
+            ]
+          : [
+              "Baixar Reels",
+              "BaixarReels Online",
+              "Baixar Reels do Instagram",
+              "Baixar Reels do Facebook",
+              "Salvar Reels MP4",
+            ],
+        url: siteUrl,
         applicationCategory: "MultimediaApplication",
         applicationSubCategory: "Video Downloader",
         operatingSystem: "All (Android, iOS, Windows, macOS, Linux)",
         browserRequirements: "Requires JavaScript. Requires HTML5.",
-        softwareVersion: "2.1.0",
-        description:
-          "Ferramenta online gratuita para baixar Reels do Instagram e Facebook em formato MP4 1080p Full HD sem marca d'água. Free online Instagram and Facebook Reels downloader.",
-        inLanguage: ["pt-BR", "en"],
+        softwareVersion: "2.2.0",
+        description: isEn
+          ? "Free online tool to download public Instagram Reels and Facebook Reels in original 1080p Full HD MP4 without watermarks."
+          : "Ferramenta online gratuita para baixar Reels públicos do Instagram e Facebook em formato MP4 1080p Full HD sem marca d'água.",
+        inLanguage: lang,
         isAccessibleForFree: true,
         offers: {
           "@type": "Offer",
           price: "0",
-          priceCurrency: "BRL",
+          priceCurrency: isEn ? "USD" : "BRL",
           availability: "https://schema.org/InStock",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          ratingCount: "1280",
-          reviewCount: "1280",
-          bestRating: "5",
-          worstRating: "1",
-        },
-        featureList: [
-          "Download de Reels do Instagram em MP4 Full HD",
-          "Download de Reels e Vídeos do Facebook",
-          "Sem marca d'água / No Watermark",
-          "Qualidade original com áudio sincronizado",
-          "100% gratuito e sem necessidade de cadastro / No Login Required",
-          "Compatível com celulares (iPhone, Android) e computadores",
-          "Free online Instagram Reel Downloader 1080p",
-          "Fast Facebook video & reels extractor",
-        ],
+        featureList: isEn
+          ? [
+              "Download public Instagram Reels in 1080p Full HD MP4",
+              "Download public Facebook Reels and fb.watch videos",
+              "No added watermarks or logos",
+              "Original synchronized stereo audio",
+              "100% free with no account or login required",
+              "Compatible with iPhone, Android, Windows, and macOS browsers",
+            ]
+          : [
+              "Download de Reels públicos do Instagram em MP4 Full HD",
+              "Download de Reels e vídeos do Facebook e links fb.watch",
+              "Sem marca d'água ou logotipos adicionados",
+              "Qualidade original com áudio estéreo sincronizado",
+              "100% gratuito e sem necessidade de cadastro ou login",
+              "Compatível com iPhone, Android, Windows e macOS",
+            ],
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.baixarreels.bond/#website",
+        "@id": `${siteUrl}/#website`,
         name: "BaixarReels",
-        url: "https://www.baixarreels.bond",
-        inLanguage: "pt-BR",
-        description:
-          "Baixe Reels do Instagram e Facebook grátis online em MP4 de alta resolução.",
+        url: siteUrl,
+        inLanguage: lang,
+        description: isEn
+          ? "Download public Instagram and Facebook Reels online in high-resolution MP4."
+          : "Baixe Reels do Instagram e Facebook grátis online em MP4 de alta resolução.",
         potentialAction: {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: "https://www.baixarreels.bond/?url={search_term_string}",
+            urlTemplate: `${siteUrl}/?url={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "Organization",
-        "@id": "https://www.baixarreels.bond/#organization",
+        "@id": `${baseUrl}/#organization`,
         name: "BaixarReels",
-        url: "https://www.baixarreels.bond",
+        url: baseUrl,
         logo: {
           "@type": "ImageObject",
-          url: "https://www.baixarreels.bond/logo-square.png",
-          contentUrl: "https://www.baixarreels.bond/logo-square.png",
+          url: `${baseUrl}/logo-square.png`,
+          contentUrl: `${baseUrl}/logo-square.png`,
           width: 512,
           height: 512,
           caption: "BaixarReels Logo",
@@ -91,10 +106,7 @@ export function WebAppStructuredData() {
           url: "https://www.ttech.bond",
           logo: "https://www.ttech.bond/icon.svg",
         },
-        sameAs: [
-          "https://www.baixarreels.bond",
-          "https://www.ttech.bond",
-        ],
+        sameAs: [baseUrl, "https://www.ttech.bond"],
       },
     ],
   };

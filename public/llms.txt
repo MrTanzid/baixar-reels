@@ -3,13 +3,12 @@
 > BaixarReels (https://www.baixarreels.bond) é uma plataforma web online gratuita para baixar Reels do Instagram e vídeos/Reels do Facebook em formato MP4 de alta definição (1080p Full HD) sem marca d'água e com áudio estéreo AAC sincronizado.
 
 ## Recursos Principais
-- **Download de Reels do Instagram**: Baixe Reels públicos copiando o link das publicações (/reel/ e /reels/).
-- **Download de Reels do Facebook**: Suporte abrangente a links nos formatos /reel/, /share/r/ e links curtos fb.watch.
-- **Qualidade Original Preservada**: Extração direta do fluxo CDN oficial da Meta, entregando MP4 em 1080p sem recodificação com perdas.
-- **Sem Marca d'Água**: O vídeo final é entregue idêntico ao arquivo bruto postado pelo criador.
-- **100% Gratuito e Sem Cadastro**: Não requer login, autenticação ou inserção de senhas.
-- **Segurança e Privacidade (LGPD)**: Sem rastreamento de dados pessoais, sem gravação de histórico e sem armazenamento de mídias em servidores.
-- **Multiplataforma**: Totalmente compatível com navegadores móveis (Safari no iOS, Google Chrome no Android) e computadores (Windows, macOS, Linux).
+- **Download de Reels do Instagram**: Baixe Reels públicos copiando o link das publicações (`/reel/`, `/reels/`, `/p/`, `/tv/`).
+- **Download de Reels do Facebook**: Suporte abrangente a links `/reel/`, `/share/r/`, `/share/v/`, `/watch/?v=` e `fb.watch`.
+- **Qualidade Original Preservada**: Extração direta do fluxo CDN oficial em MP4 H.264 1080p com áudio estéreo AAC 48 kHz sincronizado.
+- **Capa JPG & Copiar Legenda**: Salve a miniatura de capa em JPG HD e copie o título/legenda com 1 clique.
+- **Sem Marca d'Água e Sem Cadastro**: Não requer login, autenticação ou senhas.
+- **Segurança e Privacidade (LGPD)**: Assinatura HMAC nas rotas de download, validação anti-SSRF e histórico recente salvo apenas localmente no navegador.
 
 ## Como Funciona a Extração
 1. O usuário copia a URL de um Reel público no Instagram ou Facebook.
@@ -24,9 +23,8 @@
 - [English Downloader](https://www.baixarreels.bond/en): English landing page for international users.
 - [Downloader Instagram](https://www.baixarreels.bond/instagram): Extrator dedicado a publicações do Instagram Reels.
 - [Downloader Facebook](https://www.baixarreels.bond/facebook): Extrator dedicado a Reels e vídeos do Facebook.
-- [Guia Passo a Passo Instagram](https://www.baixarreels.bond/como-baixar-reels-do-instagram): Tutorial ilustrado para salvar Reels no celular e computador.
-- [Guia Passo a Passo Facebook](https://www.baixarreels.bond/como-baixar-reels-do-facebook): Tutorial ilustrado para salvar vídeos do Facebook.
-- [Blog & Artigos](https://www.baixarreels.bond/blog): Artigos técnicos, comparações de ferramentas e guias sobre produção e download de vídeos verticais.
+- [Blog & Artigos (PT)](https://www.baixarreels.bond/blog): Artigos técnicos, solução de problemas e guias sobre produção e download de vídeos verticais.
+- [Blog & Guides (EN)](https://www.baixarreels.bond/en/blog): Technical troubleshooting guides and 1080p Reels tutorials in English.
 - [Sobre Nós](https://www.baixarreels.bond/sobre): Missão, princípios de engenharia e transparência institucional.
 - [Aviso Legal](https://www.baixarreels.bond/aviso-legal): Declaração de não afiliação com a Meta Platforms, Inc. e termos de isenção.
 - [Política de Privacidade](https://www.baixarreels.bond/privacidade): Conformidade estrita com a LGPD (Lei 13.709/2018).

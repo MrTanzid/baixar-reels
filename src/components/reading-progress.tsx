@@ -1,23 +1,32 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
+/**
+ * Lightweight scroll progress bar driven directly via DOM transform inside rAF.
+ * Zero React state updates on scroll keeps 60fps scrolling smooth on low-end mobile devices.
+ */
 export function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
 
     const updateScrollProgress = () => {
+      ticking = false;
+      const bar = barRef.current;
+      if (!bar) return;
+
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight <= 0) {
-        setProgress(0);
+        bar.style.opacity = "0";
+        bar.style.transform = "scaleX(0)";
         return;
       }
-      const currentScroll = window.scrollY;
-      const scrollPercent = Math.min(1, Math.max(0, currentScroll / totalHeight));
-      setProgress(scrollPercent);
-      ticking = false;
+
+      const scrollPercent = Math.min(1, Math.max(0, window.scrollY / totalHeight));
+      bar.style.opacity = scrollPercent <= 0.005 ? "0" : "1";
+      bar.style.transform = `scaleX(${scrollPercent})`;
     };
 
     const onScroll = () => {
@@ -33,22 +42,19 @@ export function ReadingProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (progress <= 0.005) return null;
-
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2.5px] z-50 pointer-events-none bg-transparent"
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-lime shadow-[0_0_8px_rgba(167,244,50,0.8)] transition-transform duration-75 ease-out"
+        ref={barRef}
+        className="h-full bg-lime opacity-0"
         style={{
-          transform: `scaleX(${progress})`,
+          transform: "scaleX(0)",
           transformOrigin: "0 50%",
-          willChange: "transform",
         }}
       />
     </div>
   );
 }
-

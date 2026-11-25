@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   compress: true,
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
@@ -26,13 +29,28 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/en/blog",
-        destination: "/blog",
+        source: "/blog/download-reels-instagram-guide",
+        destination: "/en/blog/download-reels-instagram-guide",
         permanent: true,
       },
       {
-        source: "/en/blog/:slug*",
-        destination: "/blog/:slug*",
+        source: "/como-baixar-reels-do-instagram",
+        destination: "/instagram",
+        permanent: true,
+      },
+      {
+        source: "/como-baixar-reels-do-facebook",
+        destination: "/facebook",
+        permanent: true,
+      },
+      {
+        source: "/en/how-to-download-instagram-reels",
+        destination: "/en/instagram",
+        permanent: true,
+      },
+      {
+        source: "/en/how-to-download-facebook-reels",
+        destination: "/en/facebook",
         permanent: true,
       },
     ];

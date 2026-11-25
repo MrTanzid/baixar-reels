@@ -6,14 +6,14 @@
   --primary: #a7f432;
   --primary-hover: #bcf756;
   --primary-foreground: #000000;
-  --surface-1: #0c0c0c;
-  --surface-2: #141414;
-  --card: #0c0c0c;
+  --surface-1: #09090b;
+  --surface-2: #141417;
+  --card: #09090b;
   --card-foreground: #fafafa;
   --muted: #a1a1aa;
-  --muted-foreground: #71717a;
-  --border: #1f1f1f;
-  --border-subtle: #141414;
+  --muted-foreground: #a1a1aa;
+  --border: #1f1f23;
+  --border-subtle: #141417;
   --success: #a7f432;
   --error: #ef4444;
 }
@@ -39,33 +39,14 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Subtle dot grid matching ttech.bond */
-.bg-grid-subtle {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Atmospheric ambient glow matching ttech.bond */
-.ambient-glow {
-  background: radial-gradient(ellipse at center, rgba(167, 244, 50, 0.15) 0%, rgba(167, 244, 50, 0.03) 50%, transparent 75%);
-}
-
-/* Mobile ergonomics and touch performance */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 5.5rem;
   -webkit-text-size-adjust: 100%;
   overscroll-behavior-y: none;
+  scrollbar-color: #27272a #000000;
+  scrollbar-width: thin;
 }
 
 body {
@@ -73,10 +54,36 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100svh;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Browser surfaces themed from palette */
+input, textarea {
+  caret-color: var(--primary);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }
 
 /* Prevent double-tap delay and remove tap flash across mobile browsers */
@@ -99,12 +106,6 @@ button, [role="button"], .tab, .chip, nav a, .no-select {
   }
 }
 
-/* Tactile press response for touch devices */
-button:active:not(:disabled), [role="button"]:active:not(:disabled) {
-  transform: scale(0.98);
-  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 /* Modern Web Guidance: Dialog & Popover Top-Layer Containment */
 dialog:modal {
   overscroll-behavior: contain;
@@ -114,10 +115,10 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Modern Web Guidance: Defer rendering off-screen sections (content-visibility: auto) */
+/* Defer rendering off-screen sections */
 .heavy-section-deferred {
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 500px;
+  contain-intrinsic-size: auto 500px;
 }
 
 /* Web Interface Guidelines: Animation Safety & Reduced Motion */
@@ -136,7 +137,7 @@ dialog::backdrop {
   outline-offset: 2px;
 }
 
-/* Tabular numerals for timestamps and counters */
+/* Tabular numerals for timestamps, specs and counters */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -151,9 +152,8 @@ dialog::backdrop {
   font-weight: 600;
   line-height: 1;
   color: #a1a1aa;
-  background-color: #141414;
+  background-color: #141417;
   border: 1px solid #27272a;
   border-radius: 4px;
   padding: 2px 5px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
 }
