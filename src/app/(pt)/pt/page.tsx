@@ -47,8 +47,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* 1. FOCUSED HERO CONSOLE (Clean Obsidian Surface, Zero AI Slop) */}
-      <section className="relative py-14 sm:py-20 md:py-24 border-b border-[#1f1f23] bg-black">
+      {/* 1. FOCUSED HERO CONSOLE (Full-Viewport Fit, Mobile & Desktop) */}
+      <section className="relative min-h-[calc(100svh-8.5rem-env(safe-area-inset-bottom,0px))] md:min-h-[calc(100svh-4rem)] flex flex-col justify-center py-8 sm:py-12 border-b border-[#1f1f23] bg-black">
         <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-white leading-[1.08] max-w-4xl mx-auto [text-wrap:balance]">
             Baixe qualquer Reel em MP4 no celular ou PC.

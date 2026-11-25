@@ -142,39 +142,40 @@ export default function EnglishFacebookPage() {
   };
 
   return (
-    <div className="py-8 sm:py-12 bg-black min-h-screen text-zinc-300">
+    <div className="bg-black min-h-screen text-zinc-300">
       <BreadcrumbStructuredData items={breadcrumbs} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6">
-          <Link href="/" className="hover:text-lime transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-zinc-300 font-medium">Facebook</span>
-        </nav>
+      {/* Full-Viewport Hero & Downloader */}
+      <section className="min-h-[calc(100svh-8.5rem-env(safe-area-inset-bottom,0px))] md:min-h-[calc(100svh-4rem)] flex flex-col justify-center py-8 sm:py-12 border-b border-[#1f1f23]">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Breadcrumb Navigation */}
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-6">
+            <Link href="/" className="hover:text-lime transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-zinc-300 font-medium">Facebook</span>
+          </nav>
 
-        {/* Header */}
-        <header className="text-center max-w-3xl mx-auto mb-8 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141414] text-zinc-200 border border-[#27272a] shadow-2xs">
-            <FacebookIcon className="w-4 h-4 text-lime" />
-            <span>Dedicated Facebook Downloader</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
-            Facebook Reel Downloader
-          </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
-            Download Facebook Reels, watch videos, and mobile clips in original HD MP4 format with crisp audio.
-          </p>
-        </header>
+          {/* Header */}
+          <header className="text-center max-w-3xl mx-auto mb-8 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#141417] text-zinc-200 border border-[#27272a]">
+              <FacebookIcon className="w-4 h-4 text-lime" />
+              <span>Dedicated Facebook Downloader</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white [text-wrap:balance]">
+              Facebook Reel Downloader
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
+              Download Facebook Reels, watch videos, and mobile clips in original HD MP4 format with crisp audio.
+            </p>
+          </header>
 
-        {/* Downloader Console */}
-        <div className="mb-14">
+          {/* Downloader Console */}
           <Downloader
             lang="en"
             initialPlatform="facebook"
@@ -183,7 +184,9 @@ export default function EnglishFacebookPage() {
             pasteText="Paste"
           />
         </div>
+      </section>
 
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         {/* Feature Highlights Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
           <div className="p-5 rounded-2xl bg-[#0c0c0c] border border-[#1f1f1f] space-y-2">

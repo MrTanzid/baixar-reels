@@ -111,7 +111,7 @@ export default function InstagramPage() {
       />
 
       {/* Hero & Downloader */}
-      <section className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex flex-col justify-between items-center py-8 sm:py-12 border-b border-[#1f1f23]">
+      <section className="relative overflow-hidden min-h-[calc(100svh-8.5rem-env(safe-area-inset-bottom,0px))] md:min-h-[calc(100svh-4rem)] flex flex-col justify-between items-center py-8 sm:py-12 border-b border-[#1f1f23]">
         {/* Top spacer */}
         <div className="w-full h-1 sm:h-2" />
 
